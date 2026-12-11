@@ -1,0 +1,317 @@
+.pagina-gestao {
+    background: var(--cor-creme);
+}
+
+.cabecalho-gestao {
+    width: 100%;
+    background: var(--cor-marrom-escuro);
+    border-bottom: 3px solid var(--cor-dourado);
+}
+
+.cabecalho-gestao-conteudo {
+    min-height: 118px;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.link-marca-gestao {
+    color: var(--cor-branco-quente);
+    text-decoration: none;
+}
+
+.link-marca-gestao:focus-visible,
+.navegacao-gestao a:focus-visible,
+.btn-adicionar:focus-visible,
+.btn-remover:focus-visible,
+.botao:focus-visible,
+.linha-evento input:focus-visible {
+    outline: 3px solid var(--cor-dourado-suave);
+    outline-offset: 3px;
+}
+
+.nome-paroquia {
+    display: block;
+    font-family: var(--fonte-titulos);
+    font-size: clamp(1.35rem, 3vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.localidade {
+    display: block;
+    margin-top: 6px;
+    color: var(--cor-dourado-suave);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.navegacao-gestao {
+    display: flex;
+}
+
+.navegacao-gestao a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border: 1px solid var(--cor-dourado);
+    border-radius: 6px;
+    color: var(--cor-branco-quente);
+    background: rgba(199, 157, 84, 0.12);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.conteudo-gestao {
+    min-height: calc(100vh - 118px);
+    padding: 48px 24px 64px;
+}
+
+.painel-agenda {
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.cabecalho-painel {
+    margin-bottom: 28px;
+    text-align: left;
+}
+
+.painel-agenda h1 {
+    color: var(--cor-marrom-escuro);
+    font-family: var(--fonte-titulos);
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+.painel-agenda .subtitulo {
+    margin-top: 6px;
+    max-width: 760px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    color: var(--cor-suave);
+}
+
+.alerta {
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    border-radius: 6px;
+}
+
+.alerta-sucesso {
+    background: #edf5ea;
+    color: #35612d;
+    border: 1px solid #bfd3b7;
+}
+
+.alerta-erro {
+    background: #f9eded;
+    color: #7f1d1d;
+    border: 1px solid #d9b6b6;
+}
+
+.lista-dias {
+    border-top: 1px solid rgba(199, 157, 84, 0.42);
+}
+
+.grupo-dia {
+    display: grid;
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: 24px;
+    padding: 22px 0;
+    border-bottom: 1px solid rgba(199, 157, 84, 0.32);
+}
+
+.cabecalho-dia {
+    padding-top: 29px;
+}
+
+.label-dia {
+    color: var(--cor-marrom-escuro);
+    font-family: var(--fonte-titulos);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.area-eventos {
+    min-width: 0;
+}
+
+.linha-evento {
+    display: grid;
+    grid-template-columns: minmax(260px, 1fr) 220px auto;
+    align-items: end;
+    gap: 14px;
+    margin-bottom: 12px;
+}
+
+.campo-evento,
+.campo-hora {
+    min-width: 0;
+}
+
+.campo-evento label,
+.campo-hora label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--cor-marrom-escuro);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.campo-evento input,
+.campo-hora input {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1px solid #bda99a;
+    border-radius: 6px;
+    background: var(--cor-branco-quente);
+    color: var(--cor-marrom-escuro);
+    font-family: var(--fonte-interface);
+    font-size: 0.95rem;
+}
+
+.campo-evento input {
+    font-weight: 600;
+}
+
+.btn-remover {
+    min-height: 46px;
+    padding: 10px 14px;
+    border: 1px solid #bda99a;
+    border-radius: 6px;
+    background: transparent;
+    color: #7f3f36;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-remover:hover {
+    border-color: #7f3f36;
+    background: #f6ece8;
+}
+
+.sem-eventos {
+    margin: 6px 0 12px;
+    color: var(--cor-suave);
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+.btn-adicionar {
+    min-height: 44px;
+    padding: 8px 0;
+    border: 0;
+    background: transparent;
+    color: var(--cor-marrom);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-adicionar:hover {
+    color: var(--cor-marrom-claro);
+    text-decoration: underline;
+}
+
+.botoes-form {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.botoes-form .botao {
+    min-height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.botao-acento {
+    border: 1px solid var(--cor-marrom);
+    background: var(--cor-marrom);
+    color: var(--cor-branco-quente);
+}
+
+.botao-secundario {
+    border: 1px solid #bda99a;
+    background: transparent;
+    color: var(--cor-marrom);
+}
+
+#formAgenda input[type="hidden"] {
+    display: none;
+}
+
+@media (max-width: 800px) {
+    .cabecalho-gestao-conteudo {
+        min-height: 104px;
+        padding: 16px 20px;
+    }
+
+    .conteudo-gestao {
+        min-height: calc(100vh - 104px);
+        padding: 36px 20px 48px;
+    }
+
+    .grupo-dia {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .cabecalho-dia {
+        padding-top: 0;
+    }
+
+    .linha-evento {
+        grid-template-columns: minmax(0, 1fr) 180px auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .cabecalho-gestao-conteudo {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .nome-paroquia {
+        font-size: 1.15rem;
+    }
+
+    .conteudo-gestao {
+        padding: 28px 16px 40px;
+    }
+
+    .cabecalho-painel {
+        margin-bottom: 20px;
+    }
+
+    .linha-evento {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .btn-remover {
+        width: 100%;
+    }
+
+    .botoes-form {
+        flex-direction: column-reverse;
+    }
+
+    .botoes-form .botao {
+        width: 100%;
+    }
+}

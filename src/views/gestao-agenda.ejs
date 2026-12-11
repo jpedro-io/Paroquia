@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= titulo %></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/design-system.css">
+    <link rel="stylesheet" href="/assets/css/gestao.css">
+    <link rel="stylesheet" href="/assets/css/gestao-agenda.css">
+</head>
+<body class="pagina-gestao">
+    <header class="cabecalho-gestao">
+        <div class="cabecalho-gestao-conteudo">
+            <a href="/" class="link-marca-gestao" aria-label="Ir para o site público da paróquia">
+                <span class="nome-paroquia">Paróquia Nossa Senhora do Carmo</span>
+                <span class="localidade">Divisa Alegre · MG</span>
+            </a>
+            <nav class="navegacao-gestao" aria-label="Navegação da gestão">
+                <a href="/gestao/agenda" class="ativo" aria-current="page">Agenda</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="conteudo-gestao">
+        <section class="painel-agenda scroll-reveal" aria-labelledby="titulo-agenda">
+            <div class="cabecalho-painel texto-revelar">
+                <h1 id="titulo-agenda" class="linha">Agenda da Página Inicial</h1>
+                <p class="subtitulo linha">Configure as celebrações da semana. Os horários são repetidos semanalmente na página inicial.</p>
+            </div>
+
+            <% if (erro) { %>
+                <div class="alerta alerta-erro" role="alert"><%= escapar(erro) %></div>
+            <% } %>
+
+            <% if (sucesso) { %>
+                <div class="alerta alerta-sucesso" role="status">Agenda salva com sucesso.</div>
+            <% } %>
+
+            <form id="formAgenda" method="POST" action="/gestao/agenda">
+                <input type="hidden" name="acao" value="salvar">
+                <input type="hidden" name="total_dias" id="total_dias" value="<%= agenda.length %>">
+
+                <div class="lista-dias">
+                    <% agenda.forEach(function(dia, dIdx) { %>
+                    <section class="grupo-dia" aria-labelledby="dia_<%= dIdx %>">
+                        <input type="hidden" name="dia_dia_semana_<%= dIdx %>" value="<%= dia.dia_semana %>">
+                        <input type="hidden" name="total_eventos_<%= dIdx %>" id="total_eventos_<%= dIdx %>" value="<%= dia.eventos.length %>">
+
+                        <div class="cabecalho-dia">
+                            <div class="texto-revelar">
+                              <h2 id="dia_<%= dIdx %>" class="label-dia linha"><%= dia.nome %></h2>
+                            </div>
+                        </div>
+
+                        <div class="area-eventos">
+                            <% if (dia.eventos.length === 0) { %>
+                                <p class="sem-eventos">Sem eventos cadastrados</p>
+                            <% } %>
+
+                            <% dia.eventos.forEach(function(ev, eIdx) { %>
+                            <div class="linha-evento" id="linha_<%= dIdx %>_<%= eIdx %>">
+                                <div class="campo-evento">
+                                    <label for="dia_<%= dIdx %>_evento_<%= eIdx %>_titulo">Nome do evento</label>
+                                    <input
+                                        id="dia_<%= dIdx %>_evento_<%= eIdx %>_titulo"
+                                        type="text"
+                                        name="dia_<%= dIdx %>_evento_<%= eIdx %>_titulo"
+                                        value="<%= ev.titulo %>"
+                                        placeholder="Ex.: Santa Missa">
+                                </div>
+                                <div class="campo-hora">
+                                    <label for="dia_<%= dIdx %>_evento_<%= eIdx %>_hora">Horário</label>
+                                    <input
+                                        id="dia_<%= dIdx %>_evento_<%= eIdx %>_hora"
+                                        type="text"
+                                        name="dia_<%= dIdx %>_evento_<%= eIdx %>_hora"
+                                        value="<%= ev.hora %>"
+                                        placeholder="Ex.: 19h">
+                                </div>
+                                <button type="button" class="btn-remover" onclick="removerLinha(<%= dIdx %>, this)">Remover</button>
+                            </div>
+                            <% }) %>
+
+                            <button type="button" class="btn-adicionar" onclick="adicionarEvento(<%= dIdx %>)">+ Adicionar evento</button>
+                        </div>
+                    </section>
+                    <% }) %>
+                </div>
+
+                <div class="botoes-form texto-revelar">
+                    <button type="submit" class="botao botao-acento linha">Salvar Agenda</button>
+                    <a href="/gestao" class="botao botao-secundario linha">Voltar</a>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script>
+function adicionarEvento(diaIdx) {
+  const grupo = document.querySelectorAll('.grupo-dia')[diaIdx];
+  const areaEventos = grupo.querySelector('.area-eventos');
+  const totalInput = document.getElementById('total_eventos_' + diaIdx);
+  const total = areaEventos.querySelectorAll('.linha-evento').length;
+  const semEventos = areaEventos.querySelector('.sem-eventos');
+  if (semEventos) semEventos.remove();
+
+  const div = document.createElement('div');
+  div.className = 'linha-evento';
+  div.id = 'linha_' + diaIdx + '_' + total;
+  div.innerHTML = `
+    <div class="campo-evento">
+      <label for="dia_${diaIdx}_evento_${total}_titulo">Nome do evento</label>
+      <input id="dia_${diaIdx}_evento_${total}_titulo" type="text" name="dia_${diaIdx}_evento_${total}_titulo" placeholder="Ex.: Santa Missa">
+    </div>
+    <div class="campo-hora">
+      <label for="dia_${diaIdx}_evento_${total}_hora">Horário</label>
+      <input id="dia_${diaIdx}_evento_${total}_hora" type="text" name="dia_${diaIdx}_evento_${total}_hora" placeholder="Ex.: 19h">
+    </div>
+    <button type="button" class="btn-remover" onclick="removerLinha(${diaIdx}, this)">Remover</button>
+  `;
+
+  const botaoAdicionar = areaEventos.querySelector('.btn-adicionar');
+  areaEventos.insertBefore(div, botaoAdicionar);
+  totalInput.value = total + 1;
+}
+
+function reindexarLinhas(diaIdx) {
+  const grupo = document.querySelectorAll('.grupo-dia')[diaIdx];
+  const linhas = grupo.querySelectorAll('.linha-evento');
+  linhas.forEach(function(linha, eIdx) {
+    linha.id = 'linha_' + diaIdx + '_' + eIdx;
+    linha.querySelector('.campo-evento input').name = 'dia_' + diaIdx + '_evento_' + eIdx + '_titulo';
+    linha.querySelector('.campo-evento input').id = 'dia_' + diaIdx + '_evento_' + eIdx + '_titulo';
+    linha.querySelector('.campo-evento label').htmlFor = linha.querySelector('.campo-evento input').id;
+    linha.querySelector('.campo-hora input').name = 'dia_' + diaIdx + '_evento_' + eIdx + '_hora';
+    linha.querySelector('.campo-hora input').id = 'dia_' + diaIdx + '_evento_' + eIdx + '_hora';
+    linha.querySelector('.campo-hora label').htmlFor = linha.querySelector('.campo-hora input').id;
+  });
+  document.getElementById('total_eventos_' + diaIdx).value = linhas.length;
+  if (linhas.length === 0) {
+    const areaEventos = grupo.querySelector('.area-eventos');
+    if (!areaEventos.querySelector('.sem-eventos')) {
+      const vazio = document.createElement('p');
+      vazio.className = 'sem-eventos';
+      vazio.textContent = 'Sem eventos cadastrados';
+      areaEventos.insertBefore(vazio, areaEventos.querySelector('.btn-adicionar'));
+    }
+  }
+}
+
+function removerLinha(diaIdx, botao) {
+  const linha = botao.closest('.linha-evento');
+  if (!linha) return;
+  linha.remove();
+  reindexarLinhas(diaIdx);
+}
+    </script>
+    <script src="/assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+/* Pastorais - Paróquia Nossa Senhora do Carmo (identidade visual de referência) */
+
+:root {
+  --pas-fundo: var(--cor-creme);
+  --pas-superficie: var(--cor-papel);
+  --pas-texto: var(--cor-tinta);
+  --pas-texto-suave: var(--cor-marrom-escuro);
+  --pas-texto-muto: var(--cor-suave);
+  --pas-borda: var(--cor-linha);
+  --pas-acento: var(--cor-dourado);
+  --pas-raio-card: 0.5rem;
+  --pas-transicao: 0.2s ease;
+}
+
+/* ── Hero da seção ── */
+
+.cabecalho-pagina.pastorais-hero {
+  position: relative;
+  border-bottom: none;
+  padding: 0;
+  overflow: hidden;
+  height: 100vh;
+  display: block;
+}
+
+.cabecalho-pagina.pastorais-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.35) 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.cabecalho-pagina.pastorais-hero::after {
+  display: none;
+}
+
+.cabecalho-pagina.pastorais-hero .container {
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  position: relative;
+  z-index: 10;
+  padding-top: 140px;
+  padding-bottom: 40px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 768px) {
+  .cabecalho-pagina.pastorais-hero .container {
+    padding-top: 100px;
+    padding-bottom: 24px;
+  }
+
+  .cabecalho-pagina.pastorais-hero .hero-titulo {
+    font-size: clamp(2rem, 9vw, 3rem);
+    line-height: 1.15;
+    margin: 0 0 10px 0;
+  }
+
+  .cabecalho-pagina.pastorais-hero .hero-subtitulo {
+    font-size: clamp(1rem, 4vw, 1.15rem);
+    line-height: 1.6;
+    max-width: 100%;
+    margin: 0 0 20px 0;
+    text-align: justify;
+  }
+
+  .cabecalho-pagina.pastorais-hero .hero-grid {
+    gap: 24px;
+  }
+
+  .cabecalho-pagina.pastorais-hero .hero-visual {
+    max-width: 300px;
+    margin: 0 auto;
+  }
+
+  .grade-pastorais {
+    grid-template-columns: 1fr;
+    gap: var(--espaco-m);
+    max-width: 100%;
+    margin: 0 var(--espaco-xs);
+  }
+}
+
+.cabecalho-pagina.pastorais-hero .hero-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+  width: 100%;
+  max-width: 100%;
+}
+
+.cabecalho-pagina.pastorais-hero .hero-titulo {
+  font-family: var(--fonte-titulos);
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  font-weight: 700;
+  color: var(--cor-branco-quente);
+  line-height: 1.1;
+  margin: 0 0 var(--espaco-s) 0;
+  letter-spacing: -1.7px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.42);
+}
+
+.cabecalho-pagina.pastorais-hero .hero-subtitulo {
+  font-family: var(--fonte-titulos);
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  color: var(--cor-branco-quente);
+  line-height: 1.72;
+  margin: 0 0 var(--espaco-xl) 0;
+  max-width: 900px;
+  font-weight: 400;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.42);
+  text-align: justify;
+}
+
+.cabecalho-pagina.pastorais-hero .hero-acoes {
+  display: flex;
+  gap: var(--espaco-s);
+  flex-wrap: wrap;
+}
+
+.cabecalho-pagina.pastorais-hero .hero-visual {
+  position: relative;
+}
+
+.cabecalho-pagina.pastorais-hero .hero-imagem-wrapper {
+  position: relative;
+  max-width: 380px;
+  width: 100%;
+  border-radius: var(--pas-raio-card);
+  overflow: hidden;
+  box-shadow: var(--sombra-suave);
+  border: var(--borda-sutil);
+  opacity: 0;
+}
+
+.cabecalho-pagina.pastorais-hero .hero-imagem {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--pas-transicao);
+  opacity: 0;
+}
+
+.cabecalho-pagina.pastorais-hero .hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(67, 45, 32, 0.35) 100%);
+  opacity: 0;
+  transition: opacity var(--pas-transicao);
+}
+
+/* ── Diretório de pastorais ── */
+
+.diretorio-pastorais {
+  padding: var(--espaco-xl) 0 var(--espaco-xxl) 0;
+  background: var(--pas-superficie);
+}
+
+.diretorio-pastorais .container {
+  max-width: 1080px;
+  margin: 0 auto;
+  width: 100%;
+  padding-left: var(--espaco-xs);
+  padding-right: var(--espaco-xs);
+}
+
+.pastoral-imagem {
+  width: 100%;
+  height: 0;
+  padding-top: 100%;
+  overflow: hidden;
+  border-radius: var(--raio-m);
+  background: var(--cor-creme);
+  margin-bottom: var(--espaco-m);
+  position: relative;
+}
+
+.pastoral-imagem--logo {
+  height: auto;
+  padding-top: 0;
+  border: none;
+  overflow: visible;
+}
+
+.pastoral-foto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+
+.pastoral-foto--logo {
+  position: static;
+  height: auto;
+  object-fit: contain;
+  padding: 0;
+  width: 100%;
+}
+
+.grade-pastorais {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--espaco-m);
+  justify-content: center;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.pastoral-card {
+  background-color: var(--cor-branco-quente);
+  border: var(--borda-sutil);
+  border-radius: var(--raio-m);
+  padding: var(--espaco-l);
+  box-shadow: var(--sombra-suave);
+  display: flex;
+  flex-direction: column;
+}
+
+.pastoral-nome {
+  font-family: var(--fonte-titulos);
+  font-size: 1.5rem;
+  color: var(--cor-marrom);
+  margin-bottom: var(--espaco-s);
+}
+
+.pastoral-descricao {
+  font-size: 0.95rem;
+  line-height: var(--linha-altura-base);
+  color: var(--cor-texto);
+  margin-bottom: var(--espaco-m);
+  flex-grow: 1;
+}
+
+.pastoral-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: auto;
+  font-size: 0.85rem;
+  color: var(--cor-marrom-claro);
+}
+
+.pastoral-meta strong {
+  color: var(--cor-marrom);
+}
+
+.pastoral-contato,
+.pastoral-horario {
+  font-size: 0.85rem;
+}
+
+.pastoral-chamada {
+  margin-top: var(--espaco-m);
+  padding: var(--espaco-s);
+  background-color: var(--cor-creme);
+  border-radius: var(--raio-s);
+  font-size: 0.9rem;
+  color: var(--cor-marrom);
+}
+
+.campo-preencher {
+  color: #888;
+  font-style: italic;
+}
+
+.estado-carregando,
+.estado-vazio,
+.estado-erro {
+  text-align: center;
+  padding: var(--espaco-xl) var(--espaco-s);
+}
+
+.estado-erro { color: var(--cor-marrom-escuro); }
+
+@media (max-width: 768px) {
+  .grade-pastorais {
+    grid-template-columns: 1fr;
+    max-width: 100%;
+    margin: 0 var(--espaco-xs);
+  }
+}

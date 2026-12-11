@@ -1,0 +1,280 @@
+import express from 'express';
+import session from 'express-session';
+import path from 'path';
+import { config } from './config';
+import { semanaAtual } from './agenda-dados';
+
+const app = express();
+
+// View engine (EJS para renderização de HTML no servidor)
+app.set('views', path.join(process.cwd(), 'src/views'));
+app.set('view engine', 'ejs');
+
+// Trust proxy (para cookies atrás de proxy, se necessário)
+app.set('trust proxy', 1);
+
+// Middlewares
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(express.static(path.join(process.cwd(), 'assets'), { maxAge: '1d' }));
+app.use('/assets', express.static(path.join(process.cwd(), 'assets')));
+
+// Sessão (substitui PHP sessions)
+app.use(session({
+  name: 'paroquia_sessao',
+  secret: config.secretSession,
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: false, // true em produção com HTTPS
+    maxAge: 1000 * 60 * 60 * 24 * 7, // 7 dias
+  },
+}));
+
+// Middleware de variáveis locais para as views (equivalente a variáveis globais PHP)
+import { csrfToken } from './security';
+
+app.use((req, res, next) => {
+  res.locals.urlBase = config.urlBase;
+  res.locals.session = req.session;
+  res.locals.escapar = (texto: string) => {
+    return String(texto)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  };
+  res.locals.csrfToken = csrfToken(req.session);
+  next();
+});
+
+// Helpers de autenticação para views
+function autenticado(req: express.Request): boolean {
+  return !!req.session?.usuario_id;
+}
+
+function requerLogin(req: express.Request, res: express.Response, next: express.NextFunction): void | express.Response {
+  if (!autenticado(req)) {
+    return res.redirect('/gestao/login');
+  }
+  return next();
+}
+
+function ehAdministrador(req: express.Request): boolean {
+  return req.session?.usuario_papel === 'administrador';
+}
+
+// Importar helpers
+import { oracaoBuscarPorId, oracoesContarPorCategoria } from './oracoes-dados';
+import { pastoraisListarAtivas } from './pastorais-dados';
+
+// ==================== ROTAS PÚBLICAS ====================
+
+app.get('/', (req, res) => {
+  const semana = semanaAtual();
+  res.render('inicio', {
+    titulo: 'Início - Paróquia Nossa Senhora do Carmo',
+    descricao: 'Bem-vindo à Paróquia Nossa Senhora do Carmo, Divisa Alegre-MG.',
+    classeBody: 'inicio',
+    cssExtra: '/assets/css/inicio.css',
+    semana,
+  });
+});
+
+app.get('/liturgia', (req, res) => {
+  res.render('liturgia', {
+    titulo: 'Liturgia - Paróquia Nossa Senhora do Carmo',
+    descricao: 'Consulte a liturgia do dia.',
+    classeBody: 'liturgia',
+    cssExtra: '/assets/css/liturgia.css',
+  });
+});
+
+app.get('/oracoes', async (req, res) => {
+  const categoria = req.query.categoria as string | undefined;
+  const busca = req.query.busca as string | undefined;
+  let oracao: any = null;
+  let oracoes: any[] = [];
+  let total = 0;
+
+  // 11 categorias na ordem exata
+  const categorias = [
+    'Orações Católicas Diárias e Roteiro da Manhã e Noite',
+    'A Santa Confissão',
+    'Orações Eucarísticas, Comunhão e Adoração',
+    'Via Sacra (Estações da Cruz)',
+    'Orações às Chagas de Jesus e Santa Cruz',
+    'Orações ao Divino Espírito Santo',
+    'Orações Marianas',
+    'Orações aos Anjos e São Miguel',
+    'Orações aos Santos e Doutores da Igreja',
+    'Família, Intercessão e Orações Diversas',
+    'Orações em Latim (Seção Clássica do Site)',
+  ];
+
+  // Mapeamento categoria → imagem sugerida
+  const imagemPorCategoria = {
+    'Orações Católicas Diárias e Roteiro da Manhã e Noite': '/assets/images/imagens-oracoes/01-oracoes-diarias.jpg',
+    'A Santa Confissão': '/assets/images/imagens-oracoes/02-santa-confissao.jpg',
+    'Orações Eucarísticas, Comunhão e Adoração': '/assets/images/imagens-oracoes/03-eucaristia.jpg',
+    'Via Sacra (Estações da Cruz)': '/assets/images/imagens-oracoes/04-via-sacra.jpg',
+    'Orações às Chagas de Jesus e Santa Cruz': '/assets/images/imagens-oracoes/05-chagas-sagrado-coracao.jpg',
+    'Orações ao Divino Espírito Santo': '/assets/images/imagens-oracoes/06-divino-espirito-santo.jpg',
+    'Orações Marianas': '/assets/images/imagens-oracoes/07-oracoes-marianas.jpg',
+    'Orações aos Anjos e São Miguel': '/assets/images/imagens-oracoes/08-anjos-sao-miguel.jpg',
+    'Orações aos Santos e Doutores da Igreja': '/assets/images/imagens-oracoes/09-santos-doutores.jpg',
+    'Família, Intercessão e Orações Diversas': '/assets/images/imagens-oracoes/10-familia-intercessao.jpg',
+    'Orações em Latim (Seção Clássica do Site)': '/assets/images/imagens-oracoes/11-oracoes-em-latim.jpg',
+  };
+
+  const altPorCategoria = {
+    'Orações Católicas Diárias e Roteiro da Manhã e Noite': 'Ilustração de livro, terço e vela para orações católicas diárias',
+    'A Santa Confissão': 'Imagem devocional para a Santa Confissão',
+    'Orações Eucarísticas, Comunhão e Adoração': 'Ilustração eucarística para orações de comunhão e adoração',
+    'Via Sacra (Estações da Cruz)': 'Cruz ao amanhecer para a Via Sacra',
+    'Orações às Chagas de Jesus e Santa Cruz': 'Imagem devocional do Sagrado Coração para orações às Chagas e Santa Cruz',
+    'Orações ao Divino Espírito Santo': 'Pomba e luz em contexto de igreja para orações ao Divino Espírito Santo',
+    'Orações Marianas': 'Imagem original de Nossa Senhora do Carmo',
+    'Orações aos Anjos e São Miguel': 'Figura angelical genérica para orações a anjos e São Miguel',
+    'Orações aos Santos e Doutores da Igreja': 'Imagem ilustrativa para orações a santos e doutores da Igreja',
+    'Família, Intercessão e Orações Diversas': 'Cena ilustrativa para orações de família e intercessão',
+    'Orações em Latim (Seção Clássica do Site)': 'Livro de oração em latim sem texto legível',
+  };
+
+  if (req.query.id) {
+    // Detalhe de uma oração específica
+    const id = parseInt(String(req.query.id), 10);
+    oracao = oracaoBuscarPorId(id);
+    if (!oracao) {
+      return res.redirect('/oracoes');
+    }
+    total = oracoesContarPorCategoria(oracao.categoria);
+  }
+
+  res.render('oracoes', {
+    titulo: oracao ? `${oracao.titulo} - Orações` : 'Orações - Paróquia Nossa Senhora do Carmo',
+    descricao: oracao ? `Oração: ${oracao.titulo}` : 'Índice de orações da paróquia.',
+    classeBody: oracao ? 'oracao-detalhe' : 'oracoes',
+    cssExtra: '/assets/css/oracoes.css',
+    buscaInicial: busca ?? null,
+    oracao,
+    oracoes,
+    total,
+    categoria: categoria ?? null,
+    categorias,
+    imagemPorCategoria,
+    altPorCategoria,
+    cabecalhoTransparente: !oracao,
+  });
+});
+
+app.get('/catecismo', (req, res) => {
+  const pagina = Math.max(1, parseInt(String(req.query.pagina ?? '1'), 10));
+  const { catecismoPaginar } = require('./catecismo-dados');
+  const paginado = catecismoPaginar(pagina);
+  res.render('catecismo', {
+    titulo: 'Catecismo - Paróquia Nossa Senhora do Carmo',
+    descricao: 'Arquivo de catequese com 54 artigos.',
+    classeBody: 'catecismo',
+    cssExtra: '/assets/css/catecismo.css',
+    artigos: paginado.artigos,
+    pagina: paginado.pagina,
+    total_paginas: paginado.total_paginas,
+    total: paginado.total,
+    pagina_anterior: paginado.pagina_anterior,
+    pagina_proxima: paginado.pagina_proxima,
+  });
+});
+
+app.get('/catecismo-item', (req, res) => {
+  const slug = String(req.query.slug ?? '');
+  if (!slug) return res.redirect('/catecismo');
+  const { catecismoBuscarPorSlug, catecismoRelacionados } = require('./catecismo-dados');
+  const artigo = catecismoBuscarPorSlug(slug);
+  if (!artigo) return res.redirect('/catecismo');
+  const artigosRelacionados = catecismoRelacionados(artigo.slug);
+  res.render('catecismo-item', {
+    artigo,
+    artigosRelacionados,
+    titulo: `${artigo.title} - Catecismo`,
+    classeBody: 'catecismo-item',
+    cssExtra: '/assets/css/catecismo.css',
+  });
+});
+
+app.get('/catequese', (req, res) => {
+  res.render('catequese', {
+    titulo: 'Catequese - Paróquia Nossa Senhora do Carmo',
+    descricao: 'Perguntas e respostas de catequese da comunidade. Respostas marcadas como pendentes de revisão pastoral.',
+    classeBody: 'catequese',
+    cssExtra: '/assets/css/catequese.css',
+  });
+});
+
+app.get('/pastorais', (req, res) => {
+  const pastorais = pastoraisListarAtivas();
+  res.render('pastorais', {
+    titulo: 'Pastorais - Paróquia Nossa Senhora do Carmo',
+    descricao: 'Diretório de pastorais da paróquia: Dízimo, Sobriedade, PASCOM, Social e Pessoa Idosa.',
+    classeBody: 'pastorais',
+    cssExtra: '/assets/css/pastorais.css',
+    pastorais,
+  });
+});
+
+// ==================== API ROTAS ====================
+app.use('/api', require('./routes/api/index').default);
+
+// ==================== GESTÃO (PAINEL ADMIN) ====================
+app.use('/gestao', require('./routes/gestao/index').default);
+
+// Compatibilidade com a URL acentuada digitada no navegador.
+app.use((req, res, next) => {
+  let caminho = req.originalUrl.split('?')[0];
+  try {
+    caminho = decodeURIComponent(caminho);
+  } catch (_erro) {}
+  caminho = caminho.toLowerCase();
+  if (caminho === '/gestão') {
+    return res.redirect('/gestao/agenda');
+  }
+  if (caminho === '/gestão/agenda') {
+    return res.redirect('/gestao/agenda');
+  }
+  next();
+});
+
+app.get('/404', (req, res) => {
+  res.status(404).render('404', {
+    titulo: 'Página não encontrada',
+    classeBody: 'erro-404',
+  });
+});
+
+// Middleware 404 para rotas não encontradas (deve ser o último)
+app.use((req, res) => {
+  res.status(404).render('404', {
+    titulo: 'Página não encontrada',
+    classeBody: 'erro-404',
+  });
+});
+
+// Inicialização
+const PORTA = parseInt(process.env.PORT ?? '3000', 10);
+
+app.listen(PORTA, () => {
+  console.log(`Servidor da Paróquia rodando em http://localhost:${PORTA}`);
+});
+
+process.on('SIGTERM', async () => {
+  process.exit(0);
+});
+
+process.on('SIGINT', async () => {
+  process.exit(0);
+});
+
+export default app;

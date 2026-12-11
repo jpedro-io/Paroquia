@@ -1,0 +1,599 @@
+/* Catequese > Catecismo - Paróquia Nossa Senhora do Carmo
+   Design derivado do design system existente (design-system.css, oracoes.css).
+   Espaçamentos seguem a escala: 4, 8, 12, 16, 24, 32, 48, 64 (em rem: 0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4). */
+
+:root {
+  --cat-fundo: var(--cor-creme);
+  --cat-superficie: var(--cor-papel);
+  --cat-texto: var(--cor-tinta);
+  --cat-texto-suave: var(--cor-marrom-escuro);
+  --cat-texto-muto: var(--cor-suave);
+  --cat-borda: var(--cor-linha);
+  --cat-acento: var(--cor-dourado);
+  --cat-raio-card: 0.5rem;
+  --cat-transicao: 0.2s ease;
+  --cat-card-shadow: 0 4px 20px rgba(67, 45, 32, 0.06);
+  --cat-card-shadow-hover: 0 12px 40px rgba(67, 45, 32, 0.10);
+  --cat-card-border-hover: var(--cor-dourado-suave);
+}
+
+/* ── Hero da seção ── */
+
+.cabecalho-pagina.catecismo-hero {
+  position: relative;
+  border-bottom: none;
+  padding: 0;
+  overflow: hidden;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.cabecalho-pagina.catecismo-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.35) 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.cabecalho-pagina.catecismo-hero::after {
+  display: none;
+}
+
+.catecismo-hero .container {
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  position: relative;
+  z-index: 10;
+  padding-top: 140px;
+  padding-bottom: 40px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 768px) {
+  .catecismo-hero .container {
+    padding-top: 100px;
+    padding-bottom: 24px;
+  }
+
+  .catecismo-hero h1 {
+    font-size: clamp(2rem, 9vw, 3rem);
+    line-height: 1.15;
+    margin: 0 0 10px 0;
+  }
+
+  .catecismo-hero .hero-subtitulo {
+    font-size: clamp(1rem, 4vw, 1.15rem);
+    line-height: 1.6;
+    max-width: 100%;
+    margin: 0 0 20px 0;
+    text-align: justify;
+  }
+
+  .catecismo-hero .hero-grid {
+    gap: 24px;
+  }
+
+  .catecismo-hero .hero-visual {
+    max-width: 300px;
+    margin: 0 auto;
+  }
+}
+
+.catecismo-hero h1 {
+  font-family: var(--fonte-titulos);
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  font-weight: 700;
+  color: var(--cor-branco-quente);
+  line-height: 1.1;
+  margin: 0 0 var(--espaco-s) 0;
+  letter-spacing: -1.7px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.42);
+}
+
+.catecismo-hero .hero-subtitulo {
+  font-family: var(--fonte-titulos);
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  color: var(--cor-branco-quente);
+  line-height: 1.72;
+  margin: 0 0 var(--espaco-xl) 0;
+  max-width: 900px;
+  font-weight: 400;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.42);
+  text-align: justify;
+}
+
+.catecismo-hero .hero-acoes {
+  display: flex;
+  gap: var(--espaco-s);
+  flex-wrap: wrap;
+}
+
+.catecismo-hero .hero-visual {
+  position: relative;
+}
+
+.catecismo-hero .hero-imagem-wrapper {
+  position: relative;
+  max-width: 380px;
+  width: 100%;
+  border-radius: var(--cat-raio-card);
+  overflow: hidden;
+  box-shadow: var(--cat-card-shadow);
+  border: var(--borda-sutil);
+  opacity: 0;
+}
+
+.catecismo-hero .hero-imagem {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--cat-transicao);
+  opacity: 0;
+}
+
+.catecismo-hero .hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(67, 45, 32, 0.35) 100%);
+  opacity: 0;
+  transition: opacity var(--cat-transicao);
+}
+
+.catecismo-hero .hero-badge {
+  position: absolute;
+  bottom: var(--espaco-m);
+  left: var(--espaco-m);
+  padding: var(--espaco-xs) var(--espaco-m);
+  background: var(--cor-branco-quente);
+  border: var(--borda-sutil);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--cor-marrom-escuro);
+  box-shadow: var(--sombra-suave);
+  opacity: 0;
+}
+
+/* ── Arquivo (listagem) ── */
+
+.arquivo-catecismo {
+  padding: var(--espaco-xl) 0 var(--espaco-xxl) 0;
+  background: var(--cat-superficie);
+}
+
+.arquivo-catecismo .container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 var(--espaco-xs);
+}
+
+.cabecalho-secao {
+  text-align: center;
+  margin: 0 auto var(--espaco-l) auto;
+  padding: 0 var(--espaco-l);
+}
+
+.secao-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-xs);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cor-marrom-claro);
+  margin-bottom: var(--espaco-s);
+}
+
+.secao-kicker::before {
+  content: "";
+  width: 27px;
+  height: 2px;
+  background: var(--cor-dourado);
+  display: inline-block;
+}
+
+.secao-titulo {
+  font-family: var(--fonte-titulos);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 700;
+  color: var(--cor-marrom-escuro);
+  margin: 0;
+  line-height: 1.25;
+}
+
+.grade-artigos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--espaco-l);
+}
+
+.card-artigo {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: var(--cat-superficie);
+  border: var(--borda-sutil);
+  border-radius: 0.8rem;
+  overflow: hidden;
+  transition: border-color var(--cat-transicao), box-shadow var(--cat-transicao), transform var(--cat-transicao);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.card-artigo:focus-visible {
+  outline: 2px solid var(--cat-acento);
+  outline-offset: 2px;
+}
+
+.card-artigo:hover {
+  border-color: var(--cat-card-border-hover);
+  box-shadow: var(--cat-card-shadow-hover);
+  transform: translateY(-4px);
+}
+
+.card-visual {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  background: var(--cor-creme);
+}
+
+.card-imagem {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--cat-transicao);
+}
+
+.card-artigo:hover .card-imagem {
+  transform: scale(1.03);
+}
+
+.card-sombra {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(67, 45, 32, 0.15) 100%);
+  opacity: 0;
+  transition: opacity var(--cat-transicao);
+}
+
+.card-artigo:hover .card-sombra {
+  opacity: 1;
+}
+
+.card-conteudo {
+  padding: var(--espaco-m);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-tipo {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--cor-marrom);
+  margin-bottom: var(--espaco-s);
+  display: block;
+}
+
+.card-titulo {
+  font-family: var(--fonte-titulos);
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--cat-texto-suave);
+  margin: 0 0 var(--espaco-s) 0;
+  line-height: 1.3;
+  flex-shrink: 0;
+}
+
+.card-descricao {
+  font-size: 0.9rem;
+  color: var(--cat-texto);
+  margin: 0 0 var(--espaco-m) 0;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.card-meta {
+  font-size: 0.8rem;
+  color: var(--cat-texto-muto);
+  border-top: var(--borda-sutil);
+  padding-top: var(--espaco-s);
+  margin-top: auto;
+  display: flex;
+  gap: var(--espaco-m);
+  flex-wrap: wrap;
+}
+
+/* ── Página individual ── */
+
+.artigo-individual {
+  padding: var(--espaco-xl) 0 var(--espaco-xxl) 0;
+  background-color: var(--cat-fundo);
+}
+
+.artigo-individual .container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 var(--espaco-l);
+}
+
+.detalhe-header {
+  padding: var(--espaco-xl) 0 var(--espaco-l) 0;
+  border-bottom: var(--borda-sutil);
+}
+
+.detalhe-header .container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 var(--espaco-l);
+  text-align: center;
+}
+
+.caminho-navegacao {
+  justify-content: center;
+  gap: var(--espaco-xs);
+  flex-wrap: wrap;
+  margin-bottom: var(--espaco-m);
+  font-size: 0.875rem;
+  color: var(--cat-texto-muto);
+}
+
+.detalhe-meta-topo {
+  justify-content: center;
+  gap: var(--espaco-s);
+  flex-wrap: wrap;
+  margin-bottom: var(--espaco-m);
+}
+
+.detalhe-titulo {
+  font-family: var(--fonte-titulos);
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--cor-marrom-escuro);
+  margin: 0 0 var(--espaco-l) 0;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.detalhe-subtitulo {
+  font-size: 1.125rem;
+  color: var(--cat-texto-suave);
+  margin: 0 0 var(--espaco-m) 0;
+  font-weight: 500;
+  text-align: center;
+}
+
+.detalhe-conteudo {
+  padding: var(--espaco-xl) 0;
+}
+
+.detalhe-conteudo .container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 var(--espaco-l);
+  text-align: center;
+}
+
+.detalhe-visual {
+  margin: 0 auto var(--espaco-xl) auto;
+  max-width: 480px;
+  width: 100%;
+  border-radius: var(--cat-raio-card);
+  overflow: hidden;
+  box-shadow: var(--cat-card-shadow);
+  border: var(--borda-sutil);
+}
+
+.detalhe-visual img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.credito-imagem {
+  font-size: 0.8rem;
+  color: var(--cat-texto-muto);
+  margin-top: var(--espaco-xs);
+  font-style: italic;
+}
+
+.alerta-pendente {
+  margin: 0 auto var(--espaco-xl) auto;
+  max-width: 720px;
+  padding: var(--espaco-m);
+  background: var(--cor-creme);
+  border: var(--borda-sutil);
+  border-radius: var(--cat-raio-card);
+  font-size: 0.9rem;
+  color: var(--cor-marrom-escuro);
+  text-align: center;
+}
+
+.alerta-pendente strong {
+  color: var(--cor-marrom-escuro);
+}
+
+.texto-artigo {
+  font-size: 1.125rem;
+  line-height: var(--linha-altura-leitura);
+  color: var(--cat-texto);
+  white-space: pre-wrap;
+  margin: 0 auto var(--espaco-xl) auto;
+  max-width: 720px;
+  text-align: justify;
+}
+
+.acoes-voltar {
+  margin-top: var(--espaco-xl);
+  display: flex;
+  justify-content: center;
+  gap: var(--espaco-m);
+  flex-wrap: wrap;
+}
+
+.info-card {
+  background: var(--cat-superficie);
+  border: var(--borda-sutil);
+  border-radius: var(--cat-raio-card);
+  padding: var(--espaco-l);
+}
+
+.info-titulo {
+  font-family: var(--fonte-titulos);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--cor-marrom-escuro);
+  margin: 0 0 var(--espaco-m) 0;
+}
+
+.info-linha {
+  display: flex;
+  gap: var(--espaco-m);
+  margin-bottom: var(--espaco-s);
+  font-size: 0.9rem;
+  color: var(--cat-texto);
+}
+
+.info-rotulo {
+  flex-shrink: 0;
+  font-weight: 600;
+  color: var(--cat-texto-muto);
+  font-size: 0.875rem;
+}
+
+.info-valor {
+  color: var(--cat-texto-suave);
+  font-weight: 500;
+}
+
+.artigos-relacionados {
+  margin-top: var(--espaco-xl);
+}
+
+.artigos-relacionados h3 {
+  font-family: var(--fonte-titulos);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--cor-marrom-escuro);
+  margin: 0 0 var(--espaco-m) 0;
+}
+
+.grade-relacionados {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--espaco-m);
+}
+
+/* ── Pagination ── */
+
+.paginacao {
+  margin-top: var(--espaco-xl);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--espaco-m);
+  flex-wrap: wrap;
+}
+
+.botao-paginacao {
+  padding: var(--espaco-s) var(--espaco-m);
+  border: var(--borda-sutil);
+  border-radius: var(--cat-raio-card);
+  background-color: var(--cat-superficie);
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--cat-texto-suave);
+  font-family: var(--fonte-interface);
+  transition: border-color var(--cat-transicao), background-color var(--cat-transicao);
+}
+
+.botao-paginacao:hover {
+  background-color: var(--cor-linha);
+  border-color: var(--cor-marrom);
+}
+
+.botao-paginacao:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Estados ── */
+
+.estado-vazio,
+.estado-erro,
+.estado-carregando {
+  text-align: center;
+  padding: var(--espaco-xl) var(--espaco-s);
+  font-size: 0.95rem;
+  color: var(--cat-texto-muto);
+}
+
+/* ── Mobile ── */
+
+@media (max-width: 768px) {
+  .catecismo-hero .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .catecismo-hero .hero-visual {
+    order: -1;
+  }
+
+  .catecismo-hero .container,
+  .arquivo-catecismo .container,
+  .detalhe-header .container,
+  .detalhe-conteudo .container {
+    padding: 0 var(--espaco-s);
+  }
+
+  .detalhe-grid {
+    grid-template-columns: 1fr;
+    gap: var(--espaco-l);
+  }
+
+  .detalhe-visual img {
+    aspect-ratio: 16 / 9;
+  }
+
+  .acoes-voltar {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 360px) {
+  .grade-artigos {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Redução de movimento ── */
+
+@media (prefers-reduced-motion: reduce) {
+  .card-artigo,
+  .botao-paginacao,
+  .botao-acento,
+  .botao-secundario {
+    transition: none;
+  }
+}

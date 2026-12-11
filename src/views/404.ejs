@@ -1,0 +1,23 @@
+<%- include('layout-base', {
+  titulo: 'Página não encontrada',
+  descricao: 'A página solicitada não existe no site da Paróquia Nossa Senhora do Carmo.',
+  classeBody: 'erro-404',
+  conteudo: `
+<section class="cabecalho-pagina scroll-reveal">
+  <div class="container">
+    <h1 class="texto-revelar">
+      <span class="linha">404 - Página não encontrada</span>
+    </h1>
+    <div class="texto-revelar">
+      <p class="subtitulo linha">Desculpe, a página que você procura não existe ou foi movida.</p>
+    </div>
+  </div>
+</section>
+
+<section class="conteudo-erro container scroll-reveal">
+  <div class="card-erro">
+    <p>Verifique o endereço digitado ou use o menu de navegação para encontrar o que você precisa.</p>
+    <a href="/" class="botao botao-acento linha">Voltar ao início</a>
+  </div>
+</section>
+` }) %>

@@ -1,0 +1,7 @@
+<%- include('layout-base', {
+  titulo: 'Catecismo - Paróquia Nossa Senhora do Carmo',
+  descricao: 'Arquivo de catequese com 54 artigos do Catecismo, organizados em quatro páginas. Conteúdo em preparação, sujeito à revisão pastoral.',
+  classeBody: 'catecismo',
+  cssExtra: '/assets/css/catecismo.css',
+  conteudo: include('catecismo-lista', { artigos: artigos, pagina: pagina, total_paginas: total_paginas, total: total, pagina_anterior: pagina_anterior, pagina_proxima: pagina_proxima })
+}) %>

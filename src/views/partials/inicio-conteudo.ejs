@@ -1,0 +1,68 @@
+<section class="hero scroll-reveal">
+  <div class="parallax-bg" data-parallax data-parallax-speed="0.4" style="background-image: url('/assets/images/igreja-fachada.png');"></div>
+  <div class="hero-conteudo">
+    <div class="hero-texto">
+      <h1 id="main-title" class="texto-revelar">
+        <span class="linha">Paróquia Nossa</span>
+        <span class="linha">Senhora do Carmo</span>
+      </h1>
+      <p class="location">Divisa Alegre – MG <span aria-hidden="true">·</span> Diocese de Araçuaí</p>
+      <div class="texto-revelar">
+        <p class="descricao-hero linha">Somos uma comunidade acolhedora, unida pela fé e pela esperança, que caminha ao encontro de Cristo por meio da oração, da celebração e do serviço ao próximo. Em Divisa Alegre, seguimos juntos, fortalecendo os laços de fraternidade, vivendo os ensinamentos do Evangelho e colocando nossa vida sob a proteção de Nossa Senhora do Carmo. Que todos encontrem aqui um lugar de acolhida, partilha e encontro com Deus.</p>
+      </div>
+      <div class="atalhos-hero texto-revelar">
+        <a href="/liturgia" class="atalho linha">Acessar a Liturgia <span class="arrow" aria-hidden="true">→</span></a>
+        <a href="/oracoes" class="atalho linha">Explorar Orações <span class="arrow" aria-hidden="true">→</span></a>
+        <a href="/catequese" class="atalho linha">Catequese <span class="arrow" aria-hidden="true">→</span></a>
+        <a href="/pastorais" class="atalho linha">Pastorais <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="secao-inicio scroll-reveal" aria-labelledby="titulo-acesso-secoes">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker">A vida da comunidade</p>
+        <h2 id="titulo-acesso-secoes">Acesse as seções</h2>
+      </div>
+      <p class="section-note">Informação e conteúdo paroquial em um só lugar.</p>
+    </div>
+    <div class="tiles">
+      <a class="tile" href="/liturgia" id="tile-liturgia"><span class="tile-label">Liturgia</span><span class="tile-mark" aria-hidden="true">✦</span></a>
+      <a class="tile" href="/oracoes" id="tile-oracoes"><span class="tile-label">Orações</span><span class="tile-mark" aria-hidden="true">✦</span></a>
+      <a class="tile" href="/catequese" id="tile-catequese"><span class="tile-label">Catequese</span><span class="tile-mark" aria-hidden="true">✦</span></a>
+      <a class="tile" href="/pastorais" id="tile-pastorais"><span class="tile-label">Pastorais</span><span class="tile-mark" aria-hidden="true">✦</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="patron-section scroll-reveal" aria-label="Nossa padroeira">
+  <img class="patron-seal" src="/assets/images/nossa-senhora-do-carmo.png" alt="Nossa Senhora do Carmo">
+  <div class="patron-copy">
+    <h2>Nossa Senhora do Carmo</h2>
+    <p>Padroeira da nossa paróquia, Senhora do Carmo, interceda por nós e por toda a comunidade de Divisa Alegre – MG.</p>
+  </div>
+</section>
+
+<section class="liturgia-destaque scroll-reveal">
+  <div class="container">
+    <div class="destaque-grid">
+      <div class="destaque-card lituriga-card">
+        <h2 class="titulo-liturgia-destaque">Liturgia do Dia</h2>
+        <div id="liturgia-dia-conteudo" class="estado-carregando">
+          <p>Carregando leituras do dia...</p>
+        </div>
+        <div id="liturgia-dia-erro" class="estado-erro" style="display:none;">
+          <p>Não foi possível carregar a liturgia de hoje.</p>
+          <button class="botao botao-secundario botao-tentar-novamente">Tentar novamente</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('agenda-horarios', { semana: semana }) %>
+
+<script src="/assets/js/inicio.js"></script>

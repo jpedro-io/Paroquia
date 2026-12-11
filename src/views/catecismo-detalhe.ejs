@@ -1,0 +1,65 @@
+<!-- Detalhe do artigo -->
+<section class="artigo-individual scroll-reveal">
+  <div class="container">
+    <div class="detalhe-header">
+      <div class="container">
+        <nav class="caminho-navegacao">
+          <a href="/catecismo" class="link-caminho">Catecismo</a>
+          <span class="separador-caminho">›</span>
+          <span class="atual-caminho"><%= typeof artigo !== 'undefined' && artigo ? escapar(artigo.title) : '' %></span>
+        </nav>
+        <div class="detalhe-meta-topo">
+          <span class="meta-badge categoria-badge">Catequese</span>
+          <span class="meta-badge">Artigo <%= typeof artigo !== 'undefined' && artigo ? (artigo.order ?? 0) : 0 %> de 54</span>
+          <span class="meta-badge">Página <%= typeof artigo !== 'undefined' && artigo ? (artigo.page ?? 0) : 0 %></span>
+        </div>
+        <h1 class="detalhe-titulo texto-revelar">
+          <span class="linha"><%= typeof artigo !== 'undefined' && artigo ? escapar(artigo.title) : '' %></span>
+        </h1>
+      </div>
+    </div>
+
+    <section class="detalhe-conteudo scroll-reveal">
+      <div class="container">
+        <div class="detalhe-grid">
+          <div class="detalhe-principal">
+            <div class="detalhe-visual">
+              <% if (typeof artigo !== 'undefined' && artigo && artigo.image_file) { %>
+              <img src="/assets/images/catecismo/<%= artigo.image_file %>"
+                   alt="<%= escapar(artigo.image_alt ?? 'Imagem ilustrativa do artigo') %>"
+                   loading="lazy">
+              <% } %>
+              <% if (typeof artigo !== 'undefined' && artigo) { %>
+                <% const credito = artigo.image_credit ?? ''; %>
+                <% if (credito !== '') { %>
+                  <p class="credito-imagem"><%= credito %></p>
+                <% } %>
+              <% } %>
+            </div>
+
+            <div class="conteudo-artigo">
+              <div class="texto-revelar">
+                <p class="detalhe-subtitulo linha">Estudo catequético · Conteúdo em revisão pastoral</p>
+              </div>
+
+              <% if (typeof artigo !== 'undefined' && artigo && artigo.conteudo) { %>
+                <div class="texto-revelar">
+                  <div class="texto-artigo texto-longo"><%= artigo.conteudo %></div>
+                </div>
+              <% } else { %>
+                <!-- Estado de conteúdo em preparação -->
+                <div class="alerta-pendente">
+                  <strong>Conteúdo em preparação.</strong> Este artigo está listado no índice, mas o texto integral ainda não foi conferido nem autorizado para publicação pela coordenação de catequese. Volte em breve.
+                </div>
+              <% } %>
+
+              <div class="acoes-voltar texto-revelar">
+                <a href="/catecismo" class="botao botao-secundario linha">← Voltar ao arquivo Catecismo</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>

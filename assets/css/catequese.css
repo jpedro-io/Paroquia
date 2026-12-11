@@ -1,0 +1,232 @@
+/* Catequese - Paróquia Nossa Senhora do Carmo (identidade visual de referência) */
+
+.cabecalho-pagina {
+  background-color: var(--cor-creme);
+  padding: var(--espaco-l) 0;
+  border-bottom: var(--borda-sutil);
+}
+
+.cabecalho-pagina h1 {
+  font-family: var(--fonte-titulos);
+  font-size: 2rem;
+  color: var(--cor-marrom);
+  margin-bottom: 0.5rem;
+}
+
+.subtitulo {
+  color: var(--cor-marrom-claro);
+  font-size: 0.95rem;
+}
+
+.indice-catequese {
+  padding: var(--espaco-xl) 0;
+  background: var(--cor-papel);
+}
+
+.busca-categoria {
+  display: flex;
+  gap: var(--espaco-m);
+  flex-wrap: wrap;
+  margin-bottom: var(--espaco-l);
+  align-items: end;
+}
+
+.campo-busca,
+.campo-categoria {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.campo-busca label,
+.campo-categoria label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--cor-marrom);
+}
+
+.campo-busca input,
+.campo-categoria select {
+  padding: 0.75rem;
+  border: var(--borda-sutil);
+  border-radius: var(--raio-s);
+  font-family: var(--fonte-interface);
+  font-size: 0.95rem;
+  min-width: 200px;
+}
+
+.grade-perguntas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--espaco-m);
+}
+
+.pergunta-card {
+  background-color: var(--cor-branco-quente);
+  border: var(--borda-sutil);
+  border-radius: var(--raio-m);
+  padding: var(--espaco-m);
+  box-shadow: var(--sombra-suave);
+  cursor: pointer;
+  transition: transform var(--transicao-suave), box-shadow var(--transicao-suave);
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.pergunta-card:hover {
+  transform: translateY(-2px);
+  border-color: #c6a86c;
+  box-shadow: 0 9px 23px rgba(67, 45, 32, 0.1);
+}
+
+.pergunta-categoria {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--cor-marrom);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.pergunta-texto {
+  font-family: var(--fonte-titulos);
+  font-size: 1.2rem;
+  color: var(--cor-marrom);
+  margin-bottom: var(--espaco-s);
+  line-height: 1.3;
+}
+
+.pergunta-resposta {
+  font-size: 0.95rem;
+  line-height: var(--linha-altura-base);
+  color: var(--cor-texto);
+  margin-bottom: var(--espaco-m);
+  padding: var(--espaco-s);
+  background-color: var(--cor-creme);
+  border-radius: var(--raio-s);
+}
+
+.status-revisao {
+  font-size: 0.8rem;
+  color: var(--cor-suave);
+  font-style: italic;
+  border-top: var(--borda-sutil);
+  padding-top: var(--espaco-s);
+}
+
+.status-pendente {
+  color: var(--cor-marrom-claro);
+  font-weight: 600;
+}
+
+.aviso-revisao {
+  background-color: var(--cor-creme);
+  border: var(--borda-sutil);
+  border-radius: var(--raio-m);
+  padding: var(--espaco-m);
+  margin-top: var(--espaco-l);
+}
+
+.aviso-revisao p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--cor-marrom);
+}
+
+/* Formulário de dúvida */
+.formulario-duvida {
+  padding: var(--espaco-xl) 0;
+  background-color: var(--cor-papel);
+}
+
+.card-duvida {
+  max-width: 600px;
+  margin: 0 auto;
+  background-color: var(--cor-branco-quente);
+  border: var(--borda-sutil);
+  border-radius: var(--raio-m);
+  padding: var(--espaco-l);
+  box-shadow: var(--sombra-suave);
+}
+
+.card-duvida h2 {
+  font-size: 1.75rem;
+  color: var(--cor-marrom);
+  margin-bottom: var(--espaco-s);
+}
+
+.explicacao-dados {
+  font-size: 0.95rem;
+  color: var(--cor-suave);
+  margin-bottom: var(--espaco-m);
+  line-height: var(--linha-altura-base);
+}
+
+.form-duvida {
+  display: grid;
+  gap: var(--espaco-m);
+}
+
+.campo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.campo-form label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--cor-marrom);
+}
+
+.campo-form input,
+.campo-form textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: var(--borda-sutil);
+  border-radius: var(--raio-s);
+  font-family: var(--fonte-interface);
+  font-size: 0.95rem;
+}
+
+.campo-form textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--cor-texto);
+}
+
+.checkbox-label input {
+  margin-top: 0.2rem;
+  width: auto;
+}
+
+.aviso-spam {
+  font-size: 0.85rem;
+  color: var(--cor-suave);
+  font-style: italic;
+  margin-top: var(--espaco-m);
+}
+
+@media (max-width: 768px) {
+  .busca-categoria {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .campo-busca input,
+  .campo-categoria select {
+    min-width: auto;
+  }
+
+  .card-duvida {
+    padding: var(--espaco-m);
+  }
+}

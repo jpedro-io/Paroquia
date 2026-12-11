@@ -1,0 +1,121 @@
+<section class="painel-agenda texto-revelar scroll-reveal">
+    <h1 class="linha">Agenda da Página Inicial</h1>
+    <p class="subtitulo linha">Configure os horários de cada dia da semana. Esses horários se repetem semanalmente na página inicial.</p>
+
+    <% if (erro) { %>
+        <div class="alerta alerta-erro"><%= escapar(erro) %></div>
+    <% } %>
+
+    <% if (sucesso) { %>
+        <div class="alerta alerta-sucesso">Agenda salva com sucesso.</div>
+    <% } %>
+
+    <form id="formAgenda" method="POST" action="/gestao/agenda">
+        <input type="hidden" name="acao" value="salvar">
+        <input type="hidden" name="total_dias" id="total_dias" value="<%= agenda.length %>">
+
+        <div class="grade-dias">
+            <% agenda.forEach(function(dia, dIdx) { %>
+            <input type="hidden" name="dia_dia_semana_<%= dIdx %>" value="<%= dia.dia_semana %>">
+            <input type="hidden" name="total_eventos_<%= dIdx %>" id="total_eventos_<%= dIdx %>" value="<%= (dia.eventos && dia.eventos.length) || 0 %>">
+
+            <div class="card-dia">
+                <div class="cabecalho-dia">
+                    <label class="label-dia"><%= dia.nome %></label>
+                </div>
+
+                <% if (dia.eventos && dia.eventos.length > 0) { %>
+                    <% dia.eventos.forEach(function(ev, eIdx) { %>
+                    <div class="linha-evento" id="linha_<%= dIdx %>_<%= eIdx %>">
+                        <div class="campo-evento">
+                            <input type="text" name="dia_<%= dIdx %>_evento_<%= eIdx %>_titulo" value="<%= ev.titulo %>" placeholder="Título do evento" class="input-titulo" <%= ev.negrito ? 'style="font-weight:bold"' : '' %>>
+                            <input type="hidden" name="dia_<%= dIdx %>_evento_<%= eIdx %>_negrito" value="<%= ev.negrito ? '1' : '0' }}" id="negrito_<%= dIdx %>_<%= eIdx %>">
+                        </div>
+                        <div class="campo-hora">
+                            <input type="text" name="dia_<%= dIdx %>_evento_<%= eIdx %>_hora" value="<%= ev.hora %>" placeholder="Hora" class="input-hora">
+                        </div>
+                        <button type="button" class="btn-negrito <%= ev.negrito ? 'ativo' : '' %>" onclick="toggleNegrito(<%= dIdx %>, <%= eIdx %>, this)">Negrito</button>
+                        <button type="button" class="btn-remover" onclick="removerLinha(<%= dIdx %>, <%= eIdx %>, this)">Remover</button>
+                    </div>
+                    <% }) %>
+                <% } else { %>
+                    <div class="sem-eventos">Sem eventos para este dia</div>
+                <% } %>
+                <button type="button" class="btn-adicionar linha" onclick="adicionarEvento(<%= dIdx %>)">+ Adicionar evento</button>
+            </div>
+            <% }) %>
+        </div>
+
+        <div class="botoes-form texto-revelar">
+            <button type="submit" class="botao botao-acento linha">Salvar Agenda</button>
+            <a href="/gestao" class="botao botao-secundario linha">Voltar ao Dashboard</a>
+        </div>
+    </form>
+</section>
+
+<script>
+function toggleNegrito(dIdx, eIdx, btn) {
+  const linha = document.getElementById('linha_' + dIdx + '_' + eIdx);
+  const inputTitulo = linha.querySelector('.input-titulo');
+  const inputNegrito = document.getElementById('negrito_' + dIdx + '_' + eIdx);
+  const ativo = btn.classList.contains('ativo');
+  if (ativo) {
+    btn.classList.remove('ativo');
+    inputTitulo.style.fontWeight = 'normal';
+    inputNegrito.value = '0';
+  } else {
+    btn.classList.add('ativo');
+    inputTitulo.style.fontWeight = 'bold';
+    inputNegrito.value = '1';
+  }
+}
+
+function adicionarEvento(diaIdx) {
+  const form = document.getElementById('formAgenda');
+  const cardDia = form.querySelectorAll('.card-dia')[diaIdx];
+  const totalInput = document.getElementById('total_eventos_' + diaIdx);
+  let total = parseInt(totalInput.value || '0');
+
+  const div = document.createElement('div');
+  div.id = 'linha_' + diaIdx + '_' + total;
+  div.className = 'linha-evento';
+  div.innerHTML = `
+    <div class="campo-evento">
+      <input type="text" name="dia_${diaIdx}_evento_${total}_titulo" placeholder="Título do evento" class="input-titulo">
+      <input type="hidden" name="dia_${diaIdx}_evento_${total}_negrito" value="0" id="negrito_${diaIdx}_${total}">
+    </div>
+    <div class="campo-hora">
+      <input type="text" name="dia_${diaIdx}_evento_${total}_hora" placeholder="Hora" class="input-hora">
+    </div>
+    <button type="button" class="btn-negrito" onclick="toggleNegrito(${diaIdx}, ${total}, this)">Negrito</button>
+    <button type="button" class="btn-remover" onclick="removerLinha(${diaIdx}, ${total}, this)">Remover</button>
+  `;
+
+  const semEventos = cardDia.querySelector('.sem-eventos');
+  if (semEventos) semEventos.remove();
+
+  const btnAdd = cardDia.querySelector('.btn-adicionar');
+  btnAdd.insertAdjacentElement('beforebegin', div);
+
+  totalInput.value = total + 1;
+}
+
+function removerLinha(dIdx, eIdx, btn) {
+  const linha = document.getElementById('linha_' + dIdx + '_' + eIdx);
+  if (!linha) return;
+  const cardDia = linha.closest('.card-dia');
+  linha.remove();
+
+  const restantes = cardDia.querySelectorAll('.linha-evento').length;
+  const totalInput = document.getElementById('total_eventos_' + dIdx);
+  if (totalInput) totalInput.value = restantes;
+
+  if (restantes === 0) {
+    const semEventos = document.createElement('div');
+    semEventos.className = 'sem-eventos';
+    semEventos.textContent = 'Sem eventos para este dia';
+    const btnAdd = cardDia.querySelector('.btn-adicionar');
+    btnAdd.insertAdjacentElement('beforebegin', semEventos);
+  }
+}
+</script>

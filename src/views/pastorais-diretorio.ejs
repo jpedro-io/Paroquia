@@ -1,0 +1,61 @@
+<!-- Hero da seção -->
+<section class="cabecalho-pagina pastorais-hero scroll-reveal">
+  <div class="parallax-bg" data-parallax data-parallax-speed="0.4" style="background-image: url('/assets/images/pastorais/pastorais.jpg');"></div>
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-conteudo">
+        <h1 class="hero-titulo texto-revelar">
+          <span class="linha">Pastorais</span>
+        </h1>
+        <p class="hero-subtitulo">Conheça as pastorais e os serviços da nossa comunidade. Descubra como cada missão contribui para acolher, evangelizar e servir com fé e alegria.</p>
+        <div class="hero-acoes">
+          <a href="/pastorais" class="botao botao-acento linha">Ver todas as pastorais →</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-imagem-wrapper">
+          <img src="/assets/images/pastorais/pastorais.jpg"
+               alt="Pastorais da Paróquia Nossa Senhora do Carmo"
+               class="hero-imagem"
+               loading="lazy">
+          <div class="hero-overlay"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Diretório de pastorais -->
+<section class="diretorio-pastorais container scroll-reveal" id="pastorais-conteudo">
+  <div class="grade-pastorais" id="grade-pastorais">
+    <% if (!pastorais || pastorais.length === 0) { %>
+      <div class="estado-vazio"><p>Não há pastorais cadastradas no momento.</p></div>
+    <% } else { %>
+      <% pastorais.forEach(function(p) { %>
+        <article class="pastoral-card">
+          <div class="pastoral-imagem<%= p.nome === 'PASCOM' ? ' pastoral-imagem--logo' : '' %>">
+            <img src="<%= p.imagem || '/assets/images/pastorais/pastorais.jpg' %>" alt="<%= p.nome %>" class="pastoral-foto<%= p.nome === 'PASCOM' ? ' pastoral-foto--logo' : '' %>" loading="lazy">
+          </div>
+          <h2 class="pastoral-nome"><%= p.nome %></h2>
+          <div class="pastoral-descricao">
+            <%= p.descricao %>
+          </div>
+          <div class="pastoral-meta">
+            <% if (p.responsavel) { %>
+              <span class="pastoral-responsavel"><strong>Responsável:</strong> <%= p.responsavel %></span>
+            <% } %>
+            <% if (p.contato) { %>
+              <span class="pastoral-contato"><strong>Contato:</strong> <%= p.contato %></span>
+            <% } %>
+            <% if (p.horario_encontro) { %>
+              <span class="pastoral-horario"><strong>Encontro:</strong> <%= p.horario_encontro %></span>
+            <% } %>
+          </div>
+          <div class="pastoral-chamada">
+            <%= p.chamada_participacao %>
+          </div>
+        </article>
+      <% }); %>
+    <% } %>
+  </div>
+</section>

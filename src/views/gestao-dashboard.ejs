@@ -1,0 +1,17 @@
+<%- include('layout-gestao', {
+  titulo: 'Dashboard - Gestão Paroquial',
+  paginaAtiva: 'dashboard',
+  conteudo: `
+<section class="painel-dashboard scroll-reveal">
+    <div class="texto-revelar">
+        <h1 class="linha">Dashboard</h1>
+        <p class="subtitulo linha">Gerencie a agenda de horários da paróquia.</p>
+    </div>
+    <div class="acao-rapida texto-revelar">
+        <h2 class="linha">Agenda da Semana</h2>
+        <div class="botoes-acao">
+            <a href="/gestao/agenda" class="botao botao-acento linha">Gerenciar agenda da página inicial</a>
+        </div>
+    </div>
+</section>
+` }) %>

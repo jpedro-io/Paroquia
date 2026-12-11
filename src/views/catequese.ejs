@@ -1,0 +1,79 @@
+<%- include('layout-base', {
+  titulo: 'Catequese - Paróquia Nossa Senhora do Carmo',
+  descricao: 'Perguntas e respostas de catequese da comunidade. Respostas marcadas como pendentes de revisão pastoral.',
+  classeBody: 'catequese',
+  cssExtra: '/assets/css/catequese.css',
+  conteudo: `
+<section class="cabecalho-pagina scroll-reveal">
+  <div class="container">
+    <h1 class="texto-revelar">
+      <span class="linha">Catequese</span>
+    </h1>
+    <div class="texto-revelar">
+      <p class="subtitulo linha">Perguntas da comunidade e respostas em revisão pastoral. As respostas não são posição oficial até serem aprovadas.</p>
+    </div>
+  </div>
+</section>
+
+<section class="indice-catequese container scroll-reveal">
+  <div class="busca-categoria">
+    <div class="campo-busca">
+      <label for="busca-catequese">Pesquisar perguntas:</label>
+      <input type="text" id="busca-catequese" name="busca" placeholder="Ex.: amém, comunhão...">
+    </div>
+    <div class="campo-categoria">
+      <label for="categoria-catequese">Categoria:</label>
+      <select id="categoria-catequese" name="categoria">
+        <option value="">Todas</option>
+        <option value="Sacramentos">Sacramentos</option>
+        <option value="Oração">Oração</option>
+        <option value="Missa">Missa</option>
+        <option value="Outras">Outras</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="lista-perguntas" class="grade-perguntas">
+    <div class="estado-carregando">
+      <p>Carregando perguntas...</p>
+    </div>
+  </div>
+
+  <div class="aviso-revisao">
+    <p><strong>Aviso:</strong> Todas as respostas estão marcadas como <em>pendentes de revisão pastoral</em> até serem fornecidas e aprovadas pela coordenação de catequese.</p>
+  </div>
+</section>
+
+<section class="formulario-duvida container scroll-reveal">
+  <div class="card-duvida">
+    <div class="texto-revelar">
+      <h2 class="linha">Enviar sua dúvida</h2>
+      <p class="explicacao-dados linha">Sua dúvida será recebida pela equipe de catequese e encaminhada para revisão pastoral. Os dados são usados apenas para responder sua pergunta e não serão compartilhados com terceiros.</p>
+    </div>
+    <form class="form-duvida" novalidate>
+      <div class="campo-form">
+        <label for="duvida-nome">Seu nome:</label>
+        <input type="text" id="duvida-nome" name="nome" placeholder="Seu nome" required>
+      </div>
+      <div class="campo-form">
+        <label for="duvida-email">E-mail (opcional):</label>
+        <input type="email" id="duvida-email" name="email" placeholder="seu@email.com">
+      </div>
+      <div class="campo-form">
+        <label for="duvida-pergunta">Sua dúvida:</label>
+        <textarea id="duvida-pergunta" name="pergunta" rows="4" placeholder="Escreva aqui sua dúvida sobre fé, catequese ou vida cristã..." required></textarea>
+      </div>
+      <div class="campo-form">
+        <label class="checkbox-label">
+          <input type="checkbox" name="consentimento" required>
+          Concordo que meus dados sejam usados apenas para responder minha dúvida.
+        </label>
+      </div>
+      <button type="submit" class="botao botao-acento linha">Enviar dúvida</button>
+    </form>
+    <p class="aviso-spam">Este formulário conta com proteção contra spam. Respostas são dadas após revisão pastoral.</p>
+  </div>
+</section>
+
+<script src="/assets/js/catequese.js"></script>
+` }) %>

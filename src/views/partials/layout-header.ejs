@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= titulo ?? 'Paróquia Nossa Senhora do Carmo' %> - Paróquia Nossa Senhora do Carmo, Divisa Alegre-MG</title>
+    <meta name="description" content="<%= descricao ?? 'Site da Paróquia Nossa Senhora do Carmo, Divisa Alegre, Diocese de Araçuaí (MG). Liturgia, orações, catequese e pastorais.' %>">
+    <meta name="theme-color" content="#6b4a34">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/design-system.css?v=20261211">
+    <link rel="stylesheet" href="/assets/css/layout.css?v=20261211">
+    <% if (cssExtra) { %>
+        <link rel="stylesheet" href="<%= cssExtra %>?v=20261211">
+    <% } %>
+    <link rel="icon" href="/assets/images/logo-paroquia.jpg" type="image/jpeg">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<% var ehCabecalhoTransparente = (typeof cabecalhoTransparente !== 'undefined' && cabecalhoTransparente !== null) ? cabecalhoTransparente : (classeBody === 'inicio' || classeBody === 'liturgia' || classeBody === 'catecismo' || classeBody === 'oracoes' || classeBody === 'pastorais'); %>
+<body class="pagina-<%= classeBody ?? 'publico' %>">
+    <a href="#conteudo" class="pular-para-conteudo">Pular para o conteúdo</a>
+
+    <header class="cabecalho <%= ehCabecalhoTransparente ? ' cabecalho-transparente' : '' %>">
+        <div class="cabecalho-interno container">
+            <div class="marca">
+                <a href="/" class="link-marca">
+                    <div class="marca-conteudo">
+                        <img src="/assets/images/logo-paroquia-cabecalho.png" alt="Logo da Paróquia Nossa Senhora do Carmo" class="logo-marca">
+                        <div class="texto-marca">
+                            <span class="nome-paroquia">Paróquia Nossa Senhora do Carmo</span>
+                            <span class="localidade">Divisa Alegre - MG · Diocese de Araçuaí</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="navegacao" id="navegacao-principal">
+                <div class="menu-titulo-mobile">
+                    <img src="/assets/images/logo-paroquia-cabecalho.png" alt="Logo da Paróquia" class="logo-menu-mobile">
+                    <div class="texto-menu-mobile">
+                        <span class="nome-paroquia">Paróquia Nossa Senhora do Carmo</span>
+                        <span class="localidade">Divisa Alegre - MG · Diocese de Araçuaí</span>
+                    </div>
+                </div>
+                <ul class="lista-navegacao">
+                    <li><a href="/">Início</a></li>
+                    <li><a href="/liturgia">Liturgia</a></li>
+                    <li><a href="/oracoes">Orações</a></li>
+                    <li><a href="/catecismo">Catecismo</a></li>
+                    <li><a href="/pastorais">Pastorais</a></li>
+                </ul>
+            </nav>
+
+            <div class="item-whatsapp">
+                <a href="https://wa.me/553399689813" class="btn-whatsapp" aria-label="Falar com a Paróquia pelo WhatsApp (33) 9968-9813">
+                    <img src="/assets/images/free-whatsapp-3d-icon-png-download-10367978.png" alt="WhatsApp" class="icone-whatsapp" width="20" height="20" aria-hidden="true">
+                    <span class="texto-whatsapp">WhatsApp</span>
+                </a>
+            </div>
+
+            <button class="botao-menu-mobile" id="botao-menu-mobile" aria-expanded="false" aria-controls="navegacao-principal">
+                <span class="linha-hamburguer"></span>
+                <span class="linha-hamburguer"></span>
+                <span class="linha-hamburguer"></span>
+                <span class="sr-only">Menu</span>
+            </button>
+        </div>
+    </header>
+    <button class="fundo-menu-mobile" id="fundo-menu-mobile" type="button" tabindex="-1" aria-label="Fechar menu"></button>
+
+    <main id="conteudo">

@@ -1,0 +1,407 @@
+/* Gestão - Paróquia Nossa Senhora do Carmo (identidade visual de referência) */
+
+.cabecalho-gestao {
+  background-color: var(--cor-marrom);
+  color: var(--cor-branco-quente);
+  border-bottom: 1px solid var(--cor-dourado);
+}
+
+.cabecalho-interno {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--espaco-s) 0;
+  max-width: 1080px;
+  margin: 0 auto;
+  width: 100%;
+  padding-left: var(--espaco-s);
+  padding-right: var(--espaco-s);
+  flex-wrap: wrap;
+  gap: var(--espaco-m);
+}
+
+.marca-gestao {
+  flex-shrink: 0;
+}
+
+.link-marca {
+  font-family: var(--fonte-titulos);
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--cor-branco-quente);
+}
+
+.nome-paroquia {
+  display: block;
+}
+
+.navegacao-gestao {
+  flex-grow: 1;
+}
+
+.lista-navegacao-gestao {
+  display: flex;
+  gap: var(--espaco-s);
+  list-style: none;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.lista-navegacao-gestao a {
+  color: var(--cor-linha);
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--raio-s);
+  transition: all var(--transicao-suave);
+}
+
+.lista-navegacao-gestao a:hover,
+.lista-navegacao-gestao a.ativo {
+  background-color: rgba(255, 250, 240, 0.15);
+  color: var(--cor-branco-quente);
+}
+
+.lista-navegacao-gestao a.ativo {
+  border-left: 3px solid var(--cor-dourado);
+  padding-left: 0.5rem;
+}
+
+.usuario-logado {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-s);
+  flex-shrink: 0;
+}
+
+.usuario-logado span {
+  font-size: 0.85rem;
+  color: var(--cor-linha);
+}
+
+.container-gestao {
+  padding: var(--espaco-xl) 0;
+  min-height: 60vh;
+  background: var(--cor-papel);
+}
+
+.titulo-pagina-gestao {
+  font-family: var(--fonte-titulos);
+  font-size: 2rem;
+  color: var(--cor-marrom);
+  margin-bottom: var(--espaco-l);
+}
+
+/* Login */
+.login-container {
+  display: flex;
+  justify-content: center;
+  padding: var(--espaco-xl) var(--espaco-s);
+}
+
+.login-card {
+  background-color: var(--cor-branco-quente);
+  border: var(--borda-sutil);
+  border-radius: var(--raio-m);
+  padding: var(--espaco-xl);
+  box-shadow: var(--sombra-media);
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: var(--espaco-l);
+}
+
+.login-header h1 {
+  font-family: var(--fonte-titulos);
+  font-size: 1.75rem;
+  color: var(--cor-marrom);
+  margin-bottom: 0.5rem;
+}
+
+.login-header p {
+  color: var(--cor-marrom-claro);
+  font-size: 0.9rem;
+}
+
+.alerta-erro {
+  background-color: #fdedec;
+  color: #7f1d1d;
+  border: 1px solid #fecaca;
+  border-radius: var(--raio-s);
+  padding: var(--espaco-m);
+  margin-bottom: var(--espaco-l);
+  font-size: 0.9rem;
+}
+
+.campo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: var(--espaco-m);
+}
+
+.campo-form label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--cor-marrom);
+}
+
+.campo-form input {
+  width: 100%;
+  padding: 0.75rem;
+  border: var(--borda-sutil);
+  border-radius: var(--raio-s);
+  font-family: var(--fonte-interface);
+  font-size: 0.95rem;
+}
+
+.campo-form input:focus {
+  outline: 2px solid var(--cor-marrom);
+  border-color: transparent;
+}
+
+.texto-ajuda {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--cor-suave);
+  margin-top: var(--espaco-m);
+}
+
+/* Dashboard */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--espaco-m);
+  margin-bottom: var(--espaco-xl);
+}
+
+.dashboard-card {
+  background-color: var(--cor-branco-quente);
+  border: var(--borda-sutil);
+  border-radius: var(--raio-m);
+  padding: var(--espaco-l);
+  box-shadow: var(--sombra-suave);
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-card h3 {
+  font-size: 1.1rem;
+  color: var(--cor-marrom);
+  margin-bottom: var(--espaco-s);
+}
+
+.numero-dashboard {
+  font-family: var(--fonte-titulos);
+  font-size: 2.5rem;
+  color: var(--cor-marrom);
+  font-weight: 900;
+  margin-bottom: 0.5rem;
+}
+
+.rotulo-dashboard {
+  font-size: 0.85rem;
+  color: var(--cor-suave);
+  margin-bottom: auto;
+}
+
+.destaque-dashboard {
+  background-color: var(--cor-creme);
+  border: var(--borda-sutil);
+  border-radius: var(--raio-m);
+  padding: var(--espaco-l);
+}
+
+.destaque-dashboard h3 {
+  font-size: 1.25rem;
+  color: var(--cor-marrom);
+  margin-bottom: var(--espaco-s);
+}
+
+.destaque-dashboard p {
+  margin: 0;
+  color: var(--cor-suave);
+}
+
+/* Tabelas e formulários de gestão */
+.tabela-gestao {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--cor-branco-quente);
+  border: var(--borda-sutil);
+  border-radius: var(--raio-m);
+  overflow: hidden;
+}
+
+.tabela-gestao th,
+.tabela-gestao td {
+  padding: var(--espaco-m);
+  text-align: left;
+  border-bottom: var(--borda-sutil);
+}
+
+.tabela-gestao th {
+  background-color: var(--cor-linha);
+  font-weight: 600;
+  color: var(--cor-marrom);
+  font-size: 0.9rem;
+}
+
+.tabela-gestao td {
+  font-size: 0.9rem;
+  color: var(--cor-texto);
+}
+
+.tabela-gestao tr:last-child td {
+  border-bottom: none;
+}
+
+.tabela-gestao tr:hover td {
+  background-color: var(--cor-creme);
+}
+
+.botoes-acao {
+  display: flex;
+  gap: var(--espaco-s);
+}
+
+.botao-acao {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+  border: none;
+  border-radius: var(--raio-s);
+  cursor: pointer;
+  color: var(--cor-branco-quente);
+}
+
+.botao-editar {
+  background-color: var(--cor-marrom);
+}
+
+.botao-editar:hover {
+  background-color: #342318;
+}
+
+.botao-excluir {
+  background-color: #dc2626;
+}
+
+.botao-excluir:hover {
+  background-color: #b91c1c;
+}
+
+.botao-publicar {
+  background-color: var(--cor-dourado);
+  color: var(--cor-marrom);
+}
+
+.botao-publicar:hover {
+  background-color: #b78947;
+}
+
+.form-gestao {
+  background-color: var(--cor-branco-quente);
+  border: var(--borda-sutil);
+  border-radius: var(--raio-m);
+  padding: var(--espaco-l);
+  box-shadow: var(--sombra-suave);
+  max-width: 700px;
+}
+
+.form-gestao h2 {
+  font-family: var(--fonte-titulos);
+  font-size: 1.75rem;
+  color: var(--cor-marrom);
+  margin-bottom: var(--espaco-l);
+}
+
+.form-gestao .campo-form {
+  margin-bottom: var(--espaco-m);
+}
+
+.form-gestao textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: var(--borda-sutil);
+  border-radius: var(--raio-s);
+  font-family: var(--fonte-interface);
+  font-size: 0.95rem;
+  resize: vertical;
+  min-height: 120px;
+}
+
+.form-gestao select {
+  width: 100%;
+  padding: 0.75rem;
+  border: var(--borda-sutil);
+  border-radius: var(--raio-s);
+  font-family: var(--fonte-interface);
+  font-size: 0.95rem;
+}
+
+.mensagem-sucesso {
+  background-color: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+  border-radius: var(--raio-s);
+  padding: var(--espaco-m);
+  margin-bottom: var(--espaco-l);
+  font-size: 0.9rem;
+}
+
+.mensagem-erro {
+  background-color: #fdedec;
+  color: #7f1d1d;
+  border: 1px solid #fecaca;
+  border-radius: var(--raio-s);
+  padding: var(--espaco-m);
+  margin-bottom: var(--espaco-l);
+  font-size: 0.9rem;
+}
+
+.campo-preencher {
+  color: #888;
+  font-style: italic;
+}
+
+@media (max-width: 768px) {
+  .cabecalho-interno {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--espaco-m);
+  }
+
+  .navegacao-gestao {
+    order: 3;
+  }
+
+  .usuario-logado {
+    order: 2;
+    justify-content: space-between;
+  }
+
+  .lista-navegacao-gestao {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .lista-navegacao-gestao li {
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .lista-navegacao-gestao li:last-child {
+    border-bottom: none;
+  }
+
+  .lista-navegacao-gestao a {
+    display: block;
+    padding: 0.75rem 0;
+  }
+
+  .form-gestao {
+    padding: var(--espaco-m);
+  }
+}

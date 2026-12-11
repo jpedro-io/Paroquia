@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= titulo %></title>
+  <meta name="description" content="<%= descricao %>">
+  <link rel="stylesheet" href="/assets/css/gestao.css">
+</head>
+<body class="<%= classeBody %>">
+  <main class="login-gestao">
+    <section class="painel-login scroll-reveal" aria-labelledby="titulo-login">
+      <div class="texto-revelar">
+        <h1 id="titulo-login" class="linha">Acesso à gestão</h1>
+        <p class="linha">Paróquia Nossa Senhora do Carmo</p>
+      </div>
+      <% if (erro) { %>
+        <p class="erro-login" role="alert"><%= erro %></p>
+      <% } %>
+      <form method="POST" action="/gestao/login">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+        <label for="senha">Senha</label>
+        <input id="senha" name="senha" type="password" autocomplete="current-password" required>
+        <button type="submit" class="botao botao-acento linha">Entrar</button>
+      </form>
+      <a href="/">Voltar ao site</a>
+    </section>
+  </main>
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>

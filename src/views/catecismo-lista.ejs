@@ -1,0 +1,91 @@
+<!-- Hero da seção -->
+<section class="cabecalho-pagina catecismo-hero scroll-reveal">
+  <div class="parallax-bg" data-parallax data-parallax-speed="0.4" style="background-image: url('/assets/images/catecismo/01-catecismo-introducao.jpg');"></div>
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-conteudo">
+        <h1 class="hero-titulo texto-revelar">
+          <span class="linha">Catecismo</span>
+        </h1>
+        <p class="hero-subtitulo">Um espaço de formação para conhecer melhor a fé católica, aprofundar os ensinamentos da Igreja e crescer na vivência do Evangelho.</p>
+        <div class="hero-acoes">
+          <a href="/catecismo" class="botao botao-acento">Ver todos os artigos →</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-imagem-wrapper">
+          <img src="/assets/images/catecismo/01-catecismo-introducao.jpg"
+               alt="Livros antigos abertos junto a uma vela acesa"
+               class="hero-imagem"
+               loading="lazy">
+          <div class="hero-overlay">
+            <span class="hero-badge">54 artigos · 4 páginas</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Arquivo / listagem -->
+<section class="arquivo-catecismo scroll-reveal">
+  <div class="container">
+    <div class="cabecalho-secao">
+      <span class="secao-kicker">Artigos do Catecismo</span>
+      <div class="texto-revelar">
+        <h2 class="secao-titulo linha">Estudos catequéticos</h2>
+      </div>
+    </div>
+
+    <% if (!artigos || artigos.length === 0) { %>
+      <div class="estado-vazio">
+        <p>Não há artigos disponíveis nesta página.</p>
+      </div>
+    <% } else { %>
+      <div class="grade-artigos">
+        <% artigos.forEach(function(artigo) { %>
+          <a href="/catecismo-item?slug=<%= artigo.slug %>" class="card-artigo" aria-label="Acessar artigo: <%= escapar(artigo.title) %>">
+            <div class="card-visual">
+              <% const caminhoImagem = artigo.image_file ? '/assets/images/catecismo/' + artigo.image_file : '/assets/images/catecismo/placeholder.jpg'; %>
+              <img src="<%= caminhoImagem %>"
+                   alt="<%= escapar(artigo.image_alt ?? 'Imagem ilustrativa do artigo') %>"
+                   class="card-imagem"
+                   loading="lazy"
+                   width="400" height="267">
+              <div class="card-sombra"></div>
+            </div>
+            <div class="card-conteudo">
+              <span class="card-tipo">Artigo <%= artigo.order ?? 0 %> de 54</span>
+              <h2 class="card-titulo"><%= escapar(artigo.title) %></h2>
+              <p class="card-descricao"><%= escapar(artigo.title) %></p>
+              <div class="card-meta">
+                <span>Página <%= artigo.page ?? 0 %></span>
+              </div>
+            </div>
+          </a>
+        <% }); %>
+      </div>
+
+      <!-- Paginação -->
+      <% if (total_paginas > 1) { %>
+        <div class="paginacao texto-revelar">
+          <% if (pagina_anterior !== null) { %>
+            <a href="/catecismo?pagina=<%= pagina_anterior %>" class="botao-paginacao linha">← Página anterior</a>
+          <% } else { %>
+            <button class="botao-paginacao linha" disabled>← Página anterior</button>
+          <% } %>
+
+          <span class="info-paginacao linha">
+            Página <%= pagina %> de <%= total_paginas %> &middot; <%= total %> artigos
+          </span>
+
+          <% if (pagina_proxima !== null) { %>
+            <a href="/catecismo?pagina=<%= pagina_proxima %>" class="botao-paginacao linha">Próxima página →</a>
+          <% } else { %>
+            <button class="botao-paginacao linha" disabled>Próxima página →</button>
+          <% } %>
+        </div>
+      <% } %>
+    <% } %>
+  </div>
+</section>

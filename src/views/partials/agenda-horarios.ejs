@@ -1,0 +1,31 @@
+<section class="agenda-horarios scroll-reveal">
+  <div class="container">
+    <div class="texto-revelar">
+      <h2 class="titulo-agenda linha">Agenda e Horários</h2>
+      
+    </div>
+    <div class="agenda-semanal">
+      <% (semana || []).forEach(function(d) { %>
+        <article class="agenda-dia">
+          <div class="agenda-data">
+            <span class="dia-nome"><%= d.nome %></span>
+            <span class="dia-numero"><%= d.numero %></span>
+          </div>
+          <div class="dia-eventos">
+            <% if (d.eventos && d.eventos.length > 0) { %>
+              <% d.eventos.forEach(function(ev) { %>
+                <p class="evento-linha">
+                  <strong class="evento-titulo"><%= ev.titulo %></strong>
+                  <span class="evento-hora"><%= ev.hora %></span>
+                </p>
+              <% }); %>
+            <% } else { %>
+              <p class="sem-celebracoes">Sem celebrações agendadas</p>
+            <% } %>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+    <p class="aviso-agenda">Horários da semana atual. Consulte a paróquia para confirmações.</p>
+  </div>
+</section>

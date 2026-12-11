@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "nome": "PASCOM",
+    "descricao": "A Pastoral da Comunicação (PASCOM) é responsável por comunicar a Boa Nova de Jesus Cristo por meio dos meios de comunicação, divulgando as ações, celebrações e eventos da Paróquia Nossa Senhora do Carmo. Atua na produção de conteúdos para redes sociais, boletins, site paroquial e registros fotográficos e audiovisuais das celebrações.",
+    "imagem": "/assets/images/pastorais/logo-pascom.png",
+    "responsavel": "Fabrizio Ferreira",
+    "horario_encontro": "Reuniões periódicas conforme escala de publicações",
+    "chamada_participacao": "Quer ajudar a comunicar a fé? Junte-se à PASCOM e contribua com sua criatividade e talento.",
+    "ativo": true
+  },
+  {
+    "id": 2,
+    "nome": "Dízimo",
+    "descricao": "A Pastoral do Dízimo promove a partilha dos bens entre os irmãos, ajudando na manutenção da paróquia e nas obras de caridade. O dízimo é um gesto de gratidão a Deus e de solidariedade com a comunidade.",
+    "imagem": "/assets/images/pastorais/dizimo.jpg",
+    "responsavel": "Coordenação do Dízimo",
+    "horario_encontro": "Reuniões mensais",
+    "chamada_participacao": "Participe da Pastoral do Dízimo e ajude a sustentar a missão da paróquia.",
+    "ativo": true
+  },
+  {
+    "id": 3,
+    "nome": "Sobriedade",
+    "descricao": "A Pastoral da Sobriedade acolhe e acompanha pessoas em processo de recuperação da dependência química e seus familiares, oferecendo apoio espiritual, psicológico e social no caminho da sobriedade.",
+    "imagem": "/assets/images/pastorais/sobriedade.jpg",
+    "responsavel": "Coordenação da Sobriedade",
+    "horario_encontro": "Encontros semanais",
+    "chamada_participacao": "Se você ou alguém que você conhece precisa de apoio, procure a Pastoral da Sobriedade.",
+    "ativo": true
+  },
+  {
+    "id": 4,
+    "nome": "Social",
+    "descricao": "A Pastoral Social promove a caridade e a solidariedade, atendendo famílias em situação de vulnerabilidade com cestas básicas, roupas, atendimento e encaminhamentos para serviços sociais.",
+    "imagem": "/assets/images/pastorais/social.jpg",
+    "responsavel": "Coordenação Social",
+    "horario_encontro": "Atendimentos semanais",
+    "chamada_participacao": "Doe seu tempo ou seus recursos. Ajude quem precisa por meio da Pastoral Social.",
+    "ativo": true
+  },
+  {
+    "id": 5,
+    "nome": "Pessoa Idosa",
+    "descricao": "A Pastoral da Pessoa Idosa cuida dos idosos da comunidade, levando a Palavra de Deus, visitas domiciliares, momentos de oração e atenção especial aos idosos acamados ou em casas de repouso.",
+    "imagem": "/assets/images/pastorais/idosa.jpg",
+    "responsavel": "Coordenação da Pessoa Idosa",
+    "horario_encontro": "Visitas semanais",
+    "chamada_participacao": "Visite um idoso. Leve esperança, afeto e a presença de Cristo aos idosos da paróquia.",
+    "ativo": true
+  }
+]

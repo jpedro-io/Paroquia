@@ -1,0 +1,909 @@
+/* Layout - Paróquia Nossa Senhora do Carmo */
+
+/* Link pular para conteúdo */
+.pular-para-conteudo {
+  position: absolute;
+  top: -10000px;
+  left: 0;
+  background: var(--cor-marrom);
+  color: var(--cor-branco-quente);
+  padding: var(--espaco-s);
+  z-index: 10000;
+  transition: top 0.2s;
+  border-radius: var(--raio-m);
+}
+
+.pular-para-conteudo:focus {
+  top: var(--espaco-s);
+  left: var(--espaco-s);
+}
+
+/* Cabeçalho (desktop) */
+.cabecalho {
+  background-color: var(--cor-marrom);
+  color: var(--cor-branco-quente);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 3px solid var(--cor-dourado);
+}
+
+.cabecalho-interno {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-m);
+  padding: 14px 0.5rem;
+  width: 100%;
+  min-height: 98px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-s);
+  flex-shrink: 0;
+}
+
+.logo-marca {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+  flex-shrink: 0;
+}
+
+.marca-conteudo {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-s);
+}
+
+.texto-marca {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espaco-xs);
+}
+
+.nome-paroquia {
+  font-family: var(--fonte-titulos);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--cor-branco-quente);
+  line-height: 1.12;
+  letter-spacing: -0.25px;
+}
+
+.localidade {
+  font-family: var(--fonte-interface);
+  font-size: 0.8rem;
+  color: #e4d7c8;
+  margin-top: 0;
+  letter-spacing: 0.02em;
+}
+
+.navegacao {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex: 1;
+  justify-content: center;
+}
+
+.menu-titulo-mobile {
+  display: none;
+}
+
+.lista-navegacao {
+  display: flex;
+  gap: 6px;
+  list-style: none;
+  align-items: center;
+}
+
+.lista-navegacao a {
+  color: #f9f4ec;
+  font-weight: 650;
+  font-size: 1.1875rem;
+  padding: 12px 14px;
+  border-radius: 999px;
+  transition: 0.18s ease;
+  white-space: nowrap;
+}
+
+.lista-navegacao a:hover,
+.lista-navegacao a:focus-visible {
+  background: #fffaf0;
+  color: var(--cor-marrom);
+}
+
+.lista-navegacao a:focus-visible {
+  outline: 2px solid var(--cor-dourado);
+  outline-offset: 2px;
+}
+
+/* Botão WhatsApp no cabeçalho (desktop) */
+.item-whatsapp {
+}
+
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-xs);
+  background: #25D366;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 10px 16px;
+  border-radius: var(--raio-m);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.btn-whatsapp:hover {
+  background: #1ebe5b;
+  transform: translateY(-1px);
+}
+
+.btn-whatsapp:focus-visible {
+  outline: 2px solid var(--cor-branco-quente);
+  outline-offset: 2px;
+}
+
+.icone-whatsapp {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.texto-whatsapp {
+  font-family: var(--fonte-interface);
+  letter-spacing: 0.1em;
+}
+
+.numero-whatsapp {
+  display: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Cabeçalho transparente sobre hero (desktop) */
+.cabecalho-transparente {
+  background: transparent !important;
+  background-image: none !important;
+  color: var(--cor-branco-quente);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 30;
+  border-bottom: none;
+}
+
+.cabecalho-transparente .cabecalho-interno {
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espaco-m);
+  padding: 20px 0.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.cabecalho-transparente .marca {
+  flex-shrink: 0;
+}
+
+.cabecalho-transparente .logo-marca {
+  width: 90px;
+  height: 90px;
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+}
+
+.cabecalho-transparente .nome-paroquia {
+  color: var(--cor-branco-quente);
+  font-size: 1.35rem;
+}
+
+.cabecalho-transparente .localidade {
+  color: #eaddc8;
+  font-size: 0.85rem;
+}
+
+.cabecalho-transparente .navegacao {
+  flex: 1;
+  justify-content: center;
+}
+
+.cabecalho-transparente .lista-navegacao a {
+  color: var(--cor-branco-quente);
+  font-size: 1.05rem;
+  padding: 10px 13px;
+  border-radius: 999px;
+}
+
+.cabecalho-transparente .lista-navegacao a:hover,
+.cabecalho-transparente .lista-navegacao a:focus-visible {
+  background: rgba(255, 250, 240, 0.9);
+  color: var(--cor-marrom);
+}
+
+.cabecalho-transparente .item-whatsapp {
+  flex-shrink: 0;
+}
+
+.cabecalho-transparente .btn-whatsapp {
+  background: #25D366;
+  color: var(--cor-branco-quente);
+  font-size: 0.95rem;
+  padding: 10px 16px;
+  gap: var(--espaco-xs);
+}
+
+.cabecalho-transparente .btn-whatsapp:hover {
+  background: #1ebe5b;
+}
+
+.cabecalho-transparente .btn-whatsapp:focus-visible {
+  outline: 2px solid var(--cor-branco-quente);
+  outline-offset: 2px;
+}
+
+.cabecalho-transparente .icone-whatsapp {
+  filter: none;
+}
+
+.cabecalho-transparente .texto-whatsapp {
+  color: var(--cor-branco-quente);
+  font-size: 0.95rem;
+}
+
+.cabecalho-transparente .numero-whatsapp {
+  display: inline;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--cor-branco-quente);
+}
+
+.cabecalho-transparente .botao-menu-mobile {
+  display: none;
+}
+
+.cabecalho-transparente .botao-menu-mobile .linha-hamburguer {
+  background-color: var(--cor-branco-quente);
+}
+
+/* Botão menu mobile (desktop - escondido) */
+.botao-menu-mobile {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--espaco-xs);
+  flex-shrink: 0;
+}
+
+.linha-hamburguer {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background-color: var(--cor-branco-quente);
+  margin: 4px 0;
+  transition: transform 0.25s, opacity 0.25s;
+}
+
+.fundo-menu-mobile {
+  display: none;
+}
+
+/* Camada parallax discreta em heroes */
+.parallax-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Hero da página inicial */
+body.pagina-inicio .hero {
+  position: relative;
+  margin-top: 0;
+  z-index: 10;
+  padding-top: 0;
+}
+
+body.pagina-inicio .hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.35) 100%), url('/assets/images/igreja-fachada.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 1;
+  pointer-events: none;
+}
+
+body.inicio .hero-conteudo {
+  position: relative;
+  z-index: 15;
+}
+
+body.inicio .hero-texto .eyebrow,
+body.inicio .hero-texto h1,
+body.inicio .hero-texto .location,
+body.inicio .hero-texto .descricao-hero,
+body.inicio .atalho {
+  position: relative;
+  z-index: 15;
+}
+
+/* Hero das outras páginas */
+body.pagina-catecismo .cabecalho-pagina.catecismo-hero,
+body.pagina-oracoes .hero-oracoes,
+body.pagina-liturgia .cabecalho-pagina.liturgia-hero,
+body.pagina-pastorais .cabecalho-pagina.pastorais-hero {
+  position: relative;
+  z-index: 10;
+}
+
+body.pagina-catecismo .catecismo-hero .container,
+body.pagina-oracoes .hero-oracoes .container,
+body.pagina-liturgia .liturgia-hero .container,
+body.pagina-pastorais .pastorais-hero .container {
+  padding-top: 140px !important;
+  padding-bottom: 40px;
+}
+
+/* ── Mobile: até 768px ── */
+@media (max-width: 768px) {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  /* Cabeçalho mobile */
+  .cabecalho,
+  .cabecalho-transparente {
+    z-index: 1001;
+    background-color: transparent !important;
+    border-bottom: none !important;
+  }
+
+  .cabecalho-interno {
+    min-height: 78px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 16px;
+  }
+
+  .marca {
+    justify-content: flex-start;
+    flex-direction: row;
+    text-align: left;
+  }
+
+  .marca-conteudo {
+    gap: 10px;
+  }
+
+  .logo-marca,
+  .cabecalho-transparente .logo-marca {
+    width: 58px;
+    height: 58px;
+  }
+
+  .nome-paroquia,
+  .cabecalho-transparente .nome-paroquia {
+    max-width: 220px;
+    font-size: 14px;
+  }
+
+  .localidade,
+  .cabecalho-transparente .localidade {
+    font-size: 10px;
+  }
+
+  /* Botão menu mobile */
+  .botao-menu-mobile {
+    display: flex;
+    position: relative;
+    z-index: 1003;
+    width: 48px;
+    height: 48px;
+    align-items: flex-start;
+    justify-content: flex-start;
+    flex-direction: column;
+  }
+
+  .cabecalho-transparente .botao-menu-mobile {
+    display: flex;
+  }
+  .linha-hamburguer {
+    width: 24px;
+  }
+
+  .botao-menu-mobile[aria-expanded="true"] .linha-hamburguer:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .botao-menu-mobile[aria-expanded="true"] .linha-hamburguer:nth-child(2) {
+    opacity: 0;
+  }
+
+  .botao-menu-mobile[aria-expanded="true"] .linha-hamburguer:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  /* Navegação mobile (menu lateral) */
+  .navegacao,
+  .cabecalho-transparente .navegacao {
+    position: fixed;
+    z-index: 1002;
+    top: 0;
+    left: auto;
+    right: 0;
+    width: min(88vw, 360px);
+    height: 100dvh;
+    background: transparent !important;
+    backdrop-filter: blur(18px) !important;
+    -webkit-backdrop-filter: blur(18px) !important;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: 16px 20px 32px;
+    display: none;
+    border-left: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: none;
+  }
+
+  .navegacao.aberto {
+    display: flex;
+  }
+
+  .cabecalho-transparente .navegacao {
+    order: initial;
+  }
+
+  /* Título dentro do menu mobile - cabeçalho no topo, sem botão X */
+  .menu-titulo-mobile {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 20px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    width: 100%;
+    position: sticky;
+    top: 0;
+    background: inherit;
+    z-index: 1003;
+  }
+
+  /* Esconde o botão hamburguer/X quando o menu está aberto */
+  .botao-menu-mobile[aria-expanded="true"] {
+    display: none;
+  }
+
+  .logo-menu-mobile {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    flex-shrink: 1;
+  }
+
+  .texto-menu-mobile {
+    flex: 1;
+    min-width: 1;
+  }
+
+  .menu-titulo-mobile .nome-paroquia {
+    display: block;
+    color: var(--cor-branco-quente);
+    font-size: 1rem;
+    max-width: none;
+  }
+
+  .menu-titulo-mobile .localidade {
+    display: block;
+    color: #e4d7c8;
+    margin-top: 2px;
+    font-size: 0.7rem;
+    max-width: none;
+  }
+
+  .menu-titulo-mobile .nome-paroquia,
+  .menu-titulo-mobile .localidade {
+    max-width: none;
+  }
+
+  /* Links da navegação mobile */
+  .lista-navegacao {
+    flex-direction: column;
+    gap: 0;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .lista-navegacao li {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .lista-navegacao li:last-child {
+    border-bottom: none;
+  }
+
+  .lista-navegacao a {
+    display: block;
+    min-height: 52px;
+    padding: 14px 10px;
+    border-radius: 0;
+    color: var(--cor-branco-quente);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .lista-navegacao a:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--cor-dourado);
+  }
+
+  /* WhatsApp mobile */
+  .item-whatsapp,
+  .cabecalho-transparente .item-whatsapp {
+    display: none;
+  }
+
+  .item-whatsapp-mobile,
+  .item-whatsapp-mobile .btn-whatsapp-mobile {
+    display: block;
+  }
+
+  .item-whatsapp-mobile {
+    margin-top: 24px;
+    border-bottom: none !important;
+    width: 100%;
+  }
+
+  .btn-whatsapp-mobile {
+    min-height: 52px;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    border-radius: 12px;
+    background: #25D366;
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+  }
+
+  /* Fundo desfoque do menu */
+  .fundo-menu-mobile {
+    position: fixed;
+    z-index: 900;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    border: none;
+    background: rgba(53, 42, 34, 0.35);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  body.menu-mobile-aberto .fundo-menu-mobile {
+    display: block;
+    opacity: 1;
+  }
+
+  body.menu-mobile-aberto {
+    overflow: hidden;
+  }
+
+  /* Rodapé mobile */
+  .rodape {
+    padding: var(--espaco-l) 0 var(--espaco-s) 0;
+  }
+
+  .rodape-conteudo {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--espaco-m);
+    padding-left: var(--espaco-s);
+    padding-right: var(--espaco-s);
+    padding-bottom: var(--espaco-m);
+    max-width: 100%;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .rodape-coluna {
+    min-width: auto;
+    width: 100%;
+  }
+
+  .rodape-coluna h3 {
+    text-align: left;
+  }
+
+  .endereco-rodape {
+    text-align: left;
+  }
+
+  .redes-sociais {
+    justify-content: left;
+  }
+
+  .logo-pascom {
+    max-width: 140px;
+  }
+
+  .rodape-coluna-assinatura {
+    text-align: center;
+  }
+
+  .assinatura-pascom p,
+  .texto-direitos,
+  .texto-producao {
+    text-align: center;
+  }
+
+  .rodape-final {
+    padding-left: var(--espaco-s);
+    padding-right: var(--espaco-s);
+  }
+
+  .texto-copyright {
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+}
+
+/* ── Celular pequeno: até 480px ── */
+@media (max-width: 480px) {
+  .nome-paroquia {
+    font-size: 1.1rem;
+  }
+
+  .rodape-conteudo {
+    gap: var(--espaco-s);
+    padding-left: var(--espaco-xs);
+    padding-right: var(--espaco-xs);
+  }
+
+  .logo-pascom {
+    max-width: 120px;
+  }
+
+  .rodape-coluna h3 {
+    font-size: 1rem;
+  }
+
+  .rodape-coluna p,
+  .endereco-rodape,
+  .redes-sociais a,
+  .assinatura-pascom p,
+  .texto-direitos,
+  .texto-producao {
+    font-size: 0.8rem;
+  }
+
+  .texto-copyright {
+    font-size: 0.7rem;
+  }
+
+  .navegacao {
+    justify-content: flex-start;
+  }
+
+  .logo-marca {
+    width: 55px;
+    height: 55px;
+  }
+
+  .nome-paroquia {
+    font-size: 18px;
+  }
+
+  .localidade {
+    font-size: 11px;
+  }
+
+  .lista-navegacao a {
+    font-size: 12px;
+    padding: 8px 9px;
+  }
+}
+
+/* Cabeçalho marrom nas páginas de item do catecismo — também no mobile */
+@media (max-width: 768px) {
+  body.pagina-catecismo-item .cabecalho,
+  body.pagina-catecismo-item .cabecalho-transparente {
+    background-color: var(--cor-marrom) !important;
+    border-bottom: 3px solid var(--cor-dourado) !important;
+  }
+
+  body.pagina-catecismo-item .navegacao {
+    background: var(--cor-marrom) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  body.pagina-oracao-detalhe .cabecalho,
+  body.pagina-oracao-detalhe .cabecalho-transparente {
+    background-color: var(--cor-marrom) !important;
+    border-bottom: 3px solid var(--cor-dourado) !important;
+  }
+
+  body.pagina-oracao-detalhe .navegacao {
+    background: var(--cor-marrom) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+/* ── Rodapé (desktop) ── */
+.rodape {
+  background: var(--cor-marrom);
+  color: var(--cor-branco-quente);
+  border-top: 2px solid var(--cor-dourado);
+  padding: var(--espaco-xl) 0 var(--espaco-m) 0;
+}
+
+.rodape-conteudo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-xl);
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  padding-left: var(--espaco-s);
+  padding-right: var(--espaco-s);
+  padding-bottom: var(--espaco-xl);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.rodape-coluna {
+  flex: 1;
+  min-width: 220px;
+}
+
+.rodape-coluna h3 {
+  font-family: var(--fonte-titulos);
+  font-size: 1.1rem;
+  font-weight: var(--peso-destaque);
+  color: var(--cor-branco-quente);
+  margin: 0 0 var(--espaco-s) 0;
+  line-height: 1.3;
+}
+
+.rodape-coluna p {
+  color: #e4d7c8;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.endereco-rodape {
+  font-weight: var(--peso-destaque);
+  color: var(--cor-branco-quente);
+  margin-bottom: var(--espaco-s);
+}
+
+.redes-sociais {
+  display: flex;
+  gap: var(--espaco-s);
+  margin-top: var(--espaco-xs);
+}
+
+.redes-sociais a {
+  color: #e4d7c8;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.redes-sociais a:hover {
+  color: var(--cor-dourado);
+  text-decoration: underline;
+}
+
+/* Logo PASCOM centralizada */
+.rodape-coluna-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-pascom {
+  max-width: 160px;
+  height: auto;
+  object-fit: contain;
+  background: var(--cor-branco-quente);
+  border-radius: var(--raio-card);
+  padding: 0;
+}
+
+/* Coluna assinatura */
+.rodape-coluna-assinatura {
+  text-align: left;
+}
+
+.assinatura-pascom p,
+.texto-direitos,
+.texto-producao {
+  color: #f5eee4;
+  font-size: 0.875rem;
+  margin: 0 0 var(--espaco-xs) 0;
+  line-height: 1.6;
+  text-align: left;
+}
+
+/* Alinhamento à direita da assinatura apenas no desktop */
+@media (min-width: 769px) {
+  .rodape-coluna-assinatura {
+    text-align: right;
+  }
+
+  .assinatura-pascom p,
+  .texto-direitos,
+  .texto-producao {
+    text-align: right;
+  }
+}
+
+.texto-direitos {
+  font-weight: var(--peso-destaque);
+}
+
+/* Copyright faixa inferior */
+.rodape-final {
+  border-top: 1px solid rgba(245, 239, 228, 0.3);
+  padding-top: var(--espaco-m);
+  padding-bottom: var(--espaco-s);
+  width: 100%;
+  padding-left: var(--espaco-s);
+  padding-right: var(--espaco-s);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.texto-copyright {
+  color: #e4d7c8;
+  font-size: 0.8rem;
+  text-align: center;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ── Tablet: até 900px ── */
+@media (max-width: 900px) {
+  .rodape-conteudo {
+    gap: var(--espaco-l);
+    padding-left: var(--espaco-s);
+    padding-right: var(--espaco-s);
+  }
+
+  .rodape-coluna {
+    min-width: auto;
+  }
+}

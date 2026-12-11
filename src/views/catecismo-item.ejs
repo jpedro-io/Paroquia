@@ -1,0 +1,7 @@
+<%- include('layout-base', {
+  titulo: (typeof artigo !== 'undefined' && artigo ? escapar(artigo.title) + ' - Catecismo' : 'Artigo - Catecismo'),
+  descricao: (typeof artigo !== 'undefined' && artigo ? 'Artigo catequético: ' + escapar(artigo.title) : ''),
+  classeBody: 'catecismo-item',
+  cssExtra: '/assets/css/catecismo.css',
+  conteudo: include('catecismo-detalhe', { artigo: artigo, artigosRelacionados: artigosRelacionados })
+}) %>

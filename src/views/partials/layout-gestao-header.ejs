@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= titulo %></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/design-system.css">
+    <link rel="stylesheet" href="/assets/css/gestao.css">
+    <% if (typeof cssExtra !== 'undefined' && cssExtra) { %>
+        <link rel="stylesheet" href="<%= cssExtra %>">
+    <% } %>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="pagina-gestao">
+    <main class="container-gestao">
+        <header class="cabecalho-gestao">
+            <div class="cabecalho-gestao-conteudo">
+                <a href="/" class="link-marca-gestao">
+                    <span class="nome-paroquia">Paróquia Nossa Senhora do Carmo</span>
+                    <span class="localidade">Divisa Alegre · MG</span>
+                </a>
+                <nav class="navegacao-gestao" aria-label="Navegação da gestão">
+                    <a href="/gestao/agenda" class="ativo" aria-current="page">Agenda</a>
+                </nav>
+            </div>
+        </header>
+
+        <div class="conteudo-gestao">

@@ -1,0 +1,85 @@
+<!-- Hero section profissional -->
+<section class="cabecalho-pagina hero-oracoes scroll-reveal">
+  <div class="parallax-bg" data-parallax data-parallax-speed="0.4" style="background-image: url('/assets/images/imagens-oracoes/01-oracoes-diarias.jpg');"></div>
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-conteudo">
+        <h1 class="hero-titulo texto-revelar">
+          <span class="linha">Orações da Comunidade</span>
+        </h1>
+        <div class="texto-revelar">
+          <p class="hero-subtitulo linha">Encontre orações para diferentes momentos da vida e da caminhada cristã. Reze conosco e fortaleça sua fé, sua esperança e sua união com Deus.</p>
+        </div>
+        <div class="hero-acoes texto-revelar">
+          <a href="#categorias" class="botao botao-acento linha">Explorar categorias →</a>
+          <a href="/oracoes" class="botao botao-secundario linha">Ver todas →</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-imagem-wrapper">
+          <img src="/assets/images/imagens-oracoes/01-oracoes-diarias.jpg"
+               alt="Livro de orações aberto com terço e vela, luz suave ao fundo"
+               class="hero-imagem"
+               loading="lazy">
+          <div class="hero-overlay">
+            <span class="hero-badge">11 categorias devocionais</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Seção de categorias -->
+<section class="categorias-oracoes container scroll-reveal" id="categorias">
+  <div class="cabecalho-secao">
+    <span class="secao-kicker">Escolha uma categoria</span>
+    <h2 class="secao-titulo">O que você deseja rezar hoje?</h2>
+  </div>
+
+  <div class="grade-categorias">
+    <% categorias.forEach(function(categoria) { %>
+      <a href="/oracoes?categoria=<%= encodeURIComponent(categoria) %>" class="categoria-card" data-categoria="<%= escapar(categoria) %>" aria-label="Acessar categoria: <%= escapar(categoria) %>">
+        <div class="categoria-visual">
+          <img src="<%= imagemPorCategoria[categoria] ?? '/assets/images/imagens-oracoes/01-oracoes-diarias.jpg' %>"
+               alt="<%= altPorCategoria[categoria] ?? 'Imagem ilustrativa da categoria' %>"
+               class="categoria-imagem <%= categoria === 'Orações Marianas' ? 'categoria-imagem--marianas' : '' %>"
+               loading="lazy"
+               width="300" height="200">
+          <div class="categoria-sombra"></div>
+        </div>
+        <div class="categoria-conteudo">
+          <span class="categoria-nome"><%= escapar(categoria) %></span>
+          <span class="categoria-arrow">→</span>
+        </div>
+      </a>
+    <% }); %>
+  </div>
+</section>
+
+<section class="lista-oracoes container scroll-reveal" id="lista-oracoes" style="display:none;">
+  <div class="busca-categoria">
+    <div class="campo-busca">
+      <label for="busca-oracao-lista">Pesquisar orações</label>
+      <div class="busca-input-wrapper">
+        <input type="search" id="busca-oracao-lista" name="busca" placeholder="Digite um trecho ou título..." aria-label="Buscar orações" <%= typeof buscaInicial !== 'undefined' && buscaInicial ? 'value="' + escapar(buscaInicial) + '"' : '' %>>
+        <button type="submit" class="botao-busca" aria-label="Buscar">Buscar</button>
+      </div>
+    </div>
+  </div>
+  <div class="cabecalho-lista">
+    <div class="texto-revelar">
+      <h2 id="titulo-categoria" class="titulo-lista linha"></h2>
+    </div>
+    <div class="texto-revelar">
+      <a href="/oracoes" class="botao botao-secundario botao-voltar-categorias linha">← Voltar às categorias</a>
+    </div>
+  </div>
+  <p id="contador-categoria" class="contador"></p>
+  <div id="grade-oracoes" class="grade-oracoes">
+    <div class="estado-carregando"><p>Carregando orações...</p></div>
+  </div>
+  <div id="paginacao" class="paginacao"></div>
+</section>
+
+<script src="/assets/js/oracoes-categoria.js"></script>

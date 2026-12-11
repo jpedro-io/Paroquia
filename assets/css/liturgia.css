@@ -1,0 +1,501 @@
+/* Liturgia - Paróquia Nossa Senhora do Carmo (identidade visual de referência) */
+
+:root {
+  --lit-fundo: var(--cor-creme);
+  --lit-superficie: var(--cor-papel);
+  --lit-texto: var(--cor-tinta);
+  --lit-texto-suave: var(--cor-marrom-escuro);
+  --lit-texto-muto: var(--cor-suave);
+  --lit-borda: var(--cor-linha);
+  --lit-acento: var(--cor-dourado);
+  --lit-raio-card: 0.5rem;
+  --lit-transicao: 0.2s ease;
+}
+
+/* ── Hero da seção ── */
+
+.cabecalho-pagina.liturgia-hero {
+  position: relative;
+  border-bottom: none;
+  padding: 0;
+  overflow: hidden;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.cabecalho-pagina.liturgia-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.35) 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.cabecalho-pagina.liturgia-hero::after {
+  display: none;
+}
+
+.cabecalho-pagina.liturgia-hero .container {
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  position: relative;
+  z-index: 10;
+  padding-top: 140px;
+  padding-bottom: 40px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 768px) {
+  .cabecalho-pagina.liturgia-hero .container {
+    padding-top: 100px;
+    padding-bottom: 24px;
+  }
+
+  .cabecalho-pagina.liturgia-hero .hero-titulo {
+    font-size: clamp(2rem, 9vw, 3rem);
+    line-height: 1.15;
+    margin: 0 0 10px 0;
+  }
+
+  .cabecalho-pagina.liturgia-hero .hero-subtitulo {
+    font-size: clamp(1rem, 4vw, 1.15rem);
+    line-height: 1.6;
+    max-width: 100%;
+    margin: 0 0 20px 0;
+    text-align: justify;
+  }
+
+  .cabecalho-pagina.liturgia-hero .hero-grid {
+    gap: 24px;
+  }
+
+  .cabecalho-pagina.liturgia-hero .hero-visual {
+    max-width: 300px;
+    margin: 0 auto;
+  }
+}
+
+.cabecalho-pagina.liturgia-hero .hero-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+  width: 100%;
+  max-width: 100%;
+}
+
+.cabecalho-pagina.liturgia-hero .hero-titulo {
+  font-family: var(--fonte-titulos);
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  font-weight: 700;
+  color: var(--cor-branco-quente);
+  line-height: 1.1;
+  margin: 0 0 var(--espaco-s) 0;
+  letter-spacing: -1.7px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.42);
+}
+
+.cabecalho-pagina.liturgia-hero .hero-subtitulo {
+  font-family: var(--fonte-titulos);
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  color: var(--cor-branco-quente);
+  line-height: 1.72;
+  margin: 0 0 var(--espaco-xl) 0;
+  max-width: 900px;
+  font-weight: 400;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.42);
+  text-align: justify;
+}
+
+.cabecalho-pagina.liturgia-hero .hero-acoes {
+  display: flex;
+  gap: var(--espaco-s);
+  flex-wrap: wrap;
+}
+
+.cabecalho-pagina.liturgia-hero .hero-visual {
+  position: relative;
+}
+
+.cabecalho-pagina.liturgia-hero .hero-imagem-wrapper {
+  position: relative;
+  max-width: 380px;
+  width: 100%;
+  border-radius: var(--lit-raio-card);
+  overflow: hidden;
+  box-shadow: var(--sombra-suave);
+  border: var(--borda-sutil);
+  opacity: 0;
+}
+
+.cabecalho-pagina.liturgia-hero .hero-imagem {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--lit-transicao);
+  opacity: 0;
+}
+
+.cabecalho-pagina.liturgia-hero .hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(67, 45, 32, 0.35) 100%);
+  opacity: 0;
+  transition: opacity var(--lit-transicao);
+}
+
+/* ── Conteúdo da celebração ── */
+
+.celebracao-liturgia {
+  padding: var(--espaco-xl) 0 var(--espaco-xxl) 0;
+  background: var(--lit-superficie);
+}
+
+.celebracao-liturgia .container {
+  max-width: 1080px;
+  margin: 0 auto;
+  width: 100%;
+  padding-left: var(--espaco-xs);
+  padding-right: var(--espaco-xs);
+}
+
+.celebracao-container {
+  max-width: 1080px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.estado-carregando,
+.estado-erro,
+.estado-vazio {
+  text-align: center;
+  padding: var(--espaco-xl) var(--espaco-s);
+}
+
+.estado-erro { color: var(--cor-marrom-escuro); }
+
+/* ===== Cabeçalho da celebração ===== */
+.cabecalho-celebracao {
+  border-radius: var(--raio-m);
+  padding: var(--espaco-l);
+  margin-bottom: var(--espaco-l);
+  border: var(--borda-sutil);
+  color: var(--cor-marrom-escuro);
+  background: var(--cor-papel);
+}
+
+.cabecalho-celebracao .data-celebracao {
+  font-size: 0.9rem;
+  color: var(--cor-suave);
+  margin-bottom: var(--espaco-s);
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+}
+
+.cabecalho-celebracao .nome-celebracao {
+  font-family: var(--fonte-titulos);
+  font-size: 1.75rem;
+  color: var(--cor-marrom);
+  margin: 0 0 var(--espaco-m) 0;
+}
+
+.selo-cor-liturgica {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-s);
+}
+
+.cor-indicador {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+/* Separadores elegantes entre partes da celebração */
+.separador-celebracao,
+.separador-pequeno {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: var(--espaco-l) 0;
+}
+
+.separador-pequeno {
+  margin: var(--espaco-m) 0;
+}
+
+.separador-losango {
+  position: relative;
+  display: inline-block;
+  width: 90%;
+  max-width: 220px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.35;
+}
+
+.separador-losango::before,
+.separador-losango::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  width: 10px;
+  height: 10px;
+  background: currentColor;
+  opacity: 0.6;
+  border-radius: 2px;
+}
+
+.separador-losango::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+  opacity: 0.4;
+}
+
+/* Tons pastel por cor litúrgica (fundo suave da caixa de conteúdo) */
+.cabecalho-celebracao.cor-roxo { background-color: #f3e8fb; border-color: #e1bee7; }
+.cabecalho-celebracao.cor-verde { background-color: #eef6ee; border-color: #dcedc8; }
+.cabecalho-celebracao.cor-branco { background-color: #fbfaf5; border-color: #efe4cc; }
+.cabecalho-celebracao.cor-vermelho { background-color: #f9e9e8; border-color: #f5c6c7; }
+.cabecalho-celebracao.cor-rosa { background-color: #fbeef5; border-color: #f8bbd0; }
+.cabecalho-celebracao.cor-desconhecida { background-color: var(--cor-branco-quente); }
+
+/* Losango dos separadores em tom suave derivado da cor litúrgica */
+.separador-celebracao.cor-roxo .separador-losango { color: #b39ddb; }
+.separador-celebracao.cor-verde .separador-losango { color: #a5d6a7; }
+.separador-celebracao.cor-branco .separador-losango { color: #d7ccc8; }
+.separador-celebracao.cor-vermelho .separador-losango { color: #e57373; }
+.separador-celebracao.cor-rosa .separador-losango { color: #f48fb1; }
+.separador-celebracao.cor-desconhecida .separador-losango { color: #bdbdbd; }
+
+/* Cartão das leituras (Liturgia da Palavra) recebe o tom pastel */
+.leitura-cartao {
+  background-color: var(--cor-branco-quente);
+  border: var(--borda-sutil);
+  border-radius: var(--raio-m);
+  padding: var(--espaco-l);
+  margin-bottom: var(--espaco-m);
+  color: var(--cor-marrom-escuro);
+}
+
+.leitura-cartao.cor-roxo { background-color: #f3e8fb; }
+.leitura-cartao.cor-verde { background-color: #eef6ee; }
+.leitura-cartao.cor-branco { background-color: #fbfaf5; }
+.leitura-cartao.cor-vermelho { background-color: #f9e9e8; }
+.leitura-cartao.cor-rosa { background-color: #fbeef5; }
+.leitura-cartao.cor-desconhecida { background-color: var(--cor-branco-quente); }
+
+/* Partes da celebração (antífonas, orações) */
+.parte-celebracao {
+  margin-bottom: var(--espaco-l);
+  padding: var(--espaco-m);
+  background-color: var(--cor-branco-quente);
+  border: var(--borda-sutil);
+  border-radius: var(--raio-m);
+  color: var(--cor-marrom-escuro);
+}
+
+.etiqueta-parte {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--cor-marrom);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.texto-parte {
+  font-size: 1.05rem;
+  line-height: var(--linha-altura-leitura);
+  color: var(--cor-texto);
+  white-space: pre-wrap;
+  text-align: justify;
+}
+
+/* ===== Liturgia da Palavra — seção de destaque ===== */
+.liturgia-palavra {
+  margin-bottom: var(--espaco-xl);
+}
+
+.titulo-secao-palavra {
+  font-family: var(--fonte-titulos);
+  font-size: 2rem;
+  color: var(--cor-marrom);
+  margin-bottom: var(--espaco-l);
+  padding-left: 0.5rem;
+  border-left: 4px solid var(--cor-marrom);
+}
+
+.titulo-secao-eucaristica {
+  font-family: var(--fonte-titulos);
+  font-size: 1.75rem;
+  color: var(--cor-marrom);
+  margin-bottom: var(--espaco-l);
+  padding-left: 0.5rem;
+  border-left: 4px solid var(--cor-marrom);
+}
+
+.etiqueta-leitura {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--cor-marrom);
+  font-weight: 600;
+  margin-bottom: var(--espaco-s);
+  display: block;
+}
+
+.referencia-leitura {
+  font-family: var(--fonte-titulos);
+  font-size: 1.35rem;
+  color: var(--cor-marrom-escuro);
+  margin-bottom: var(--espaco-s);
+}
+
+.referencia-subtil {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--cor-marrom-claro);
+  margin-bottom: var(--espaco-m);
+}
+
+.refrao-salmo {
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--cor-marrom);
+  margin-bottom: var(--espaco-m);
+  padding-left: 0.5rem;
+  border-left: 3px solid var(--cor-marrom-claro);
+  text-align: justify;
+}
+
+.texto-leitura {
+  font-size: 1.05rem;
+  line-height: var(--linha-altura-leitura);
+  color: var(--cor-texto);
+  white-space: pre-wrap;
+  text-align: justify;
+}
+
+.salmo-cartao .refrao-salmo {
+  margin-bottom: var(--espaco-m);
+}
+
+.fonte-celebracao {
+  font-size: 0.8rem;
+  color: #666;
+  font-style: italic;
+  margin-top: var(--espaco-s);
+  text-align: right;
+}
+
+.botao-tentar-novamente {
+  margin-top: var(--espaco-m);
+}
+
+/* Reflexão própria (mantida) */
+.reflexao-própria {
+  padding: var(--espaco-xl) 0;
+  background-color: var(--cor-fundo);
+}
+
+.reflexao-card {
+  background-color: var(--cor-branco-quente);
+  border: var(--borda-sutil);
+  border-left: 4px solid var(--cor-dourado);
+  border-radius: var(--raio-m);
+  padding: var(--espaco-l);
+  box-shadow: var(--sombra-suave);
+}
+
+.reflexao-card h2 {
+  font-family: var(--fonte-titulos);
+  font-size: 1.75rem;
+  margin-bottom: var(--espaco-s);
+  color: var(--cor-marrom-escuro);
+}
+
+.descricao-reflexao {
+  color: var(--cor-texto-suave);
+  margin-bottom: var(--espaco-m);
+  font-size: 0.95rem;
+}
+
+.reflexao-conteudo {
+  font-size: 1.05rem;
+  line-height: var(--linha-altura-leitura);
+  margin-bottom: var(--espaco-m);
+  color: var(--cor-texto);
+}
+
+.campos-reflexao {
+  display: flex;
+  gap: var(--espaco-l);
+  flex-wrap: wrap;
+  margin-top: var(--espaco-m);
+  padding-top: var(--espaco-m);
+  border-top: var(--borda-sutil);
+}
+
+.campo-reflexao {
+  font-size: 0.9rem;
+  color: var(--cor-marrom-escuro);
+}
+
+.campo-reflexao strong {
+  color: var(--cor-marrom);
+}
+
+@media (max-width: 768px) {
+  .cabecalho-celebracao {
+    padding: var(--espaco-m);
+  }
+
+  .cabecalho-celebracao .nome-celebracao {
+    font-size: 1.5rem;
+  }
+
+  .leitura-cartao {
+    padding: var(--espaco-m);
+  }
+
+  .parte-celebracao {
+    padding: var(--espaco-m);
+  }
+
+  .titulo-secao-palavra {
+    font-size: 1.75rem;
+  }
+
+  .titulo-secao-eucaristica {
+    font-size: 1.5rem;
+  }
+
+  .separador-celebracao,
+  .separador-pequeno {
+    margin: var(--espaco-m) 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
