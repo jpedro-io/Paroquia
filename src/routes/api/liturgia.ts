@@ -2,15 +2,10 @@ import express from 'express';
 import { API_LITURGIA_URL, API_LITURGIA_TIMEOUT } from '../../config';
 
 const router = express.Router();
-let fetchMod: any = null;
 
 // GET /api/liturgia?acao=hoje
 router.get('/', async (_req, res) => {
   try {
-    if (!fetchMod) {
-      fetchMod = await import('node-fetch');
-    }
-    const fetch = fetchMod.default ?? fetchMod;
     const url = API_LITURGIA_URL.replace(/\/$/, '') + '/';
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), API_LITURGIA_TIMEOUT * 1000);
