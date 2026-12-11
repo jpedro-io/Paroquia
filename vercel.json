@@ -7,7 +7,7 @@
     { "src": "/assets/(.*)", "headers": { "cache-control": "public, max-age=86400" } },
     { "src": "/(.*)", "dest": "api/index.js" }
   ],
-  "framework": null,
+  "framework": "express",
   "installCommand": "npm install",
   "buildCommand": "npm run build",
   "devCommand": "npm run dev",
