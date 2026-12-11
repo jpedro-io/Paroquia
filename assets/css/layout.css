@@ -316,6 +316,14 @@
   will-change: transform;
 }
 
+/* A camada é mais alta para continuar cobrindo o hero durante o parallax. */
+.liturgia-hero > .parallax-bg,
+.catecismo-hero > .parallax-bg,
+.pastorais-hero > .parallax-bg,
+.hero-oracoes > .parallax-bg {
+  bottom: -20%;
+}
+
 /* Hero da página inicial */
 body.pagina-inicio .hero {
   position: relative;
