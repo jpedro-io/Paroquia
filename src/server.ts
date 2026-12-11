@@ -262,19 +262,21 @@ app.use((req, res) => {
   });
 });
 
-// Inicialização
-const PORTA = parseInt(process.env.PORT ?? '3000', 10);
+// Inicialização (apenas quando executado diretamente, não no Vercel serverless)
+if (require.main === module) {
+  const PORTA = parseInt(process.env.PORT ?? '3000', 10);
 
-app.listen(PORTA, () => {
-  console.log(`Servidor da Paróquia rodando em http://localhost:${PORTA}`);
-});
+  app.listen(PORTA, () => {
+    console.log(`Servidor da Paróquia rodando em http://localhost:${PORTA}`);
+  });
 
-process.on('SIGTERM', async () => {
-  process.exit(0);
-});
+  process.on('SIGTERM', async () => {
+    process.exit(0);
+  });
 
-process.on('SIGINT', async () => {
-  process.exit(0);
-});
+  process.on('SIGINT', async () => {
+    process.exit(0);
+  });
+}
 
 export default app;

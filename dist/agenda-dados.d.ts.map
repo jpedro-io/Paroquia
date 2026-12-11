@@ -1,0 +1,1 @@
+{"version":3,"file":"agenda-dados.d.ts","sourceRoot":"","sources":["../src/agenda-dados.ts"],"names":[],"mappings":"AAeA,iBAAS,SAAS,IAAI,GAAG,EAAE,CAO1B;AAED,iBAAS,cAAc,CAAC,KAAK,EAAE,GAAG,EAAE,GAAG,IAAI,CAE1C;AAcD;;GAEG;AACH,iBAAS,WAAW,IAAI,GAAG,EAAE,CAsB5B;AAED,iBAAS,gBAAgB,IAAI,GAAG,EAAE,CAUjC;AAED,OAAO,EAAE,SAAS,EAAE,cAAc,EAAE,WAAW,EAAE,gBAAgB,EAAE,CAAC"}

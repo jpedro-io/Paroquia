@@ -87,36 +87,6 @@ O usuário forneceu 5 imagens. Antes de usar, confirme a correspondência:
 | imagem 4 | Logo da PASCOM | Rodapé público, sem alterações |
 | imagem 5 | Fotografia da igreja | Destaque na página Início |
 
-**Importante:** Não use imagens devocionais (Nossa Senhora, Jesus) como se fossem fotografias de eventos (Crisma, Primeira Comunhão, etc.). Para cada foto faltante, crie um espaço identificado como `[FOTO A INSERIR]`.
-
-## Como executar localmente
-
-### Pré-requisitos
-
-- Node.js 18+ e npm
-
-### Passo a passo
-
-1. **Instale as dependências:**
-   ```bash
-   npm install
-   ```
-
-2. **Inicie o servidor:**
-   ```bash
-   npm start
-   # ou, para desenvolvimento com recarga automática:
-   npm run dev
-   ```
-
-3. **Acesse o site público:** `http://localhost:3000/`
-
-4. **Acesse o painel de gestão:** `http://localhost:3000/gestao/`
-
-CSS e JS são servidos com cache de 1 dia (`maxAge: 1d`). Se não vir as mudanças, faça um **hard-refresh (Ctrl+F5)** ou acione `?v=20261211` nos arquivos estáticos.
-
-## Páginas e funcionalidades implementadas
-
 ### Navegação pública
 Início · Liturgia · Orações · Catecismo · Pastorais · Catequese · 404
 
@@ -181,32 +151,6 @@ Início · Liturgia · Orações · Catecismo · Pastorais · Catequese · 404
 - object-position: top na imagem de Nossa Senhora (categoria Marianas)
 - Text-align justify em descrições, hero-subtitulo e textos longos
 - Cabeçalho marrom no mobile nas páginas de item e detalhe (catecismo e orações)
-
-## Campos e decisões que dependem da paróquia
-
-- **Domínio:** definir o domínio real (substituir `paroquiacarmo.example.com`)
-- **Subdomínio de gestão:** configurar `gestao.[DOMÍNIO]` para produção futura
-- **Horários de missa e celebrações:** preencher via painel /gestao
-- **Contatos:** e-mail, telefone, endereço completo
-- **Nomes de padres e responsáveis pelas pastorais**
-- **Datas de eventos e celebrações**
-- **Textos reais:** notícias, reflexões, orações, respostas de catequese
-- **Licenças e autorizações:** de orações de terceiros, uso de imagem (especialmente crianças)
-- **Fotos reais:** logo da paróquia (imagem 3), logo da PASCOM (imagem 4), foto da igreja (imagem 5), fotos de eventos
-- **Credenciais de equipe:** criar usuários no painel com senhas seguras
-- **Redes sociais:** links reais para Facebook, Instagram, YouTube
-
-## Decisões de arquitetura
-
-1. **Separação de camadas:** apresentação (EJS/CSS), lógica de negócio (Express + TypeScript), persistência via JSON local (`src/data/`), autenticação de sessão para o painel de gestão.
-2. **JSON local para conteúdo:** agenda e orações são mantidas em arquivos JSON locais, sem dependência de banco de dados MySQL.
-3. **Design system com tokens CSS:** cores, tipografia, espaçamento e raios centralizados em `design-system.css` para fácil manutenção da identidade paroquial (marrom, dourado, creme).
-4. **Conteúdo com placeholders:** todas as informações não fornecidas pela paróquia são marcadas claramente — nenhum dado falso é inventado.
-5. **Sem bibliotecas de frontend:** escolha deliberada para manter o projeto simples e manutenível em ambiente Node.js + Express.
-
-## Testes
-
-O projeto pode ser testado em 360, 768 e 1280 px navegando pelas páginas e fluxos principais, inspecionando erros de console e rede.
 
 ## Licença
 
