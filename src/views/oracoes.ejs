@@ -1,15 +1,8 @@
-<%
-  var conteudoHtml;
-  if (typeof oracao !== 'undefined' && oracao) {
-    conteudoHtml = include('oracoes-detalhe');
-  } else {
-    conteudoHtml = include('oracoes-lista', { categorias: categorias, imagemPorCategoria: imagemPorCategoria, altPorCategoria: altPorCategoria, buscaInicial: buscaInicial });
-  }
-%>
 <%- include('layout-base', {
-  titulo: (typeof oracao !== 'undefined' && oracao ? escapar(oracao.titulo) + ' - Orações' : 'Orações - Paróquia Nossa Senhora do Carmo'),
-  descricao: (typeof oracao !== 'undefined' && oracao ? 'Oração: ' + escapar(oracao.titulo) : 'Índice de orações da paróquia, organizado por 11 categorias.'),
-  classeBody: (typeof oracao !== 'undefined' && oracao ? 'oracao-detalhe' : 'oracoes'),
+  titulo: 'Orações - Paróquia Nossa Senhora do Carmo',
+  descricao: 'Índice de orações da paróquia, organizado por 11 categorias.',
+  classeBody: 'oracoes',
   cssExtra: '/assets/css/oracoes.css',
-  conteudo: conteudoHtml
+  cabecalhoTransparente: true,
+  conteudo: include('oracoes-lista', { categorias: categorias, imagemPorCategoria: imagemPorCategoria, altPorCategoria: altPorCategoria, buscaInicial: buscaInicial })
 }) %>

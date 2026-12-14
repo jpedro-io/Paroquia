@@ -1,0 +1,69 @@
+<!-- Header profissional da página de detalhe -->
+<section class="detalhe-header scroll-reveal">
+  <div class="container">
+    <nav class="caminho-navegacao">
+      <a href="/oracoes" class="link-caminho">Orações</a>
+      <span class="separador-caminho">›</span>
+      <% if (typeof oracao !== 'undefined' && oracao) { %>
+      <a href="/oracoes?categoria=<%= encodeURIComponent(oracao.categoria) %>" class="link-caminho"><%= escapar(oracao.categoria) %></a>
+      <span class="separador-caminho">›</span>
+      <span class="atual-caminho"><%= escapar(oracao.titulo) %></span>
+      <% } %>
+    </nav>
+    <% if (typeof oracao !== 'undefined' && oracao) { %>
+    <div class="detalhe-meta-topo">
+      <span class="meta-badge categoria-badge"><%= escapar(oracao.categoria) %></span>
+      <% if (oracao.idioma === 'latim') { %>
+        <span class="meta-badge idioma-badge">Latim</span>
+      <% } %>
+      <% if (oracao.status_editorial === 'pendente_verificacao') { %>
+        <span class="meta-badge status-badge">Texto em preparação</span>
+      <% } %>
+    </div>
+    <h1 class="detalhe-titulo texto-revelar">
+      <span class="linha"><%= escapar(oracao.titulo) %></span>
+    </h1>
+    <% } %>
+  </div>
+</section>
+
+<section class="detalhe-conteudo container scroll-reveal">
+  <div class="detalhe-grid">
+    <div class="detalhe-principal">
+      <% if (typeof oracao !== 'undefined' && oracao && oracao.status_editorial === 'pendente_verificacao') { %>
+        <div class="alerta-pendente">
+          <strong>Texto em preparação.</strong> Este item está listado no índice, mas o texto integral ainda não foi conferido nem autorizado para publicação. Volte em breve.
+        </div>
+      <% } %>
+      <% if (typeof oracao !== 'undefined' && oracao) { %>
+      <div class="texto-revelar">
+        <div class="detalhe-texto texto-longo"><%= escapar(oracao.texto) %></div>
+      </div>
+
+      <% if (oracao.autoria || oracao.fonte || oracao.licenca || oracao.data_revisao) { %>
+        <div class="meta-fonte texto-revelar">
+          <span class="meta-label linha">Fontes &amp; autoria</span>
+          <% if (oracao.autoria) { %>
+            <p class="linha"><strong>Autoria:</strong> <%= escapar(oracao.autoria) %></p>
+          <% } %>
+          <% if (oracao.fonte) { %>
+            <p class="linha"><strong>Fonte:</strong> <%= escapar(oracao.fonte) %></p>
+          <% } %>
+          <% if (oracao.licenca) { %>
+            <p class="linha"><strong>Licença:</strong> <%= escapar(oracao.licenca) %></p>
+          <% } %>
+          <% if (oracao.data_revisao) { %>
+            <p class="linha"><strong>Revisado em:</strong> <%= escapar(oracao.data_revisao) %></p>
+          <% } %>
+        </div>
+      <% } %>
+
+      <div class="acoes-voltar texto-revelar">
+        <a href="/oracoes?categoria=<%= encodeURIComponent(oracao.categoria) %>" class="botao botao-secundario linha">← Voltar para <%= escapar(oracao.categoria) %></a>
+        <a href="/oracoes" class="botao botao-acento linha">← Todas as categorias</a>
+      </div>
+      <% } %>
+    </div>
+
+  </div>
+</section>

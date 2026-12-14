@@ -23,12 +23,12 @@
   display: block;
 }
 
-.cabecalho-pagina.pastorais-hero::before {
+.cabecalho-pagina.pastorais-hero .parallax-bg::before {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.35) 100%);
-  z-index: 2;
+  z-index: 1;
   pointer-events: none;
 }
 

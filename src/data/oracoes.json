@@ -2037,5 +2037,62 @@
       "estacoes-cruz"
     ],
     "ativo": 1
+  },
+  {
+    "id": 106,
+    "tipo": "novena",
+    "titulo": "Novena ao Divino Espírito Santo",
+    "texto": "Primeiro dia: Ó Espírito Santo, Espírito de verdade, vinde em nossos corações e iluminai nossa mente para conhecer a vontade de Deus. (repetir por nove dias, com intenções específicas para cada dia) / Glória ao Pai, ao Filho e ao Espírito Santo, como era no princípio, agora e sempre. Ás vezes dos séculos. Amém.",
+    "categoria": "Novenas",
+    "idioma": "pt-BR",
+    "autoria": null,
+    "fonte": null,
+    "licenca": null,
+    "ordem_novena": 1,
+    "status_editorial": "publicado",
+    "data_revisao": null,
+    "tags": [
+      "espirito-santo",
+      "sequencia"
+    ],
+    "ativo": 1
+  },
+  {
+    "id": 107,
+    "tipo": "novena",
+    "titulo": "Novena a São José",
+    "texto": "Dia 1: São José, Pai nutrício de Jesus, rogai por nós. (repetir por nove dias) Glória ao Pai, ao Filho e ao Espírito Santo. / Dia 2: São José, Esposo da Mãe de Deus, rogai por nós. / Dia 3: São José, Chefe da Sagrada Família, rogai por nós. / Dia 4: São José, Exemplo de fidelidade, rogai por nós. / Dia 5: São José, Espelho de paciência, rogai por nós. / Dia 6: São José, Modelo dos trabalhadores, rogai por nós. / Dia 7: São José, Protetor da Santa Igreja, rogai por nós. / Dia 8: São José, Esperança dos enfermos, rogai por nós. / Dia 9: São José, Padroeiro dos moribundos, rogai por nós.",
+    "categoria": "Novenas",
+    "idioma": "pt-BR",
+    "autoria": null,
+    "fonte": null,
+    "licenca": null,
+    "ordem_novena": 1,
+    "status_editorial": "publicado",
+    "data_revisao": null,
+    "tags": [
+      "sao-jose",
+      "sequencia"
+    ],
+    "ativo": 1
+  },
+  {
+    "id": 108,
+    "tipo": "novena",
+    "titulo": "Novena de Natal",
+    "texto": "Dia 1: Meditemos Jesus enviado para a salvação das nações. / Dia 2: Contemplemos a aceitação dos sofrimentos pela redenção. / Dia 3: Meditemos o nascimento de Jesus como dom. / Dia 4: Refletamos sobre as dores que Jesus aceitou. / Dia 5: Ofereçamos voluntariamente nosso amor a Jesus. / Dia 6: Contemplemos a permanência de Jesus no seio de Maria. / Dia 7: Contrastemos o amor de Jesus com a ingratidão humana. / Dia 8: Meditemos sobre a graça de Deus na vinda de Jesus. / Dia 9: Acompanhem Maria e José a Belém.",
+    "categoria": "Novenas",
+    "idioma": "pt-BR",
+    "autoria": null,
+    "fonte": null,
+    "licenca": null,
+    "ordem_novena": 1,
+    "status_editorial": "publicado",
+    "data_revisao": null,
+    "tags": [
+      "natal",
+      "sequencia"
+    ],
+    "ativo": 1
   }
 ]

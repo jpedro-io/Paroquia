@@ -14,8 +14,8 @@
       </div>
       <div class="hero-visual">
         <div class="hero-imagem-wrapper">
-          <img src="/assets/images/catecismo/01-catecismo-introducao.jpg"
-               alt="Livros antigos abertos junto a uma vela acesa"
+          <img src="/assets/images/catecismo/01-introducao-ao-catecismo.jpg"
+               alt="Introdução ao catecismo - livros e vela"
                class="hero-imagem"
                loading="lazy">
           <div class="hero-overlay">
@@ -58,6 +58,10 @@
               <span class="card-tipo">Artigo <%= artigo.order ?? 0 %> de 54</span>
               <h2 class="card-titulo"><%= escapar(artigo.title) %></h2>
               <p class="card-descricao"><%= escapar(artigo.title) %></p>
+              <% if (artigo.conteudo_complementar) { %>
+              <div class="card-conteudo-complementar">
+              </div>
+              <% } %>
               <div class="card-meta">
                 <span>Página <%= artigo.page ?? 0 %></span>
               </div>

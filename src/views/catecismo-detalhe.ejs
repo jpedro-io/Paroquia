@@ -45,6 +45,12 @@
               <% if (typeof artigo !== 'undefined' && artigo && artigo.conteudo) { %>
                 <div class="texto-revelar">
                   <div class="texto-artigo texto-longo"><%= artigo.conteudo %></div>
+                  <% if (artigo.conteudo_complementar) { %>
+                  <div class="conteudo-complementar">
+                    <h3>Validações Bíblicas e Citações</h3>
+                    <div class="texto-completo"><%= artigo.conteudo_complementar %></div>
+                  </div>
+                  <% } %>
                 </div>
               <% } else { %>
                 <!-- Estado de conteúdo em preparação -->

@@ -112,6 +112,7 @@ app.get('/oracoes', async (req, res) => {
     'Orações aos Anjos e São Miguel',
     'Orações aos Santos e Doutores da Igreja',
     'Família, Intercessão e Orações Diversas',
+    'Novenas',
     'Orações em Latim (Seção Clássica do Site)',
   ];
 
@@ -127,6 +128,7 @@ app.get('/oracoes', async (req, res) => {
     'Orações aos Anjos e São Miguel': '/assets/images/imagens-oracoes/08-anjos-sao-miguel.jpg',
     'Orações aos Santos e Doutores da Igreja': '/assets/images/imagens-oracoes/09-santos-doutores.jpg',
     'Família, Intercessão e Orações Diversas': '/assets/images/imagens-oracoes/10-familia-intercessao.jpg',
+    'Novenas': '/assets/images/imagens-oracoes/12-novenas.jpg',
     'Orações em Latim (Seção Clássica do Site)': '/assets/images/imagens-oracoes/11-oracoes-em-latim.jpg',
   };
 
@@ -141,33 +143,47 @@ app.get('/oracoes', async (req, res) => {
     'Orações aos Anjos e São Miguel': 'Figura angelical genérica para orações a anjos e São Miguel',
     'Orações aos Santos e Doutores da Igreja': 'Imagem ilustrativa para orações a santos e doutores da Igreja',
     'Família, Intercessão e Orações Diversas': 'Cena ilustrativa para orações de família e intercessão',
+    'Novenas': 'Imagem devocional com Jesus, Maria e santos para novenas',
     'Orações em Latim (Seção Clássica do Site)': 'Livro de oração em latim sem texto legível',
   };
 
   if (req.query.id) {
-    // Detalhe de uma oração específica
+    // Detalhe de uma oração específica — renderiza view própria (que já inclui layout-base)
     const id = parseInt(String(req.query.id), 10);
     oracao = oracaoBuscarPorId(id);
     if (!oracao) {
       return res.redirect('/oracoes');
     }
     total = oracoesContarPorCategoria(oracao.categoria);
+    return res.render('oracao-detalhe', {
+      titulo: `${oracao.titulo} - Orações`,
+      descricao: `Oração: ${oracao.titulo}`,
+      classeBody: 'oracao-detalhe',
+      cssExtra: '/assets/css/oracoes.css',
+      oracao,
+      total,
+      categoria: categoria ?? null,
+      categorias,
+      imagemPorCategoria,
+      altPorCategoria,
+      cabecalhoTransparente: false,
+    });
   }
 
   res.render('oracoes', {
-    titulo: oracao ? `${oracao.titulo} - Orações` : 'Orações - Paróquia Nossa Senhora do Carmo',
-    descricao: oracao ? `Oração: ${oracao.titulo}` : 'Índice de orações da paróquia.',
-    classeBody: oracao ? 'oracao-detalhe' : 'oracoes',
+    titulo: 'Orações - Paróquia Nossa Senhora do Carmo',
+    descricao: 'Índice de orações da paróquia.',
+    classeBody: 'oracoes',
     cssExtra: '/assets/css/oracoes.css',
     buscaInicial: busca ?? null,
-    oracao,
+    oracao: null,
     oracoes,
-    total,
+    total: 0,
     categoria: categoria ?? null,
     categorias,
     imagemPorCategoria,
     altPorCategoria,
-    cabecalhoTransparente: !oracao,
+    cabecalhoTransparente: true,
   });
 });
 

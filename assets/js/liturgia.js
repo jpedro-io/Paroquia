@@ -68,29 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Separador após cabeçalho
     html += separador(corClasse);
 
-    // ===== 2. Antífona de Entrada =====
-    if (d.antifonas && d.antifonas.entrada) {
-      html += `
-        <div class="parte-celebracao">
-          <span class="etiqueta-parte">Antífona de Entrada</span>
-          <div class="texto-parte">${escapeHtml(d.antifonas.entrada)}</div>
-        </div>
-      `;
-      html += separador(corClasse);
-    }
-
-    // ===== 3. Oração do Dia / Coleta =====
-    if (d.dia) {
-      html += `
-        <div class="parte-celebracao">
-          <span class="etiqueta-parte">Oração do Dia / Coleta</span>
-          <div class="texto-parte">${escapeHtml(d.dia)}</div>
-        </div>
-      `;
-      html += separador();
-    }
-
-    // ===== 4. Seção principal: Liturgia da Palavra =====
+    // ===== Seção principal: Liturgia da Palavra =====
     const palavraItens = [];
     if (d.primeiraLeitura) palavraItens.push({ tipo: '1ª Leitura', dados: d.primeiraLeitura });
     if (d.salmo) palavraItens.push({ tipo: 'Salmo Responsorial', dados: d.salmo, ehSalmo: true });
@@ -125,29 +103,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
 
       html += `</section>`;
-      html += separador(corClasse);
-    }
-    const eucaristicaItens = [];
-    if (d.oferendas) eucaristicaItens.push({ tipo: 'Oração sobre as Oferendas', texto: d.oferendas });
-    if (d.antifonas && d.antifonas.comunhao) eucaristicaItens.push({ tipo: 'Antífona da Comunhão', texto: d.antifonas.comunhao });
-    if (d.comunhao) eucaristicaItens.push({ tipo: 'Oração depois da Comunhão', texto: d.comunhao });
-
-    if (eucaristicaItens.length > 0) {
-      html += `<section class="liturgia-eucaristica ${corClasse}">`;
-      html += `<h2 class="titulo-secao-eucaristica">Liturgia Eucarística</h2>`;
-
-      eucaristicaItens.forEach((item, i) => {
-        html += `<div class="parte-celebracao">`;
-        html += `<span class="etiqueta-parte">${escapeHtml(item.tipo)}</span>`;
-        html += `<div class="texto-parte">${escapeHtml(item.texto)}</div>`;
-        html += `</div>`;
-        if (i < eucaristicaItens.length - 1) {
-          html += separadorPequeno(corClasse);
-        }
-      });
-
-      html += `</section>`;
-      html += separador(corClasse);
     }
     const soCabecalho = html.trim() === `
       <div class="cabecalho-celebracao ${corClasse}">
@@ -163,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (soCabecalho) {
       html = `
         <div class="estado-vazio">
-          <p>A liturgia de hoje não contém leituras ou orações disponíveis no momento.</p>
+          <p>A liturgia de hoje não contém leituras disponíveis no momento.</p>
         </div>
       `;
     }

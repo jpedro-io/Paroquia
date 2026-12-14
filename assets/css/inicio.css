@@ -38,7 +38,7 @@
   padding-right: 0.5rem;
   position: relative;
   z-index: 10;
-  padding-top: 140px !important;
+  padding-top: 110px !important;
   padding-bottom: 40px;
   flex: 1;
 }
@@ -123,9 +123,13 @@
   font-weight: var(--peso-destaque);
   letter-spacing: 0.02em;
   color: var(--cor-dourado-suave);
-  margin: 0 0 12px;
+  margin: 0 0 8px;
   display: block;
   text-transform: none;
+}
+
+.hero-texto .linha {
+  display: block;
 }
 
 .hero-texto h1 {
@@ -133,8 +137,9 @@
   font-size: clamp(3rem, 6vw, 4.5rem);
   line-height: 1.1;
   letter-spacing: -1.7px;
+  white-space: normal;
   color: var(--cor-branco-quente);
-  margin: 0 0 14px;
+  margin: 0 0 10px;
   font-weight: 700;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.42);
 }
@@ -145,7 +150,7 @@
   line-height: 1.72;
   color: var(--cor-branco-quente);
   max-width: 999px;
-  margin: 0 0 24px;
+  margin: 0 0 16px;
   font-weight: 400;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.42);
   text-align: justify;
@@ -155,7 +160,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 20px;
+  margin-top: 16px;
 }
 
 .atalho {

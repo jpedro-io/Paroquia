@@ -29,7 +29,7 @@ async function carregarLiturgiaDia() {
         <p><strong>Evangelho:</strong> ${escapeHtml(lit.evangelho?.referencia || '—')}</p>
         <p class="cor-liturgica">Cor litúrgica: <span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${escapeHtml(lit.cor || '#6b4a34')};margin-right:6px;"></span>${escapeHtml(lit.cor || '—')}</p>
         <p class="fonte-liturgia">Fonte: serviço comunitário de liturgia</p>
-        <a href="/liturgia.php" class="botao-liturgia-completa botao botao-acento">Ver leituras completas →</a>
+        <a href="/liturgia" class="botao-liturgia-completa botao botao-acento">Ver leituras completas →</a>
       </div>
     `;
     container.classList.remove('estado-carregando');
