@@ -44,6 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
     `;
     const btn = document.querySelector('.botao-tentar-novamente');
     if (btn) btn.addEventListener('click', consultarLiturgia);
+    revelarContainer();
   }
 
   function renderizarCelebracao(d, fonte) {
@@ -127,6 +128,18 @@ document.addEventListener('DOMContentLoaded', () => {
     html += `<p class="fonte-celebracao">Fonte: ${escapeHtml(fonte || 'API Liturgia — liturgia.up.railway.app')}</p>`;
 
     container.innerHTML = html;
+    revelarContainer();
+  }
+
+  function revelarContainer() {
+    const blocos = container.querySelectorAll('.scroll-reveal, .scroll-reveal-item');
+    blocos.forEach((bloco) => bloco.classList.add('revealed'));
+    const itens = container.querySelectorAll('h1, h2, h3, h4, p, img, .botao, .atalho, .linha, .texto-longo');
+    itens.forEach((item, i) => {
+      item.classList.add('scroll-reveal-item');
+      item.style.transitionDelay = (i * 0.08) + 's';
+      setTimeout(() => item.classList.add('revealed'), i * 80);
+    });
   }
 
   function separador(corClasse = 'cor-desconhecida') {

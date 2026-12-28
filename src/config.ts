@@ -11,7 +11,7 @@ export const DB_USER = process.env.DB_USER ?? '';
 export const DB_PASS = process.env.DB_PASS ?? '';
 export const SECRET_SESSION = process.env.SESSION_SECRET ?? 'troque-esta-chave';
 export const SECRET_CSRF = process.env.CSRF_SECRET ?? 'troque-esta-chave-csrf';
-export const API_LITURGIA_URL = process.env.LITURGIA_API_URL ?? 'https://liturgia.up.railway.app';
+export const API_LITURGIA_URL = process.env.LITURGIA_API_URL ?? 'https://liturgia.up.railway.app/v3';
 export const API_LITURGIA_TIMEOUT = parseInt(process.env.LITURGIA_API_TIMEOUT ?? '8', 10);
 export const EMAIL_CONTATO = process.env.CONTACT_EMAIL ?? '[A CONFIRMAR]';
 

@@ -66,20 +66,34 @@ function classeCor(cor) {
     return mapa[chave] ?? 'cor-desconhecida';
 }
 function mapearResposta(dados) {
+    const celebracao = dados.celebracoes?.[0] ?? {};
+    const leituras = celebracao.leituras ?? [];
+    const encontrarLeitura = (tipo, ordem) => {
+        return leituras.find((l) => l.tipo === tipo && (ordem === undefined || l.ordem === ordem))?.opcoes?.[0] ?? null;
+    };
+    const primeiraLeitura = encontrarLeitura('leitura', 1);
+    const segundaLeitura = encontrarLeitura('leitura', 2);
+    const salmo = encontrarLeitura('salmo');
+    const evangelho = encontrarLeitura('evangelho');
+    const oracoes = celebracao.oracoes ?? {};
+    const antifonas = celebracao.antifonas ?? {};
     return {
         dados: {
             data: dados.data ?? null,
-            liturgia: dados.liturgia ?? null,
-            cor: dados.cor ?? null,
-            corClasse: classeCor(dados.cor ?? null),
-            dia: dados.dia ?? null,
-            oferendas: dados.oferendas ?? null,
-            comunhao: dados.comunhao ?? null,
-            primeiraLeitura: dados.primeiraLeitura ?? null,
-            salmo: dados.salmo ?? null,
-            segundaLeitura: dados.segundaLeitura ?? null,
-            evangelho: dados.evangelho ?? null,
-            antifonas: dados.antifonas ?? null,
+            liturgia: celebracao.liturgia ?? null,
+            cor: celebracao.cor ?? null,
+            corClasse: classeCor(celebracao.cor ?? null),
+            dia: oracoes.coleta ?? null,
+            oferendas: oracoes.oferendas ?? null,
+            comunhao: oracoes.comunhao ?? null,
+            primeiraLeitura,
+            salmo,
+            segundaLeitura,
+            evangelho,
+            antifonas: {
+                entrada: antifonas.entrada ?? null,
+                comunhao: antifonas.comunhao ?? null,
+            },
         },
     };
 }
