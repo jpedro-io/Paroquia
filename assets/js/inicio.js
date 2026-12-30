@@ -24,9 +24,9 @@ async function carregarLiturgiaDia() {
     const lit = dados.dados;
     container.innerHTML = `
       <div class="liturgia-texto-centralizado">
-        <p><strong>1ª Leitura:</strong> ${escapeHtml(lit.primeiraLeitura?.referencia || '—')}</p>
-        <p><strong>Salmo:</strong> ${escapeHtml(lit.salmo?.referencia || '—')}</p>
-        <p><strong>Evangelho:</strong> ${escapeHtml(lit.evangelho?.referencia || '—')}</p>
+        <p><span><strong>1ª Leitura:</strong></span><strong class="liturgia-ref">${escapeHtml(lit.primeiraLeitura?.referencia || '—')}</strong></p>
+        <p><span><strong>Salmo:</strong></span><strong class="liturgia-ref">${escapeHtml(lit.salmo?.referencia || '—')}</strong></p>
+        <p><span><strong>Evangelho:</strong></span><strong class="liturgia-ref">${escapeHtml(lit.evangelho?.referencia || '—')}</strong></p>
         <p class="cor-liturgica">Cor litúrgica: <span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${escapeHtml(lit.cor || '#6b4a34')};margin-right:6px;"></span>${escapeHtml(lit.cor || '—')}</p>
         <p class="fonte-liturgia">Fonte: serviço comunitário de liturgia</p>
         <a href="/liturgia" class="botao-liturgia-completa botao botao-acento">Ver leituras completas →</a>
