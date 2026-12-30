@@ -21,7 +21,7 @@ function initParallax() {
   // Orbes decorativos das seções: cada um se move numa velocidade (fator por índice)
   const orbs = Array.from(document.querySelectorAll('.orb')).map((el, i) => ({
     el,
-    fator: 0.05 + (i % 3) * 0.035,
+    fator: 0.07 + (i % 3) * 0.035,
   }));
   const layers = Array.from(document.querySelectorAll('[data-parallax]'));
   if (!heroBg && !orbs.length && !layers.length) return;
@@ -36,7 +36,7 @@ function initParallax() {
     if (heroBg && hero) {
       const altura = hero.offsetHeight || vh;
       const progresso = Math.min(Math.max(scroll / altura, 0), 1);
-      heroBg.style.transform = `translateY(${(progresso * 54).toFixed(1)}px) scale(1.08)`;
+      heroBg.style.transform = `translateY(${(progresso * 84).toFixed(1)}px) scale(1.1)`;
     }
 
     // Orbes: velocidade diferente conforme a posição na tela
@@ -44,7 +44,7 @@ function initParallax() {
       const r = el.getBoundingClientRect();
       if (r.bottom < -120 || r.top > vh + 120) return;
       const delta = (r.top + r.height / 2 - vh / 2) * -fator;
-      const limitado = Math.max(-70, Math.min(70, delta));
+      const limitado = Math.max(-100, Math.min(100, delta));
       el.style.transform = `translateY(${limitado.toFixed(1)}px)`;
     });
 
@@ -89,14 +89,13 @@ function initScrollReveal() {
       item.classList.add('scroll-reveal-item');
       item.style.setProperty('--delay-index', Math.min(i, 6));
       // Atraso e duração diferentes por elemento (os últimos esperam no máximo 420ms)
-      item.style.transitionDelay = (Math.min(i * 70, 420) / 1000) + 's';
-      item.style.transitionDuration = (0.55 + (i % 3) * 0.12) + 's';
-      item.style.setProperty('--reveal-y', (14 + (i % 3) * 7) + 'px');
+      item.style.transitionDelay = (Math.min(i * 90, 540) / 1000) + 's';
+      item.style.transitionDuration = (0.7 + (i % 3) * 0.15) + 's';
+      item.style.setProperty('--reveal-y', (22 + (i % 3) * 10) + 'px');
     });
   }
 
   function revelar(block) {
-    block.classList.add('anim-entrada');
     block.classList.add('revealed');
     block.querySelectorAll('.scroll-reveal-item').forEach((item) => {
       const dono = item.closest('.scroll-reveal');
@@ -108,10 +107,19 @@ function initScrollReveal() {
         item.style.transitionDelay = '';
         item.style.transitionDuration = '';
       });
-    }, 1400);
+    }, 1900);
   }
 
   blocos.forEach(preparar);
+
+  // Revela só depois de o estado escondido ter sido pintado uma vez;
+  // sem isso, o navegador pula a transição dos blocos que já nascem visíveis (hero).
+  function revelarAposPintar(block) {
+    void block.offsetHeight;
+    window.setTimeout(() => {
+      window.requestAnimationFrame(() => window.requestAnimationFrame(() => revelar(block)));
+    }, 60);
+  }
 
   if (reduzMovimento || !('IntersectionObserver' in window)) {
     blocos.forEach(revelar);
@@ -119,7 +127,7 @@ function initScrollReveal() {
     const observador = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          revelar(entry.target);
+          revelarAposPintar(entry.target);
           observador.unobserve(entry.target);
         }
       });

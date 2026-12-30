@@ -333,7 +333,17 @@ img {
   transform: scale(0.97);
 }
 
-/* ── Scroll reveal: blocos sempre visíveis; JS apenas adiciona animação ── */
+/* ── Scroll reveal: a seção inteira surge ao entrar na tela (só com JS; sem JS, tudo visível) ── */
+html.js .scroll-reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  transition: opacity .85s ease, transform .85s cubic-bezier(.22,1,.36,1);
+  will-change: opacity, transform;
+}
+html.js .scroll-reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
 .scroll-reveal {
   opacity: 1;
   transform: none;
@@ -362,10 +372,10 @@ img {
 .scroll-reveal.delay-4 { transition-delay: 0.4s; }
 
 @media (prefers-reduced-motion: reduce) {
-  .scroll-reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
+  .scroll-reveal, html.js .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
 
