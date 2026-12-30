@@ -126,7 +126,7 @@ img{display:block;max-width:100%}
 .oracoes-arco{width:41%;flex-shrink:0;margin:18px 18px 18px 24px;border-radius:999px 999px 20px 20px;overflow:hidden;box-shadow:0 16px 34px rgba(53,42,34,.22)}
 .oracoes-arco img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
 /* Catequese — busca + polaroid inclinada */
-.catequese-card{grid-column:span 5;min-height:278px;border-radius:8px 30px 30px 30px;display:flex;align-items:center;gap:26px;padding:32px 34px}
+.catecismo-card{grid-column:span 5;min-height:278px;border-radius:8px 30px 30px 30px;display:flex;align-items:center;gap:26px;padding:32px 34px}
 .cat-texto{flex:1;min-width:0}
 .cat-texto h3{font-family:"Playfair Display",serif;font-size:33px;line-height:1.12;font-weight:700;color:#000;margin:9px 0 10px}
 .cat-texto p{font-size:15px;line-height:1.65;color:#000}
@@ -209,7 +209,7 @@ body.pagina-inicio .hero{padding-top:150px}
   .secoes-grid{grid-template-columns:1fr}
   .card-sec{grid-column:auto !important}
   .liturgia-card,.pastorais-card{min-height:300px}
-  .oracoes-card,.catequese-card{flex-direction:column}
+  .oracoes-card,.catecismo-card{flex-direction:column}
   .patron{flex-direction:column}
   .patron-img img{width:100%;height:300px;object-fit:cover;object-position:center 25%}
   .agenda-dia{flex-direction:column;align-items:flex-start;gap:8px;padding:18px 20px 18px 52px}

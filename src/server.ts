@@ -203,7 +203,7 @@ app.get('/catecismo', (req, res) => {
   const paginado = catecismoPaginar(pagina);
   res.render('catecismo', {
     titulo: 'Catecismo - Paróquia Nossa Senhora do Carmo',
-    descricao: 'Arquivo de catequese com 54 artigos.',
+    descricao: 'Arquivo do Catecismo com 54 artigos.',
     classeBody: 'catecismo',
     cssExtra: '/assets/css/catecismo.css',
     artigos: paginado.artigos,
@@ -237,14 +237,6 @@ app.get('/catecismo-item', (req, res) => {
   });
 });
 
-app.get('/catequese', (req, res) => {
-  res.render('catequese', {
-    titulo: 'Catequese - Paróquia Nossa Senhora do Carmo',
-    descricao: 'Perguntas e respostas de catequese da comunidade. Respostas marcadas como pendentes de revisão pastoral.',
-    classeBody: 'catequese',
-    cssExtra: '/assets/css/catequese.css',
-  });
-});
 
 app.get('/pastorais', (req, res) => {
   const pastorais = pastoraisListarAtivas();
