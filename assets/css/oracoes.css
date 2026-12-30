@@ -190,3 +190,8 @@ form.cat-busca input{flex:1;min-width:0;border:none;background:transparent;font:
 @media (max-width:560px){ body.pagina-oracoes .hero, body.pagina-oracao-detalhe .hero{padding-top:118px} }
 
 .rel-card .miolo p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Foco das imagens: rostos/subject no topo não são cortados */
+.cat-card[data-categoria="Orações Marianas"] img.foto{object-position:center 8%}
+.cat-card[data-categoria="Orações aos Santos e Doutores da Igreja"] img.foto{object-position:center 32%}
+.cat-card[data-categoria="Novenas"] img.foto{object-position:center 30%}

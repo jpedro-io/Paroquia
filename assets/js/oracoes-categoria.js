@@ -66,6 +66,11 @@ document.addEventListener('DOMContentLoaded', () => {
       if (heroImg) heroImg.src = img;
       const heroBg = document.getElementById('cat-hero-bg');
       if (heroBg) heroBg.style.backgroundImage = `url('${img}')`;
+      const posicao = fonte && fonte.dataset.posicao;
+      if (posicao) {
+        if (heroBg) heroBg.style.backgroundPosition = posicao;
+        if (heroImg) heroImg.style.objectPosition = posicao;
+      }
     }
   }
 

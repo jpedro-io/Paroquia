@@ -14,6 +14,7 @@
 ]; %>
 <% var _spans = [7,5,5,7,4,4,4,6,6,7,5,12]; %>
 <% var _alturas = [300,300,282,282,268,268,268,258,258,282,282,196]; %>
+<% var _posicoes = { 'Orações Marianas': 'center 8%', 'Orações aos Santos e Doutores da Igreja': 'center 32%', 'Novenas': 'center 30%' }; %>
 <% var _totalO = categorias.reduce(function(s, c){ return s + ((typeof contagemPorCategoria !== 'undefined' && contagemPorCategoria[c]) || 0); }, 0); %>
 <% var _catPadrao = (typeof categoria !== 'undefined' && categoria) ? categoria : categorias[0]; %>
 
@@ -62,7 +63,7 @@
     </div>
     <div class="mosaico grade-categorias">
     <% categorias.forEach(function(categoria, idx) { %>
-      <a class="cat-card categoria-card <%= categoria === 'Orações Marianas' ? 'arco' : '' %> <%= categoria.startsWith('Família') ? 'pos58' : '' %>" href="/oracoes?categoria=<%= encodeURIComponent(categoria) %>" data-categoria="<%= escapar(categoria) %>" data-imagem="<%= imagemPorCategoria[categoria] ?? '' %>" data-desc="<%= escapar(_subs[idx] || '') %>" aria-label="Acessar categoria: <%= escapar(categoria) %>" style="grid-column:span <%= _spans[idx] || 12 %>;min-height:<%= _alturas[idx] || 258 %>px">
+      <a class="cat-card categoria-card <%= categoria === 'Orações Marianas' ? 'arco' : '' %> <%= categoria.startsWith('Família') ? 'pos58' : '' %>" href="/oracoes?categoria=<%= encodeURIComponent(categoria) %>" data-categoria="<%= escapar(categoria) %>" data-imagem="<%= imagemPorCategoria[categoria] ?? '' %>" data-desc="<%= escapar(_subs[idx] || '') %>" data-posicao="<%= _posicoes[categoria] || 'center 50%' %>" aria-label="Acessar categoria: <%= escapar(categoria) %>" style="grid-column:span <%= _spans[idx] || 12 %>;min-height:<%= _alturas[idx] || 258 %>px">
         <img class="foto" src="<%= imagemPorCategoria[categoria] ?? '/assets/images/imagens-oracoes/01-oracoes-diarias.jpg' %>" alt="<%= escapar(altPorCategoria[categoria] ?? categoria) %>" loading="lazy">
         <div class="grad"></div>
         <span class="cat-contagem"><%= (typeof contagemPorCategoria !== 'undefined' && contagemPorCategoria[categoria]) || 0 %> orações</span>
@@ -107,7 +108,7 @@
         <aside class="side-glass glass">
           <div class="side-titulo">Todas as categorias</div>
           <% categorias.forEach(function(c, idx) { %>
-          <a href="/oracoes?categoria=<%= encodeURIComponent(c) %>" data-categoria="<%= escapar(c) %>" data-imagem="<%= imagemPorCategoria[c] ?? '' %>" data-desc="<%= escapar(_subs[idx] || '') %>" class="<%= c === _catPadrao ? 'on' : '' %>"><span><%= escapar(c) %></span><b><%= (typeof contagemPorCategoria !== 'undefined' && contagemPorCategoria[c]) || 0 %></b></a>
+          <a href="/oracoes?categoria=<%= encodeURIComponent(c) %>" data-categoria="<%= escapar(c) %>" data-imagem="<%= imagemPorCategoria[c] ?? '' %>" data-desc="<%= escapar(_subs[idx] || '') %>" data-posicao="<%= _posicoes[c] || 'center 50%' %>" class="<%= c === _catPadrao ? 'on' : '' %>"><span><%= escapar(c) %></span><b><%= (typeof contagemPorCategoria !== 'undefined' && contagemPorCategoria[c]) || 0 %></b></a>
           <% }); %>
         </aside>
         <section class="lista-panel glass">
@@ -126,4 +127,4 @@
   </main>
 </section>
 
-<script src="/assets/js/oracoes-categoria.js?v=20261230-glass"></script>
+<script src="/assets/js/oracoes-categoria.js?v=20261230-glass3"></script>
