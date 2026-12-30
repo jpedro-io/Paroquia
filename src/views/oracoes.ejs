@@ -1,8 +1,8 @@
 <%- include('layout-base', {
   titulo: 'Orações - Paróquia Nossa Senhora do Carmo',
-  descricao: 'Índice de orações da paróquia, organizado por 11 categorias.',
+  descricao: 'Índice de orações da paróquia, organizado por categorias.',
   classeBody: 'oracoes',
   cssExtra: '/assets/css/oracoes.css',
   cabecalhoTransparente: true,
-  conteudo: include('oracoes-lista', { categorias: categorias, imagemPorCategoria: imagemPorCategoria, altPorCategoria: altPorCategoria, buscaInicial: buscaInicial })
+  conteudo: include('oracoes-lista', { categorias: categorias, imagemPorCategoria: imagemPorCategoria, altPorCategoria: altPorCategoria, buscaInicial: buscaInicial, contagemPorCategoria: contagemPorCategoria, aveMaria: aveMaria, categoria: categoria })
 }) %>

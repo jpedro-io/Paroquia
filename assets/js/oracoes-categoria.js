@@ -8,7 +8,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const contador = document.getElementById('contador-categoria');
   const grade = document.getElementById('grade-oracoes');
   const paginacao = document.getElementById('paginacao');
-  const buscaInput = document.getElementById('busca-oracao');
+  const buscaInput = document.getElementById('busca-oracao-lista');
+  const heroListagem = document.getElementById('oracoes-hero');
+  const secaoCategorias = document.getElementById('categorias');
 
   if (!cards || !listaSection || !grade) return;
 
@@ -34,6 +36,44 @@ document.addEventListener('DOMContentLoaded', () => {
     return;
   }
 
+
+  function montarLinha(o, idx) {
+    const pos = String((paginaAtual - 1) * limitePorPagina + idx + 1).padStart(2, '0');
+    const trecho = escapeHtml((o.texto || '').replace(/\s+/g, ' ').substring(0, 160));
+    return `<article class="oracao-card oracao-linha" data-id="${o.id}" data-categoria="${escapeHtml(o.categoria || '')}">
+      <span class="num">${pos}</span>
+      <span class="miolo"><h3 class="oracao-titulo">${escapeHtml(o.titulo)}</h3><p class="oracao-trecho">${trecho}${o.texto && o.texto.length > 160 ? '…' : ''}</p></span>
+      <span class="meta-or">${o.idioma === 'latim' ? '<span class="badge-or badge-latim meta-idioma">Latim</span>' : ''}${o.status_editorial === 'pendente_verificacao' ? '<span class="badge-or badge-pendente meta-status">Em preparação</span>' : ''}<span class="seta-linha"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+    </article>`;
+  }
+
+  function atualizarHeroCategoria(valor, nomeExibicao) {
+    let fonte = null;
+    document.querySelectorAll('.side-glass a[data-categoria]').forEach((a) => {
+      const ativo = a.getAttribute('data-categoria') === valor;
+      a.classList.toggle('on', ativo);
+      if (ativo) fonte = a;
+    });
+    const tituloEl = document.getElementById('cat-hero-titulo');
+    if (tituloEl) tituloEl.textContent = nomeExibicao;
+    const atualEl = document.getElementById('cat-hero-atual');
+    if (atualEl) atualEl.textContent = nomeExibicao;
+    const descEl = document.getElementById('cat-hero-desc');
+    if (descEl && fonte && fonte.dataset.desc) descEl.textContent = fonte.dataset.desc;
+    const img = fonte && fonte.dataset.imagem;
+    if (img) {
+      const heroImg = document.getElementById('cat-hero-img');
+      if (heroImg) heroImg.src = img;
+      const heroBg = document.getElementById('cat-hero-bg');
+      if (heroBg) heroBg.style.backgroundImage = `url('${img}')`;
+    }
+  }
+
+  function mostrarLista() {
+    if (heroListagem) heroListagem.style.display = 'none';
+    if (secaoCategorias) secaoCategorias.style.display = 'none';
+  }
+
   async function carregarCategoria(valor, nomeExibicao, pagina = 1) {
     categoriaAtual = valor;
     buscaAtual = null;
@@ -41,6 +81,8 @@ document.addEventListener('DOMContentLoaded', () => {
     paginaAtual = pagina;
 
     if (tituloLista) tituloLista.textContent = nomeExibicao;
+    mostrarLista();
+    atualizarHeroCategoria(valor, nomeExibicao);
     listaSection.style.display = 'block';
     if (categoriaCardsSection) categoriaCardsSection.style.display = 'none';
     listaSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -66,25 +108,17 @@ document.addEventListener('DOMContentLoaded', () => {
       const pag = dados.paginacao || {};
 
       if (contador) {
-        contador.textContent = `${pag.total || 0} Orações`;
+        contador.textContent = `${pag.total || 0} Orações · Página ${paginaAtual} de ${pag.total_paginas || 1}`;
       }
+      const heroCount = document.getElementById('cat-hero-count');
+      if (heroCount) heroCount.textContent = pag.total || 0;
 
       if (itens.length === 0) {
         grade.innerHTML = '<div class="estado-vazio"><p>Nenhuma oração encontrada nesta categoria.</p></div>';
         return;
       }
 
-      grade.innerHTML = itens.map(o => `
-        <article class="oracao-card" data-id="${o.id}" data-categoria="${escapeHtml(o.categoria || '')}">
-          <h3 class="oracao-titulo">${escapeHtml(o.titulo)}</h3>
-          <div class="oracao-categoria">${escapeHtml(o.categoria)}</div>
-          <div class="oracao-trecho">${escapeHtml((o.texto || '').substring(0, 200))}${o.texto && o.texto.length > 200 ? '…' : ''}</div>
-          <div class="oracao-meta">
-            ${o.status_editorial === 'pendente_verificacao' ? '<span class="meta-status"><strong>Texto em preparação</strong></span>' : ''}
-            ${o.idioma === 'latim' ? '<span class="meta-idioma"><strong>Latim</strong></span>' : ''}
-          </div>
-        </article>
-      `).join('');
+      grade.innerHTML = itens.map((o, idx) => montarLinha(o, idx)).join('');
 
       grade.querySelectorAll('.oracao-card').forEach(card => {
         card.addEventListener('click', () => {
@@ -106,6 +140,8 @@ document.addEventListener('DOMContentLoaded', () => {
     paginaAtual = pagina;
 
     if (tituloLista) tituloLista.textContent = nomeExibicaoAtual;
+    mostrarLista();
+    atualizarHeroCategoria(null, nomeExibicaoAtual);
     listaSection.style.display = 'block';
     if (categoriaCardsSection) categoriaCardsSection.style.display = 'none';
     listaSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -135,23 +171,15 @@ document.addEventListener('DOMContentLoaded', () => {
         const plural = total !== 1 ? 's' : '';
         contador.textContent = `${total} oração${plural} encontrada${plural}`;
       }
+      const heroCountB = document.getElementById('cat-hero-count');
+      if (heroCountB) heroCountB.textContent = pag.total || 0;
 
       if (itens.length === 0) {
         grade.innerHTML = '<div class="estado-vazio"><p>Nenhuma oração encontrada com esse termo.</p></div>';
         return;
       }
 
-      grade.innerHTML = itens.map(o => `
-        <article class="oracao-card" data-id="${o.id}" data-categoria="${escapeHtml(o.categoria || '')}">
-          <h3 class="oracao-titulo">${escapeHtml(o.titulo)}</h3>
-          <div class="oracao-categoria">${escapeHtml(o.categoria)}</div>
-          <div class="oracao-trecho">${escapeHtml((o.texto || '').substring(0, 200))}${o.texto && o.texto.length > 200 ? '…' : ''}</div>
-          <div class="oracao-meta">
-            ${o.status_editorial === 'pendente_verificacao' ? '<span class="meta-status"><strong>Texto em preparação</strong></span>' : ''}
-            ${o.idioma === 'latim' ? '<span class="meta-idioma"><strong>Latim</strong></span>' : ''}
-          </div>
-        </article>
-      `).join('');
+      grade.innerHTML = itens.map((o, idx) => montarLinha(o, idx)).join('');
 
       grade.querySelectorAll('.oracao-card').forEach(card => {
         card.addEventListener('click', () => {
@@ -197,6 +225,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function voltarCategorias() {
     listaSection.style.display = 'none';
+    if (heroListagem) heroListagem.style.display = '';
+    if (secaoCategorias) secaoCategorias.style.display = '';
     if (categoriaCardsSection) categoriaCardsSection.style.display = 'grid';
     if (contador) contador.textContent = '';
     if (grade) grade.innerHTML = '';

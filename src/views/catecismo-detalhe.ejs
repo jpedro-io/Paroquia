@@ -1,71 +1,73 @@
-<!-- Detalhe do artigo -->
-<section class="artigo-individual scroll-reveal">
-  <div class="container">
-    <div class="detalhe-header">
-      <div class="container">
-        <nav class="caminho-navegacao">
-          <a href="/catecismo" class="link-caminho">Catecismo</a>
-          <span class="separador-caminho">›</span>
-          <span class="atual-caminho"><%= typeof artigo !== 'undefined' && artigo ? escapar(artigo.title) : '' %></span>
-        </nav>
-        <div class="detalhe-meta-topo">
-          <span class="meta-badge categoria-badge">Catequese</span>
-          <span class="meta-badge">Artigo <%= typeof artigo !== 'undefined' && artigo ? (artigo.order ?? 0) : 0 %> de 54</span>
-          <span class="meta-badge">Página <%= typeof artigo !== 'undefined' && artigo ? (artigo.page ?? 0) : 0 %></span>
-        </div>
-        <h1 class="detalhe-titulo texto-revelar">
-          <span class="linha"><%= typeof artigo !== 'undefined' && artigo ? escapar(artigo.title) : '' %></span>
-        </h1>
-      </div>
+<% var _total = (typeof totalArtigos !== 'undefined' && totalArtigos) ? totalArtigos : 54; %>
+<% var _img = artigo.image_file ? caminhoImagem(artigo.image_file) : '/assets/images/catecismo/placeholder.jpg'; %>
+<% var _credito = (typeof creditoImagem !== 'undefined' && creditoImagem) ? creditoImagem : 'Imagem: PASCOM Paroquial'; %>
+<% function _paras(txt){ return String(txt || '').split(/\n\s*\n/).filter(function(p){ return p.trim(); }).map(function(p){ return '<p>' + escapar(p) + '</p>'; }).join(''); } %>
+
+<section class="hero" style="padding-bottom:26px">
+  <div class="hero-bg" style="background-image:url('<%= _img %>')"></div><div class="hero-overlay"></div>
+  <div class="container detalhe-topo">
+    <nav class="caminho-pill caminho-navegacao" aria-label="Caminho do artigo">
+      <a href="/catecismo" class="link-caminho">Catecismo</a><span class="sep-c separador-caminho">›</span><span class="atual atual-caminho"><%= escapar(artigo.title) %></span>
+    </nav>
+    <h1 class="detalh-titulo detalhe-titulo texto-revelar"><span class="linha"><%= escapar(artigo.title) %></span></h1>
+    <div class="badges-detalhe detalhe-meta-topo">
+      <span class="badge-cat meta-badge categoria-badge">Catequese</span>
+      <span class="badge-outline meta-badge">Artigo <%= artigo.order ?? 0 %> de <%= _total %></span>
+      <span class="badge-outline meta-badge">Página <%= artigo.page ?? 0 %></span>
     </div>
-
-    <section class="detalhe-conteudo scroll-reveal">
-      <div class="container">
-        <div class="detalhe-grid">
-          <div class="detalhe-principal">
-            <div class="detalhe-visual">
-              <% if (typeof artigo !== 'undefined' && artigo && artigo.image_file) { %>
-              <img src="/assets/images/catecismo/<%= artigo.image_file %>"
-                   alt="<%= escapar(artigo.image_alt ?? 'Imagem ilustrativa do artigo') %>"
-                   loading="lazy">
-              <% } %>
-              <% if (typeof artigo !== 'undefined' && artigo) { %>
-                <% const credito = artigo.image_credit ?? ''; %>
-                <% if (credito !== '') { %>
-                  <p class="credito-imagem"><%= credito %></p>
-                <% } %>
-              <% } %>
-            </div>
-
-            <div class="conteudo-artigo">
-              <div class="texto-revelar">
-                <p class="detalhe-subtitulo linha">Estudo catequético · Conteúdo em revisão pastoral</p>
-              </div>
-
-              <% if (typeof artigo !== 'undefined' && artigo && artigo.conteudo) { %>
-                <div class="texto-revelar">
-                  <div class="texto-artigo texto-longo"><%= artigo.conteudo %></div>
-                  <% if (artigo.conteudo_complementar) { %>
-                  <div class="conteudo-complementar">
-                    <h3>Validações Bíblicas e Citações</h3>
-                    <div class="texto-completo"><%= artigo.conteudo_complementar %></div>
-                  </div>
-                  <% } %>
-                </div>
-              <% } else { %>
-                <!-- Estado de conteúdo em preparação -->
-                <div class="alerta-pendente">
-                  <strong>Conteúdo em preparação.</strong> Este artigo está listado no índice, mas o texto integral ainda não foi conferido nem autorizado para publicação pela coordenação de catequese. Volte em breve.
-                </div>
-              <% } %>
-
-              <div class="acoes-voltar texto-revelar">
-                <a href="/catecismo" class="botao botao-secundario linha">← Voltar ao arquivo Catecismo</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
   </div>
 </section>
+
+<main class="container">
+  <div class="detalhe-layout">
+    <article class="artigo-panel glass detalhe-principal">
+      <div class="artigo-foto detalhe-visual">
+        <img src="<%= _img %>" alt="<%= escapar(artigo.image_alt ?? 'Imagem ilustrativa do artigo') %>">
+        <div class="legenda"><span class="credito-imagem"><%- _credito %></span><span>Estudo catequético · em revisão pastoral</span></div>
+      </div>
+      <div class="artigo-corpo conteudo-artigo">
+        <p class="artigo-sub detalhe-subtitulo">Estudo catequético · Conteúdo em revisão pastoral</p>
+
+        <% if (artigo.conteudo) { %>
+          <div class="texto-artigo texto-longo"><%- _paras(artigo.conteudo) %></div>
+
+          <% if (artigo.conteudo_complementar) { %>
+          <div class="complementar conteudo-complementar">
+            <h3>Validações Bíblicas e Citações</h3>
+            <div class="texto-artigo texto-completo"><%- _paras(artigo.conteudo_complementar) %></div>
+          </div>
+          <% } %>
+        <% } else { %>
+          <div class="alerta-pendente">
+            <strong>Conteúdo em preparação.</strong> Este artigo está listado no índice, mas o texto integral ainda não foi conferido nem autorizado para publicação pela coordenação de catequese. Volte em breve.
+          </div>
+        <% } %>
+
+        <div style="margin-top:30px" class="acoes-voltar"><a class="btn btn-glass botao botao-secundario" href="/catecismo">← Voltar ao arquivo Catecismo</a></div>
+      </div>
+    </article>
+
+    <aside class="side-col">
+      <div class="ficha glass">
+        <h3>Ficha do artigo</h3>
+        <div class="ficha-linha"><span>Artigo</span><b><%= artigo.order ?? 0 %> de <%= _total %></b></div>
+        <div class="ficha-linha"><span>Página</span><b><%= artigo.page ?? 0 %></b></div>
+        <div class="ficha-linha"><span>Categoria</span><b>Catequese</b></div>
+        <div class="ficha-linha"><span>Revisão</span><b class="revisao-dot"><i></i>Em revisão pastoral</b></div>
+      </div>
+
+      <% if (typeof artigosRelacionados !== 'undefined' && artigosRelacionados && artigosRelacionados.length) { %>
+      <div class="rel-card glass">
+        <h3>A seguir no arquivo</h3>
+        <% artigosRelacionados.forEach(function(r){ %>
+        <a class="rel-item" href="/catecismo-item?slug=<%= encodeURIComponent(r.slug || '') %>">
+          <img src="<%= r.image_file ? caminhoImagem(r.image_file) : '/assets/images/catecismo/placeholder.jpg' %>" alt="<%= escapar(r.image_alt ?? '') %>" loading="lazy">
+          <span class="rel-miolo"><b>Artigo <%= r.order ?? 0 %> de <%= _total %></b><h4><%= escapar(r.title) %></h4></span>
+          <span class="rel-seta">→</span>
+        </a>
+        <% }); %>
+      </div>
+      <% } %>
+    </aside>
+  </div>
+</main>

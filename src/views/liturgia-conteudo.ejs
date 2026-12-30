@@ -1,37 +1,61 @@
 <!-- Hero da seção -->
-<section class="cabecalho-pagina liturgia-hero scroll-reveal">
-  <div class="parallax-bg" data-parallax data-parallax-speed="0.4" style="background-image: url('/assets/images/liturgia/ultima-ceia.jpg');"></div>
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
   <div class="container">
     <div class="hero-grid">
-      <div class="hero-conteudo">
-        <h1 class="hero-titulo texto-revelar">
-          <span class="linha">Liturgia Diária</span>
-        </h1>
-        <div class="texto-revelar">
-          <p class="hero-subtitulo linha">Acompanhe a liturgia do dia, com as orações, as leituras, o salmo responsorial e o Evangelho. Que a Palavra ilumine seus passos e fortaleça sua fé.</p>
-        </div>
-        <div class="hero-acoes texto-revelar">
-          <a href="/liturgia" class="botao botao-acento linha">Ver liturgia completa →</a>
+      <div class="hero-card glass">
+        <span class="kicker" id="hero-kicker"><i></i> Liturgia diária</span>
+        <h1>Liturgia<br><em>Diária</em></h1>
+        <p class="hero-desc">Acompanhe a liturgia do dia, com as orações, as leituras, o salmo responsorial e o Evangelho. Que a Palavra ilumine seus passos e fortaleça sua fé.</p>
+        <div class="hero-acoes">
+          <a class="btn btn-primary" href="#celebracao">Ver as leituras de hoje
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </a>
+          <a class="txt-link" href="/oracoes">Explorar Orações →</a>
         </div>
       </div>
-      <div class="hero-visual">
-        <div class="hero-imagem-wrapper">
-          <img src="/assets/images/liturgia/ultima-ceia.jpg"
-               alt="A Última Ceia — Jesus com os apóstolos à mesa"
-               class="hero-imagem"
-               loading="lazy">
-          <div class="hero-overlay"></div>
+
+      <div class="hoje-card glass">
+        <span class="hoje-rotulo">Hoje na paróquia</span>
+        <span class="hoje-data" id="hoje-data">Consultando a liturgia…</span>
+        <h2 id="hoje-nome">Liturgia do Dia</h2>
+        <div class="hoje-rows" id="hoje-rows">
+          <div class="hoje-row"><span>Leituras</span><b>carregando…</b></div>
         </div>
+        <span class="cor-lit" id="hoje-cor"><i></i> Cor litúrgica · —</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Conteúdo da celebração -->
-<section class="celebracao-liturgia container scroll-reveal" id="celebracao-conteudo">
-  <div class="celebracao-container" id="celebracao-container">
-    <div class="estado-carregando">
-      <p>Consultando liturgia do dia...</p>
+<div class="indice-wrap">
+  <nav class="indice glass" id="indice-celebracao" style="display:none" aria-label="Índice da celebração">
+    <span class="lbl">Nesta celebração</span>
+    <span id="indice-links" style="display:contents"></span>
+    <span class="cor-chip" id="indice-cor"><i></i> </span>
+  </nav>
+</div>
+
+<main class="conteudo" id="celebracao-conteudo">
+  <div class="orb" style="width:460px;height:460px;background:#eccf9b;top:40px;right:-140px;opacity:.7"></div>
+  <div class="orb" style="width:400px;height:400px;background:#bcd7ea;top:760px;left:-150px;opacity:.65"></div>
+  <div class="orb" style="width:380px;height:380px;background:#e9d3ae;bottom:120px;right:-120px;opacity:.7"></div>
+
+  <div class="leitura-col">
+    <div id="celebracao-container">
+      <div class="estado-carregando">
+        <p>Consultando liturgia do dia...</p>
+      </div>
+    </div>
+
+    <div class="acoes-fim">
+      <p class="nota">As leituras são atualizadas todos os dias, a partir do serviço de liturgia.</p>
+      <a class="btn btn-glass" href="/">← Voltar ao início</a>
+      <a class="btn btn-primary" href="/oracoes">Explorar Orações
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
     </div>
   </div>
-</section>
+</main>
+<script src="/assets/js/liturgia.js?v=20261230-glass"></script>

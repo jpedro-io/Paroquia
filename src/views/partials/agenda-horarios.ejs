@@ -1,19 +1,11 @@
-<section class="agenda-horarios scroll-reveal">
-  <div class="container">
-    <div class="texto-revelar">
-      <h2 class="titulo-agenda linha">Agenda e Horários</h2>
-
-    </div>
-    <div class="agenda-semanal">
+    <div class="agenda-panel glass">
       <% (semana || []).forEach(function(d, dIdx) { %>
-        <article class="agenda-dia<%= d.data === hojeISO ? ' agenda-dia-hoje' : '' %> anim-entrada" style="animation-delay: <%= dIdx * 0.1 %>s">
+        <article class="agenda-dia<%= d.data === hojeISO ? ' agenda-hoje agenda-dia-hoje' : '' %> anim-entrada" style="animation-delay: <%= dIdx * 0.1 %>s">
           <div class="agenda-data">
             <span class="dia-nome"><%= d.nome %></span>
             <span class="dia-numero"><%= d.numero %></span>
+            <% if (d.data === hojeISO) { %><span class="dia-hoje">HOJE</span><% } %>
           </div>
-          <% if (d.data === hojeISO) { %>
-          <span class="dia-hoje">Hoje</span>
-          <% } %>
           <div class="dia-eventos">
             <% if (d.eventos && d.eventos.length > 0) { %>
               <% d.eventos.forEach(function(ev, eIdx) { %>
@@ -30,5 +22,3 @@
       <% }); %>
     </div>
     <p class="aviso-agenda anim-suave">Horários da semana atual. Consulte a paróquia para confirmações.</p>
-  </div>
-</section>

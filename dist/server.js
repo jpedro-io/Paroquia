@@ -144,12 +144,17 @@ app.get('/oracoes', async (req, res) => {
             return res.redirect('/oracoes');
         }
         total = (0, oracoes_dados_1.oracoesContarPorCategoria)(oracao.categoria);
+        const _rel = (0, oracoes_dados_1.oracoesListar)({ categoria: oracao.categoria, limite: 4 });
+        const oracoesRelacionadas = ((_rel && _rel.dados) || [])
+            .filter((o) => o.id !== oracao.id)
+            .slice(0, 3);
         return res.render('oracao-detalhe', {
             titulo: `${oracao.titulo} - Orações`,
             descricao: `Oração: ${oracao.titulo}`,
             classeBody: 'oracao-detalhe',
             cssExtra: '/assets/css/oracoes.css',
             oracao,
+            oracoesRelacionadas,
             total,
             categoria: categoria ?? null,
             categorias,
@@ -164,6 +169,8 @@ app.get('/oracoes', async (req, res) => {
         classeBody: 'oracoes',
         cssExtra: '/assets/css/oracoes.css',
         buscaInicial: busca ?? null,
+        contagemPorCategoria: Object.fromEntries(categorias.map((c) => [c, (0, oracoes_dados_1.oracoesContarPorCategoria)(c)])),
+        aveMaria: (0, oracoes_dados_1.oracaoBuscarPorId)(2),
         oracao: null,
         oracoes,
         total: 0,
@@ -176,7 +183,7 @@ app.get('/oracoes', async (req, res) => {
 });
 app.get('/catecismo', (req, res) => {
     const pagina = Math.max(1, parseInt(String(req.query.pagina ?? '1'), 10));
-    const { catecismoPaginar } = require('./catecismo-dados');
+    const { catecismoPaginar, catecismoDescricaoNeutra, catecismoCaminhoImagem, ITENS_POR_PAGINA } = require('./catecismo-dados');
     const paginado = catecismoPaginar(pagina);
     res.render('catecismo', {
         titulo: 'Catecismo - Paróquia Nossa Senhora do Carmo',
@@ -189,13 +196,16 @@ app.get('/catecismo', (req, res) => {
         total: paginado.total,
         pagina_anterior: paginado.pagina_anterior,
         pagina_proxima: paginado.pagina_proxima,
+        descricaoNeutra: catecismoDescricaoNeutra,
+        caminhoImagem: catecismoCaminhoImagem,
+        itensPorPagina: ITENS_POR_PAGINA,
     });
 });
 app.get('/catecismo-item', (req, res) => {
     const slug = String(req.query.slug ?? '');
     if (!slug)
         return res.redirect('/catecismo');
-    const { catecismoBuscarPorSlug, catecismoRelacionados } = require('./catecismo-dados');
+    const { catecismoBuscarPorSlug, catecismoRelacionados, catecismoCaminhoImagem, catecismoCreditoImagem, catecismoCarregarArtigos } = require('./catecismo-dados');
     const artigo = catecismoBuscarPorSlug(slug);
     if (!artigo)
         return res.redirect('/catecismo');
@@ -203,6 +213,9 @@ app.get('/catecismo-item', (req, res) => {
     res.render('catecismo-item', {
         artigo,
         artigosRelacionados,
+        caminhoImagem: catecismoCaminhoImagem,
+        creditoImagem: catecismoCreditoImagem(artigo),
+        totalArtigos: catecismoCarregarArtigos().length,
         titulo: `${artigo.title} - Catecismo`,
         classeBody: 'catecismo-item',
         cssExtra: '/assets/css/catecismo.css',

@@ -1,293 +1,117 @@
-/* Pastorais - Paróquia Nossa Senhora do Carmo (identidade visual de referência) */
-
-:root {
-  --pas-fundo: var(--cor-creme);
-  --pas-superficie: var(--cor-papel);
-  --pas-texto: var(--cor-tinta);
-  --pas-texto-suave: var(--cor-marrom-escuro);
-  --pas-texto-muto: var(--cor-suave);
-  --pas-borda: var(--cor-linha);
-  --pas-acento: var(--cor-dourado);
-  --pas-raio-card: 0.5rem;
-  --pas-transicao: 0.2s ease;
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --marrom:#432d20; --marrom-claro:#684632; --marrom-escuro:#352a22;
+  --dourado:#c79d54; --dourado-hover:#b78947; --dourado-suave:#d9b982;
+  --creme:#f6f0e6; --papel:#fffdf9; --tinta:#352a22; --suave:#74685d; --linha:#e7dccb;
+  --glass-bg:linear-gradient(135deg, rgba(255,253,249,.68), rgba(255,253,249,.36));
+  --glass-border:1px solid rgba(255,255,255,.65);
+  --glass-shadow:0 24px 60px rgba(53,42,34,.20), inset 0 1px 0 rgba(255,255,255,.75);
+  --glass-dark-bg:linear-gradient(135deg, rgba(67,45,32,.80), rgba(53,42,34,.60));
 }
+html{scroll-behavior:smooth}
+body{font-family:"Open Sans",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--tinta);background:var(--creme);-webkit-font-smoothing:antialiased;line-height:1.65}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+.container{width:1220px;max-width:calc(100% - 48px);margin:0 auto}
+.glass{background:var(--glass-bg);-webkit-backdrop-filter:blur(18px) saturate(165%);backdrop-filter:blur(18px) saturate(165%);border:var(--glass-border);box-shadow:var(--glass-shadow)}
+.glass-dark{background:var(--glass-dark-bg);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(255,255,255,.24);box-shadow:0 24px 60px rgba(53,42,34,.28), inset 0 1px 0 rgba(255,255,255,.25);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:700;border-radius:999px;padding:14px 22px;transition:transform .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--dourado);color:#fff;box-shadow:0 12px 26px rgba(199,157,84,.45)}
+.btn-primary:hover{background:var(--dourado-hover)}
+.btn-glass{background:rgba(255,253,249,.45);border:1px solid rgba(67,45,32,.28);color:var(--marrom);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.rotulo-vidro{display:inline-flex;align-items:center;font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#ffe9bd;background:rgba(53,42,34,.42);border:1px solid rgba(255,255,255,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:999px;padding:7px 13px}
+/* Header */
+.hero{position:relative;overflow:hidden;padding:22px 0 118px}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(53,42,34,.30) 0%,rgba(53,42,34,.10) 38%,rgba(246,240,230,0) 72%,var(--creme) 99%),linear-gradient(90deg,rgba(43,30,20,.35),rgba(43,30,20,0) 55%)}
+.hero > .container{position:relative;z-index:2}
+.cabecalho{display:flex;align-items:center;gap:26px;border-radius:24px;padding:10px 14px 10px 20px}
+.marca{display:flex;align-items:center;gap:13px;flex-shrink:0}
+.logo-marca{height:54px;width:54px;object-fit:contain}
+.nome-paroquia{display:block;font-family:"Playfair Display",serif;font-size:17.5px;font-weight:700;line-height:1.15;color:#fff}
+.localidade{display:block;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dourado-suave);margin-top:3px}
+.navegacao{margin-left:auto}
+.lista-nav{display:flex;gap:4px;list-style:none}
+.lista-nav a{font-size:13.5px;font-weight:600;color:rgba(255,255,255,.88);padding:9px 14px;border-radius:999px}
+.lista-nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+.lista-nav a.ativo{background:rgba(199,157,84,.30);color:#fff;box-shadow:inset 0 0 0 1px rgba(217,185,130,.55)}
+.btn-whatsapp{display:flex;align-items:center;gap:8px;background:var(--dourado);color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:12px 18px;box-shadow:0 10px 22px rgba(199,157,84,.40);white-space:nowrap}
+/* Footer */
+footer{background:linear-gradient(180deg,#3b2a20,#352a22);color:#efe6d8;padding:56px 0 26px;position:relative;overflow:hidden}
+footer:before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(199,157,84,.28),transparent 65%);right:-160px;top:-220px}
+footer .container{position:relative;z-index:1}
+.footer-grid{display:grid;grid-template-columns:1.2fr .7fr 1fr;gap:44px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.14)}
+.footer-brand{font-family:"Playfair Display",serif;font-size:24px;font-weight:700;color:#fff;line-height:1.25}
+.footer-local{font-size:12.5px;color:var(--dourado-suave);margin-top:8px;font-weight:600}
+.footer-col h4{font-family:"Open Sans",sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dourado-suave);margin-bottom:16px}
+.footer-col a{display:block;font-size:14px;color:rgba(255,248,238,.88);padding:5px 0}
+.footer-col p{font-size:13.5px;line-height:1.7;color:rgba(255,248,238,.75)}
+.footer-final{padding-top:22px;text-align:center;font-size:12.5px;color:rgba(255,248,238,.6)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 
-/* ── Hero da seção ── */
-
-.cabecalho-pagina.pastorais-hero {
-  position: relative;
-  border-bottom: none;
-  padding: 0;
-  overflow: hidden;
-  height: 100vh;
-  display: block;
-}
-
-.cabecalho-pagina.pastorais-hero .parallax-bg::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.35) 100%);
-  z-index: 1;
-  pointer-events: none;
-}
-
-.cabecalho-pagina.pastorais-hero::after {
-  display: none;
-}
-
-.cabecalho-pagina.pastorais-hero .container {
-  max-width: 1400px;
-  margin: 0 auto;
-  width: 100%;
-  padding-left: 0.5rem;
-  padding-right: 0.5rem;
-  position: relative;
-  z-index: 10;
-  padding-top: 140px;
-  padding-bottom: 40px;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-@media (max-width: 768px) {
-  .cabecalho-pagina.pastorais-hero .container {
-    padding-top: 100px;
-    padding-bottom: 24px;
-  }
-
-  .cabecalho-pagina.pastorais-hero .hero-titulo {
-    font-size: clamp(2rem, 9vw, 3rem);
-    line-height: 1.15;
-    margin: 0 0 10px 0;
-  }
-
-  .cabecalho-pagina.pastorais-hero .hero-subtitulo {
-    font-size: clamp(1rem, 4vw, 1.15rem);
-    line-height: 1.6;
-    max-width: 100%;
-    margin: 0 0 20px 0;
-    text-align: justify;
-  }
-
-  .cabecalho-pagina.pastorais-hero .hero-grid {
-    gap: 24px;
-  }
-
-  .cabecalho-pagina.pastorais-hero .hero-visual {
-    max-width: 300px;
-    margin: 0 auto;
-  }
-
-  .grade-pastorais {
-    grid-template-columns: 1fr;
-    gap: var(--espaco-m);
-    max-width: 100%;
-    margin: 0 var(--espaco-xs);
-  }
-}
-
-.cabecalho-pagina.pastorais-hero .hero-grid {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 40px;
-  width: 100%;
-  max-width: 100%;
-}
-
-.cabecalho-pagina.pastorais-hero .hero-titulo {
-  font-family: var(--fonte-titulos);
-  font-size: clamp(3rem, 6vw, 4.5rem);
-  font-weight: 700;
-  color: var(--cor-branco-quente);
-  line-height: 1.1;
-  margin: 0 0 var(--espaco-s) 0;
-  letter-spacing: -1.7px;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.42);
-}
-
-.cabecalho-pagina.pastorais-hero .hero-subtitulo {
-  font-family: var(--fonte-titulos);
-  font-size: clamp(2rem, 3vw, 2.75rem);
-  color: var(--cor-branco-quente);
-  line-height: 1.72;
-  margin: 0 0 var(--espaco-xl) 0;
-  max-width: 900px;
-  font-weight: 400;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.42);
-  text-align: justify;
-}
-
-.cabecalho-pagina.pastorais-hero .hero-acoes {
-  display: flex;
-  gap: var(--espaco-s);
-  flex-wrap: wrap;
-}
-
-.cabecalho-pagina.pastorais-hero .hero-visual {
-  position: relative;
-}
-
-.cabecalho-pagina.pastorais-hero .hero-imagem-wrapper {
-  position: relative;
-  max-width: 380px;
-  width: 100%;
-  border-radius: var(--pas-raio-card);
-  overflow: hidden;
-  box-shadow: var(--sombra-suave);
-  border: var(--borda-sutil);
-  opacity: 0;
-}
-
-.cabecalho-pagina.pastorais-hero .hero-imagem {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  display: block;
-  transition: transform var(--pas-transicao);
-  opacity: 0;
-}
-
-.cabecalho-pagina.pastorais-hero .hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 0%, rgba(67, 45, 32, 0.35) 100%);
-  opacity: 0;
-  transition: opacity var(--pas-transicao);
-}
-
-/* ── Diretório de pastorais ── */
-
-.diretorio-pastorais {
-  padding: var(--espaco-xl) 0 var(--espaco-xxl) 0;
-  background: var(--pas-superficie);
-}
-
-.diretorio-pastorais .container {
-  max-width: 1080px;
-  margin: 0 auto;
-  width: 100%;
-  padding-left: var(--espaco-xs);
-  padding-right: var(--espaco-xs);
-}
-
-.pastoral-imagem {
-  width: 100%;
-  height: 0;
-  padding-top: 100%;
-  overflow: hidden;
-  border-radius: var(--raio-m);
-  background: var(--cor-creme);
-  margin-bottom: var(--espaco-m);
-  position: relative;
-}
-
-.pastoral-imagem--logo {
-  height: auto;
-  padding-top: 0;
-  border: none;
-  overflow: visible;
-}
-
-.pastoral-foto {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  position: absolute;
-  inset: 0;
-}
-
-.pastoral-foto--logo {
-  position: static;
-  height: auto;
-  object-fit: contain;
-  padding: 0;
-  width: 100%;
-}
-
-.grade-pastorais {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--espaco-m);
-  justify-content: center;
-  max-width: 1100px;
-  margin: 0 auto;
-}
-
-.pastoral-card {
-  background-color: var(--cor-branco-quente);
-  border: var(--borda-sutil);
-  border-radius: var(--raio-m);
-  padding: var(--espaco-l);
-  box-shadow: var(--sombra-suave);
-  display: flex;
-  flex-direction: column;
-}
-
-.pastoral-nome {
-  font-family: var(--fonte-titulos);
-  font-size: 1.5rem;
-  color: var(--cor-marrom);
-  margin-bottom: var(--espaco-s);
-}
-
-.pastoral-descricao {
-  font-size: 0.95rem;
-  line-height: var(--linha-altura-base);
-  color: var(--cor-texto);
-  margin-bottom: var(--espaco-m);
-  flex-grow: 1;
-}
-
-.pastoral-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  margin-top: auto;
-  font-size: 0.85rem;
-  color: var(--cor-marrom-claro);
-}
-
-.pastoral-meta strong {
-  color: var(--cor-marrom);
-}
-
-.pastoral-contato,
-.pastoral-horario {
-  font-size: 0.85rem;
-}
-
-.pastoral-chamada {
-  margin-top: var(--espaco-m);
-  padding: var(--espaco-s);
-  background-color: var(--cor-creme);
-  border-radius: var(--raio-s);
-  font-size: 0.9rem;
-  color: var(--cor-marrom);
-}
-
-.campo-preencher {
-  color: #888;
-  font-style: italic;
-}
-
-.estado-carregando,
-.estado-vazio,
-.estado-erro {
-  text-align: center;
-  padding: var(--espaco-xl) var(--espaco-s);
-}
-
-.estado-erro { color: var(--cor-marrom-escuro); }
-
-@media (max-width: 768px) {
-  .grade-pastorais {
-    grid-template-columns: 1fr;
-    max-width: 100%;
-    margin: 0 var(--espaco-xs);
-  }
-}
+.hero-bg{background:url("/assets/images/pastorais/pastorais.jpg") center 32%/cover no-repeat}
+.hero-overlay{background:linear-gradient(180deg,rgba(53,42,34,.40) 0%,rgba(53,42,34,.12) 36%,rgba(246,240,230,0) 70%,var(--creme) 99%),linear-gradient(90deg,rgba(43,30,20,.28),rgba(43,30,20,0) 55%)}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:28px;align-items:stretch;margin-top:52px}
+.hero-card{border-radius:32px;padding:42px 44px 38px;display:flex;flex-direction:column}
+.hero-card h1{font-family:"Playfair Display",serif;font-size:62px;line-height:1.05;font-weight:700;color:var(--marrom-escuro);letter-spacing:-1px}
+.hero-card h1 em{font-style:italic;color:var(--dourado-hover)}
+.hero-desc{font-size:16px;line-height:1.72;color:#5d4c3e;margin-top:18px;max-width:540px}
+.hero-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:auto;padding-top:26px}
+.hero-acoes .txt-link{font-size:13.5px;font-weight:700;color:var(--marrom-claro)}
+.indice-card{border-radius:30px;padding:28px 30px 22px;display:flex;flex-direction:column}
+.indice-card h3{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--dourado-hover);margin-bottom:8px}
+.indice-item{display:flex;align-items:center;gap:14px;padding:11px 6px;border-top:1px solid rgba(67,45,32,.12)}
+.indice-item img.thumb{width:46px;height:42px;object-fit:cover;border-radius:11px;flex-shrink:0}
+.indice-item img.logothumb{object-fit:contain;background:#fff;padding:4px}
+.indice-item b{flex:1;font-family:"Playfair Display",serif;font-size:18px;font-weight:700;color:var(--marrom-escuro)}
+.indice-item .seta{width:30px;height:30px;border-radius:50%;border:1px solid var(--linha);background:rgba(255,255,255,.8);display:flex;align-items:center;justify-content:center;color:var(--dourado-hover);font-size:14px}
+.secao{position:relative;padding:64px 0 90px;overflow:hidden}
+.secao .orb{position:absolute;border-radius:50%;filter:blur(85px);pointer-events:none}
+.secao .container{position:relative;z-index:2}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:32px;flex-wrap:wrap}
+.section-head h2{font-family:"Playfair Display",serif;font-size:38px;line-height:1.12;font-weight:700;color:var(--marrom-escuro)}
+.section-head h2 em{font-style:italic;color:var(--dourado-hover)}
+.section-note{font-size:14px;color:var(--suave);padding-bottom:5px;text-align:right}
+.mosaico{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.past-card{border-radius:26px;overflow:hidden;display:flex;flex-direction:column}
+.past-foto{position:relative;overflow:hidden;flex-shrink:0}
+.past-foto img{width:100%;height:100%;object-fit:cover;object-position:center 38%;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.past-card:hover .past-foto img{transform:scale(1.045)}
+.past-foto .sombra{position:absolute;inset:0;background:linear-gradient(180deg,transparent 58%,rgba(43,30,20,.30))}
+.past-corpo{padding:22px 26px 24px;display:flex;flex-direction:column;flex:1}
+.past-nome{font-family:"Playfair Display",serif;font-size:27px;line-height:1.18;font-weight:700;color:var(--marrom-escuro)}
+.past-desc{font-size:13.5px;line-height:1.65;color:#5d4c3e;margin-top:9px;flex:1}
+.past-meta{display:flex;flex-direction:column;gap:7px;margin-top:16px;border-top:1px solid rgba(67,45,32,.12);padding-top:14px}
+.meta-linha{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.5;color:var(--suave)}
+.meta-linha svg{flex-shrink:0;margin-top:2px}
+.meta-linha b{color:var(--marrom-claro);font-weight:700}
+.past-chamada{font-family:"Playfair Display",serif;font-style:italic;font-size:15.5px;line-height:1.55;color:var(--dourado-hover);margin-top:16px;border-top:1px solid rgba(199,157,84,.35);padding-top:14px}
+.past-destaque{flex-direction:row}
+.past-destaque .past-foto{width:38%;min-height:300px;background:#fdfaf3;display:flex;align-items:center;justify-content:center}
+.past-destaque .past-foto img{object-fit:contain;padding:34px;transition:none}
+.past-destaque .past-foto .sombra{display:none}
+.past-destaque .past-corpo{padding:32px 38px;justify-content:center}
+.past-destaque .past-nome{font-size:36px}
+.past-destaque .past-desc{font-size:14.5px;flex:none;max-width:520px}
+.past-chamada{margin-top:auto}
+.past-destaque .past-meta{flex-direction:row;flex-wrap:wrap;gap:10px 28px}
+.past-row{display:flex;border-radius:28px;overflow:hidden;margin-bottom:22px}
+.past-row.rev{flex-direction:row-reverse}
+.past-row .past-foto{width:42%;flex-shrink:0;position:relative;overflow:hidden}
+.past-row .past-foto img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.past-row .past-corpo{flex:1;padding:40px 46px;display:flex;flex-direction:column;justify-content:center}
+.past-row .past-nome{font-size:34px}
+.past-row .past-desc{font-size:14.5px;line-height:1.7;flex:none;max-width:560px}
+.past-row .past-meta{flex-direction:row;flex-wrap:wrap;gap:10px 30px}
+.past-row .past-chamada{margin-top:20px}
+.past-row.logo .past-foto{background:#fdfaf3;display:flex;align-items:center;justify-content:center}
+.past-row.logo .past-foto img{object-fit:contain;padding:44px}
+.cta-band{margin-top:34px;border-radius:30px;background:linear-gradient(120deg,rgba(53,42,34,.92),rgba(104,70,50,.88));padding:34px 42px;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);box-shadow:0 24px 50px rgba(53,42,34,.28)}
+.cta-band h3{color:#fdf6e9}
+.cta-band h3 em{font-style:italic;color:#e8c88a}
+.cta-band p{font-size:14px;line-height:1.65;color:rgba(253,246,233,.82);margin-top:8px;max-width:560px}
+/* integracao layout real */
+body.pagina-pastorais .hero{padding-top:150px}
+.past-row{scroll-margin-top:120px}
+@media (max-width:900px){ body.pagina-pastorais .hero{padding-top:132px} }
+@media (max-width:560px){ body.pagina-pastorais .hero{padding-top:118px} }

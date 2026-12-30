@@ -1,40 +1,44 @@
-<!-- Hero da seção -->
-<section class="cabecalho-pagina catecismo-hero scroll-reveal">
-  <div class="parallax-bg" data-parallax data-parallax-speed="0.4" style="background-image: url('/assets/images/catecismo/01-catecismo-introducao.jpg');"></div>
+<% var _spans = [12,7,5,4,4,4,5,7,4,4,4,7,5,5,7]; %>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div><div class="hero-overlay"></div>
   <div class="container">
     <div class="hero-grid">
-      <div class="hero-conteudo">
-        <h1 class="hero-titulo texto-revelar">
-          <span class="linha">Catecismo</span>
-        </h1>
-        <p class="hero-subtitulo">Um espaço de formação para conhecer melhor a fé católica, aprofundar os ensinamentos da Igreja e crescer na vivência do Evangelho.</p>
+      <div class="hero-card glass">
+        <span class="kicker"><i></i> Arquivo de formação · <%= total %> artigos</span>
+        <h1>Catecismo<br><em>da Igreja</em></h1>
+        <p class="hero-desc">Um espaço de formação para conhecer melhor a fé católica, aprofundar os ensinamentos da Igreja e crescer na vivência do Evangelho.</p>
         <div class="hero-acoes">
-          <a href="/catecismo" class="botao botao-acento">Ver todos os artigos →</a>
+          <a class="btn btn-primary" href="#arquivo">Ver todos os artigos
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+          <a class="txt-link" href="/catequese">Catequese · perguntas da comunidade →</a>
         </div>
       </div>
-      <div class="hero-visual">
-        <div class="hero-imagem-wrapper">
-          <img src="/assets/images/catecismo/01-introducao-ao-catecismo.jpg"
-               alt="Introdução ao catecismo - livros e vela"
-               class="hero-imagem"
-               loading="lazy">
-          <div class="hero-overlay">
-            <span class="hero-badge">54 artigos · 4 páginas</span>
+      <div class="stats-card glass">
+        <div class="stats-foto"><img src="/assets/images/catecismo/01-introducao-ao-catecismo.jpg" alt="Introdução ao Catecismo"></div>
+        <div class="stats-corpo">
+          <div class="stats-numeros">
+            <div class="stat"><b><%= total %></b><span>Artigos</span></div>
+            <div class="stat"><b><%= total_paginas %></b><span>Páginas</span></div>
+            <div class="stat"><b><%= itensPorPagina %></b><span>Por página</span></div>
           </div>
+          <p class="stats-nota"><i></i>Conteúdo em revisão pastoral: os textos estão sendo conferidos pela coordenação de catequese antes da publicação integral.</p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Arquivo / listagem -->
-<section class="arquivo-catecismo scroll-reveal">
+<!-- ARQUIVO -->
+<section class="secao" id="arquivo">
+  <div class="orb" style="width:460px;height:460px;background:#eccf9b;top:-40px;left:-140px;opacity:.7"></div>
+  <div class="orb" style="width:400px;height:400px;background:#bcd7ea;top:45%;right:-150px;opacity:.6"></div>
+  <div class="orb" style="width:340px;height:340px;background:#e5c39a;bottom:-100px;left:34%;opacity:.55"></div>
   <div class="container">
-    <div class="cabecalho-secao">
-      <span class="secao-kicker">Artigos do Catecismo</span>
-      <div class="texto-revelar">
-        <h2 class="secao-titulo linha">Estudos catequéticos</h2>
-      </div>
+    <div class="section-head">
+      <div><p class="section-kicker">Artigos do Catecismo</p><h2>Estudos catequéticos</h2></div>
+      <p class="section-note"><%= total %> artigos · Página <%= pagina %> de <%= total_paginas %></p>
     </div>
 
     <% if (!artigos || artigos.length === 0) { %>
@@ -42,54 +46,38 @@
         <p>Não há artigos disponíveis nesta página.</p>
       </div>
     <% } else { %>
-      <div class="grade-artigos">
-        <% artigos.forEach(function(artigo) { %>
-          <a href="/catecismo-item?slug=<%= artigo.slug %>" class="card-artigo" aria-label="Acessar artigo: <%= escapar(artigo.title) %>">
-            <div class="card-visual">
-              <% const caminhoImagem = artigo.image_file ? '/assets/images/catecismo/' + artigo.image_file : '/assets/images/catecismo/placeholder.jpg'; %>
-              <img src="<%= caminhoImagem %>"
-                   alt="<%= escapar(artigo.image_alt ?? 'Imagem ilustrativa do artigo') %>"
-                   class="card-imagem"
-                   loading="lazy"
-                   width="400" height="267">
-              <div class="card-sombra"></div>
-            </div>
-            <div class="card-conteudo">
-              <span class="card-tipo">Artigo <%= artigo.order ?? 0 %> de 54</span>
-              <h2 class="card-titulo"><%= escapar(artigo.title) %></h2>
-              <p class="card-descricao"><%= escapar(artigo.title) %></p>
-              <% if (artigo.conteudo_complementar) { %>
-              <div class="card-conteudo-complementar">
-              </div>
-              <% } %>
-              <div class="card-meta">
-                <span>Página <%= artigo.page ?? 0 %></span>
-              </div>
-            </div>
-          </a>
-        <% }); %>
-      </div>
-
-      <!-- Paginação -->
-      <% if (total_paginas > 1) { %>
-        <div class="paginacao texto-revelar">
-          <% if (pagina_anterior !== null) { %>
-            <a href="/catecismo?pagina=<%= pagina_anterior %>" class="botao-paginacao linha">← Página anterior</a>
-          <% } else { %>
-            <button class="botao-paginacao linha" disabled>← Página anterior</button>
-          <% } %>
-
-          <span class="info-paginacao linha">
-            Página <%= pagina %> de <%= total_paginas %> &middot; <%= total %> artigos
-          </span>
-
-          <% if (pagina_proxima !== null) { %>
-            <a href="/catecismo?pagina=<%= pagina_proxima %>" class="botao-paginacao linha">Próxima página →</a>
-          <% } else { %>
-            <button class="botao-paginacao linha" disabled>Próxima página →</button>
-          <% } %>
-        </div>
+    <div class="mosaico grade-artigos">
+    <% artigos.forEach(function(artigo, idx) { %>
+      <% var _span = _spans[idx] || 4; var _img = artigo.image_file ? caminhoImagem(artigo.image_file) : '/assets/images/catecismo/placeholder.jpg'; var _href = '/catecismo-item?slug=' + encodeURIComponent(artigo.slug || ''); %>
+      <% if (_span === 12) { %>
+      <a class="art-card art-destaque glass card-artigo" href="<%= _href %>" aria-label="Acessar artigo: <%= escapar(artigo.title) %>" style="grid-column:span 12">
+        <div class="art-foto card-visual"><img src="<%= _img %>" alt="<%= escapar(artigo.image_alt ?? 'Imagem ilustrativa do artigo') %>"><div class="sombra card-sombra"></div><span class="art-num card-tipo">Artigo <%= artigo.order ?? 0 %> de <%= total %></span></div>
+        <div class="art-corpo card-conteudo"><h3 class="card-titulo"><%= escapar(artigo.title) %></h3><p class="card-descricao"><%= escapar(descricaoNeutra(artigo.title || '')) %></p>
+        <span class="btn btn-primary">Ler o Artigo <%= artigo.order ?? '' %> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </a>
+      <% } else { %>
+      <a class="art-card glass card-artigo" href="<%= _href %>" aria-label="Acessar artigo: <%= escapar(artigo.title) %>" style="grid-column:span <%= _span %>">
+        <div class="art-foto card-visual" style="height:<%= _span >= 7 ? 190 : 178 %>px"><img src="<%= _img %>" alt="<%= escapar(artigo.image_alt ?? 'Imagem ilustrativa do artigo') %>" loading="lazy"><div class="sombra card-sombra"></div><span class="art-num card-tipo">Artigo <%= artigo.order ?? 0 %> de <%= total %></span></div>
+        <div class="art-corpo card-conteudo"><h3 class="card-titulo"><%= escapar(artigo.title) %></h3><p class="card-descricao"><%= escapar(descricaoNeutra(artigo.title || '')) %></p><span class="art-ler">Ler estudo →</span></div>
+      </a>
       <% } %>
+    <% }); %>
+    </div>
+
+    <div class="paginacao-bar glass">
+      <% if (pagina_anterior !== null) { %>
+        <a class="btn btn-glass" href="/catecismo?pagina=<%= pagina_anterior %>">← Página anterior</a>
+      <% } else { %>
+        <span class="disabled" aria-disabled="true">← Página anterior</span>
+      <% } %>
+      <span class="info info-paginacao">Página <%= pagina %> de <%= total_paginas %> · <%= total %> artigos</span>
+      <% if (pagina_proxima !== null) { %>
+        <a class="btn btn-primary" href="/catecismo?pagina=<%= pagina_proxima %>">Próxima página
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <% } else { %>
+        <span class="disabled" aria-disabled="true">Próxima página →</span>
+      <% } %>
+    </div>
     <% } %>
   </div>
 </section>

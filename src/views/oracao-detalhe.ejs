@@ -3,5 +3,6 @@
   descricao: (typeof oracao !== 'undefined' && oracao ? 'Oração: ' + escapar(oracao.titulo) : ''),
   classeBody: 'oracao-detalhe',
   cssExtra: '/assets/css/oracoes.css',
-  conteudo: include('oracao-detalhe-conteudo', { oracao: oracao, escapar: escapar })
+  cabecalhoTransparente: true,
+  conteudo: include('oracao-detalhe-conteudo', { oracao: oracao, escapar: escapar, oracoesRelacionadas: (typeof oracoesRelacionadas !== 'undefined' ? oracoesRelacionadas : []), imagemPorCategoria: (typeof imagemPorCategoria !== 'undefined' ? imagemPorCategoria : {}) })
 }) %>

@@ -1,67 +1,176 @@
-<section class="hero scroll-reveal">
-  <div class="parallax-bg" data-parallax data-parallax-speed="0.4" style="background-image: url('/assets/images/igreja-fachada.png');"></div>
-  <div class="hero-conteudo">
-    <div class="hero-texto">
-      <h1 id="main-title" class="texto-revelar">
-        <span class="linha">Paróquia Nossa</span>
-        <span class="linha">Senhora do Carmo</span>
-      </h1>
-      <p class="location">Divisa Alegre – MG <span aria-hidden="true">·</span> Diocese de Araçuaí</p>
-      <div class="texto-revelar">
-        <p class="descricao-hero linha">Somos uma comunidade de fé em Divisa Alegre, unida pela oração, fraternidade e serviço ao próximo, sob a proteção de Nossa Senhora do Carmo. Aqui, todos são acolhidos para partilhar e encontrar Deus.</p>
-      <div class="atalhos-hero texto-revelar">
-        <a href="/liturgia" class="atalho linha">Acessar a Liturgia <span class="arrow" aria-hidden="true">→</span></a>
-        <a href="/oracoes" class="atalho linha">Explorar Orações <span class="arrow" aria-hidden="true">→</span></a>
-        <a href="/catequese" class="atalho linha">Catequese <span class="arrow" aria-hidden="true">→</span></a>
-        <a href="/pastorais" class="atalho linha">Pastorais <span class="arrow" aria-hidden="true">→</span></a>
+<% var _proxima = null; %>
+<% (semana || []).forEach(function(d){ if(!_proxima && d.data >= hojeISO && d.eventos && d.eventos.length){ _proxima = d; } }); %>
+<% var _amanha = new Date(hojeISO + 'T12:00:00'); _amanha.setDate(_amanha.getDate() + 1); var _amanhaISO = _amanha.toISOString().split('T')[0]; %>
+<% var _proxRotulo = !_proxima ? 'Agenda da semana' : (_proxima.data === hojeISO ? 'Hoje · ' + _proxima.nome + ' ' + _proxima.numero : (_proxima.data === _amanhaISO ? 'Amanhã · ' + _proxima.nome + ' ' + _proxima.numero : _proxima.nome + ' · dia ' + _proxima.numero)); %>
+
+<!-- HERO / CAPA -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-orb orb-blue"></div>
+  <div class="hero-orb orb-gold"></div>
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-card glass">
+        <span class="kicker"><i></i> Divisa Alegre-MG · Diocese de Araçuaí</span>
+        <h1 id="main-title">Paróquia<br><em>Nossa Senhora</em><br>do Carmo</h1>
+        <p class="hero-desc">Somos uma comunidade de fé em Divisa Alegre, unida pela oração, fraternidade e serviço ao próximo, sob a proteção de Nossa Senhora do Carmo. Aqui, todos são acolhidos para partilhar e encontrar Deus.</p>
+        <div class="hero-acoes">
+          <a class="btn btn-primary" href="/liturgia">Acessar a Liturgia
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-glass" href="/oracoes">Explorar Orações</a>
+        </div>
+        <div class="hero-links">
+          <a href="/catequese">Catequese →</a>
+          <a href="/pastorais">Pastorais →</a>
+        </div>
+        <div class="hero-chips">
+          <span>Domingo · <b>Missas 8h e 19h</b></span>
+          <span>Terça · <b>Terço dos Homens 19h</b></span>
+          <span>Quinta · <b>Adoração a partir das 15h</b></span>
+        </div>
+      </div>
+
+      <div class="hero-stack">
+        <div class="mini-card glass">
+          <div class="mini-head">
+            <div class="mini-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div>
+            <div><div class="mini-sub">Hoje</div><div class="mini-title">Liturgia do Dia</div></div>
+          </div>
+          <div id="liturgia-dia-conteudo" class="estado-carregando">
+            <p>Carregando leituras do dia...</p>
+          </div>
+          <div id="liturgia-dia-erro" class="estado-erro" style="display:none;">
+            <p>Não foi possível carregar a liturgia de hoje.</p>
+            <button type="button" class="btn btn-glass botao-tentar-novamente">Tentar novamente</button>
+          </div>
+        </div>
+
+        <div class="mini-card glass-dark proxima">
+          <div class="mini-head">
+            <div class="mini-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+            <div><div class="mini-sub"><%= _proxRotulo %></div><div class="mini-title">Próxima celebração</div></div>
+          </div>
+          <% if (_proxima) { %>
+            <p><% _proxima.eventos.forEach(function(ev, idx){ %><%- idx ? '<br>' : '' %><strong><%= ev.titulo %></strong> — às <%= ev.hora %><% }); %></p>
+          <% } else { %>
+            <p>Consulte os horários completos na <a href="#agenda" style="color:#e8c88a;font-weight:700">agenda da semana</a> abaixo.</p>
+          <% } %>
+        </div>
       </div>
     </div>
+
+    <div class="scroll-hint"><span>Role para a agenda e horários
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+    </span></div>
   </div>
 </section>
 
-<section class="secao-inicio scroll-reveal" aria-labelledby="titulo-acesso-secoes">
+<!-- ACESSE AS SEÇÕES -->
+<section class="secao">
+  <div class="orb" style="width:460px;height:460px;background:#bcd7ea;top:-120px;left:-100px;opacity:.7"></div>
+  <div class="orb" style="width:420px;height:420px;background:#eccf9b;top:30%;right:-120px;opacity:.75"></div>
+  <div class="orb" style="width:340px;height:340px;background:#d9b8a3;bottom:-140px;left:38%;opacity:.6"></div>
   <div class="container">
     <div class="section-head">
       <div>
         <p class="section-kicker">A vida da comunidade</p>
         <h2 id="titulo-acesso-secoes">Acesse as seções</h2>
       </div>
-      <p class="section-note">Informação e conteúdo paroquial em um só lugar.</p>
+      <p class="section-note">Quatro caminhos para viver a paróquia — escolha o seu.</p>
     </div>
-    <div class="tiles">
-      <a class="tile" href="/liturgia" id="tile-liturgia"><span class="tile-label">Liturgia</span><span class="tile-mark" aria-hidden="true">✦</span></a>
-      <a class="tile" href="/oracoes" id="tile-oracoes"><span class="tile-label">Orações</span><span class="tile-mark" aria-hidden="true">✦</span></a>
-      <a class="tile" href="/catequese" id="tile-catequese"><span class="tile-label">Catequese</span><span class="tile-mark" aria-hidden="true">✦</span></a>
-      <a class="tile" href="/pastorais" id="tile-pastorais"><span class="tile-label">Pastorais</span><span class="tile-mark" aria-hidden="true">✦</span></a>
+    <div class="secoes-grid">
+
+      <a class="card-sec liturgia-card" href="/liturgia" id="tile-liturgia">
+        <img class="bg" src="/assets/images/liturgia/ultima-ceia.jpg" alt="Última Ceia">
+        <div class="lit-overlay"></div>
+        <span class="seta-circulo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        <div class="lit-conteudo">
+          <span class="rotulo-vidro">Leituras de hoje</span>
+          <div class="lit-fim">
+            <h3>Liturgia</h3>
+            <p>A Palavra de Deus do dia — para rezar em casa ou preparar a celebração com a comunidade.</p>
+            <span class="refs-hoje" id="refs-hoje">1Jo 2, 12-17 <i>·</i> Sl 95(96) <i>·</i> Lc 2, 36-40</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="card-sec oracoes-card glass" href="/oracoes" id="tile-oracoes">
+        <div class="oracoes-texto">
+          <span class="mini-rotulo">Reze conosco</span>
+          <h3>Orações</h3>
+          <p>Orações diárias, novenas e devoções para a vida de fé da família.</p>
+          <blockquote>&ldquo;Ave Maria, cheia de graça, o Senhor é convosco&hellip;&rdquo;</blockquote>
+          <span class="link-sublinhado">Explorar o acervo de orações</span>
+        </div>
+        <div class="oracoes-arco"><img src="/assets/images/imagens-oracoes/07-oracoes-marianas.jpg" alt="Imagem de Nossa Senhora em oração"></div>
+      </a>
+
+      <a class="card-sec catequese-card glass" href="/catequese" id="tile-catequese">
+        <div class="cat-texto">
+          <span class="mini-rotulo">Pergunte e aprenda</span>
+          <h3>Catequese</h3>
+          <p>Perguntas da comunidade, com respostas em revisão pastoral.</p>
+          <span class="busca-falsa">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a08b74" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            Ex.: amém, comunhão&hellip;
+          </span>
+          <span class="cat-chips"><i>Sacramentos</i><i>Missa</i><i>Oração</i></span>
+          <span class="cat-cta">Ir para a catequese
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+        <figure class="polaroid">
+          <img src="/assets/images/catecismo/15-primeira-comunhao.jpg" alt="Cálice e hóstia — Primeira Comunhão">
+          <figcaption>Sacramentos</figcaption>
+        </figure>
+      </a>
+
+      <a class="card-sec pastorais-card" href="/pastorais" id="tile-pastorais">
+        <img class="bg" src="/assets/images/pastorais/pastorais.jpg" alt="Comunidade reunida com as mãos levantadas em oração">
+        <div class="past-overlay"></div>
+        <span class="seta-circulo seta-solida"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#352a22" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        <div class="past-conteudo">
+          <span class="rotulo-vidro">Participe</span>
+          <h3>Pastorais</h3>
+          <p>Os grupos que mantêm a paróquia viva durante a semana — sempre há um lugar para você servir.</p>
+          <span class="past-nomes">PASCOM <i>·</i> Dízimo <i>·</i> Sobriedade <i>·</i> Social</span>
+        </div>
+      </a>
+
     </div>
   </div>
 </section>
 
-<section class="patron-section scroll-reveal" aria-label="Nossa padroeira">
-  <img class="patron-seal" src="/assets/images/nossa-senhora-do-carmo.png" alt="Nossa Senhora do Carmo">
-  <div class="patron-copy">
-    <h2>Nossa Senhora do Carmo</h2>
-    <p>Padroeira da nossa paróquia, Senhora do Carmo, interceda por nós e por toda a comunidade de Divisa Alegre – MG.</p>
-  </div>
-</section>
-
-<section class="liturgia-destaque scroll-reveal">
+<!-- PADROEIRA -->
+<section class="secao" style="padding-top:6px">
+  <div class="orb" style="width:440px;height:440px;background:#eccf9b;top:-80px;right:6%;opacity:.65"></div>
   <div class="container">
-    <div class="destaque-grid">
-      <div class="destaque-card lituriga-card">
-        <h2 class="titulo-liturgia-destaque">Liturgia do Dia</h2>
-        <div id="liturgia-dia-conteudo" class="estado-carregando">
-          <p>Carregando leituras do dia...</p>
-        </div>
-        <div id="liturgia-dia-erro" class="estado-erro" style="display:none;">
-          <p>Não foi possível carregar a liturgia de hoje.</p>
-          <button class="botao botao-secundario botao-tentar-novamente">Tentar novamente</button>
-        </div>
+    <div class="patron glass">
+      <div class="patron-img"><img src="/assets/images/nossa-senhora-do-carmo.png" alt="Nossa Senhora do Carmo"></div>
+      <div class="patron-copy">
+        <p class="section-kicker">Nossa padroeira</p>
+        <h2>Nossa Senhora do Carmo</h2>
+        <p>Padroeira da nossa paróquia, Senhora do Carmo, interceda por nós e por toda a comunidade de Divisa Alegre – MG.</p>
+        <p class="patron-quote">&ldquo;Ó Senhora do Carmo, cubra-nos com o seu manto e guie-nos sempre ao seu Filho, Jesus.&rdquo;</p>
+        <a class="btn btn-primary" href="/oracoes?categoria=<%= encodeURIComponent('Orações Marianas') %>">Explorar Orações Marianas →</a>
       </div>
     </div>
   </div>
 </section>
 
-<%- include('agenda-horarios', { semana: semana }) %>
-
+<!-- AGENDA -->
+<section class="secao" id="agenda" style="padding-top:6px">
+  <div class="orb" style="width:420px;height:420px;background:#bcd7ea;bottom:-120px;left:-100px;opacity:.65"></div>
+  <div class="orb" style="width:360px;height:360px;background:#eccf9b;top:-60px;right:-80px;opacity:.7"></div>
+  <div class="container" style="max-width:1020px">
+    <div style="text-align:center;margin-bottom:30px">
+      <p class="section-kicker">A vida da comunidade</p>
+      <h2 style="font-family:'Playfair Display',serif;font-size:38px;font-weight:700;color:var(--marrom-escuro)">Agenda e Horários</h2>
+      <p style="font-size:14px;color:var(--suave);margin-top:8px">Celebrações da semana atual na paróquia.</p>
+    </div>
+    <%- include('agenda-horarios', { semana: semana, hojeISO: hojeISO }) %>
+  </div>
+</section>
 <script src="/assets/js/inicio.js"></script>

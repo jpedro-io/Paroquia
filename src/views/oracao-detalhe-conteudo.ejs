@@ -1,69 +1,98 @@
-<!-- Header profissional da página de detalhe -->
-<section class="detalhe-header scroll-reveal">
-  <div class="container">
-    <nav class="caminho-navegacao">
-      <a href="/oracoes" class="link-caminho">Orações</a>
-      <span class="separador-caminho">›</span>
-      <% if (typeof oracao !== 'undefined' && oracao) { %>
-      <a href="/oracoes?categoria=<%= encodeURIComponent(oracao.categoria) %>" class="link-caminho"><%= escapar(oracao.categoria) %></a>
-      <span class="separador-caminho">›</span>
-      <span class="atual-caminho"><%= escapar(oracao.titulo) %></span>
-      <% } %>
+<% var _imgCat = (typeof imagemPorCategoria !== 'undefined' && imagemPorCategoria[oracao.categoria]) || '/assets/images/imagens-oracoes/07-oracoes-marianas.jpg'; %>
+<% var _idiomaTxt = oracao.idioma === 'latim' ? 'Latim' : (oracao.idioma === 'pt-BR' ? 'Português' : (oracao.idioma || '—')); %>
+<% var _curto = oracao.categoria.replace(/^Orações\s+/, '').trim(); %>
+<% var _curtoFinal = _curto ? ' · ' + _curto.charAt(0).toUpperCase() + _curto.slice(1) : ''; %>
+<% var _tags = Array.isArray(oracao.tags) ? oracao.tags : (oracao.tags ? String(oracao.tags).split(',').map(function(s){ return s.trim(); }).filter(Boolean) : []); %>
+
+<section class="hero" style="padding-bottom:30px">
+  <div class="hero-bg" style="background-image:url('<%= _imgCat %>')"></div><div class="hero-overlay"></div>
+  <div class="container detalhe-topo">
+    <nav class="caminho-pill caminho-navegacao" aria-label="Caminho da oração">
+      <a href="/oracoes" class="link-caminho">Orações</a><span class="sep-c separador-caminho">›</span><a href="/oracoes?categoria=<%= encodeURIComponent(oracao.categoria) %>" class="link-caminho"><%= escapar(oracao.categoria) %></a><span class="sep-c separador-caminho">›</span><span class="atual atual-caminho"><%= escapar(oracao.titulo) %></span>
     </nav>
-    <% if (typeof oracao !== 'undefined' && oracao) { %>
-    <div class="detalhe-meta-topo">
-      <span class="meta-badge categoria-badge"><%= escapar(oracao.categoria) %></span>
-      <% if (oracao.idioma === 'latim') { %>
-        <span class="meta-badge idioma-badge">Latim</span>
-      <% } %>
-      <% if (oracao.status_editorial === 'pendente_verificacao') { %>
-        <span class="meta-badge status-badge">Texto em preparação</span>
-      <% } %>
+    <h1 class="detalhe-titulo texto-revelar"><span class="linha"><%= escapar(oracao.titulo) %></span></h1>
+    <div class="badges-detalhe detalhe-meta-topo">
+      <span class="badge-cat meta-badge categoria-badge"><%= escapar(oracao.categoria) %></span>
+      <% if (oracao.idioma === 'latim') { %><span class="badge-tag meta-badge idioma-badge">Latim</span><% } %>
+      <% if (oracao.status_editorial === 'pendente_verificacao') { %><span class="badge-tag meta-badge status-badge">Texto em preparação</span><% } %>
+      <% _tags.forEach(function(tag){ %><span class="badge-tag"><%= escapar(tag) %></span><% }); %>
     </div>
-    <h1 class="detalhe-titulo texto-revelar">
-      <span class="linha"><%= escapar(oracao.titulo) %></span>
-    </h1>
-    <% } %>
   </div>
 </section>
 
-<section class="detalhe-conteudo container scroll-reveal">
-  <div class="detalhe-grid">
-    <div class="detalhe-principal">
-      <% if (typeof oracao !== 'undefined' && oracao && oracao.status_editorial === 'pendente_verificacao') { %>
+<main class="container">
+  <div class="detalhe-layout">
+    <article class="oracao-panel glass">
+      <% if (oracao.status_editorial === 'pendente_verificacao') { %>
         <div class="alerta-pendente">
           <strong>Texto em preparação.</strong> Este item está listado no índice, mas o texto integral ainda não foi conferido nem autorizado para publicação. Volte em breve.
         </div>
       <% } %>
-      <% if (typeof oracao !== 'undefined' && oracao) { %>
-      <div class="texto-revelar">
-        <div class="detalhe-texto texto-longo"><%= escapar(oracao.texto) %></div>
-      </div>
+      <div class="ornamento"><i></i></div>
+      <div class="texto-oracao detalhe-texto texto-longo"><% String(oracao.texto || '').split(/\n\s*\n/).filter(function(p){ return p.trim(); }).forEach(function(p){ %><p><%= escapar(p) %></p><% }); %></div>
 
       <% if (oracao.autoria || oracao.fonte || oracao.licenca || oracao.data_revisao) { %>
         <div class="meta-fonte texto-revelar">
           <span class="meta-label linha">Fontes &amp; autoria</span>
-          <% if (oracao.autoria) { %>
-            <p class="linha"><strong>Autoria:</strong> <%= escapar(oracao.autoria) %></p>
-          <% } %>
-          <% if (oracao.fonte) { %>
-            <p class="linha"><strong>Fonte:</strong> <%= escapar(oracao.fonte) %></p>
-          <% } %>
-          <% if (oracao.licenca) { %>
-            <p class="linha"><strong>Licença:</strong> <%= escapar(oracao.licenca) %></p>
-          <% } %>
-          <% if (oracao.data_revisao) { %>
-            <p class="linha"><strong>Revisado em:</strong> <%= escapar(oracao.data_revisao) %></p>
-          <% } %>
+          <% if (oracao.autoria) { %><p class="linha"><strong>Autoria:</strong> <%= escapar(oracao.autoria) %></p><% } %>
+          <% if (oracao.fonte) { %><p class="linha"><strong>Fonte:</strong> <%= escapar(oracao.fonte) %></p><% } %>
+          <% if (oracao.licenca) { %><p class="linha"><strong>Licença:</strong> <%= escapar(oracao.licenca) %></p><% } %>
+          <% if (oracao.data_revisao) { %><p class="linha"><strong>Revisado em:</strong> <%= escapar(oracao.data_revisao) %></p><% } %>
         </div>
       <% } %>
+    </article>
 
-      <div class="acoes-voltar texto-revelar">
-        <a href="/oracoes?categoria=<%= encodeURIComponent(oracao.categoria) %>" class="botao botao-secundario linha">← Voltar para <%= escapar(oracao.categoria) %></a>
-        <a href="/oracoes" class="botao botao-acento linha">← Todas as categorias</a>
+    <aside class="side-col">
+      <div class="ficha glass">
+        <h3>Ficha da oração</h3>
+        <div class="ficha-linha"><span>Categoria</span><b><%= escapar(oracao.categoria) %></b></div>
+        <div class="ficha-linha"><span>Idioma</span><b><%= escapar(_idiomaTxt) %></b></div>
+        <% if (_tags.length) { %><div class="ficha-linha"><span>Tags</span><b><%= escapar(_tags.join(' · ')) %></b></div><% } %>
+        <% if (oracao.autoria) { %><div class="ficha-linha"><span>Autoria</span><b><%= escapar(oracao.autoria) %></b></div><% } %>
+        <% if (oracao.fonte) { %><div class="ficha-linha"><span>Fonte</span><b><%= escapar(oracao.fonte) %></b></div><% } %>
+        <% if (oracao.licenca) { %><div class="ficha-linha"><span>Licença</span><b><%= escapar(oracao.licenca) %></b></div><% } %>
+        <% if (oracao.data_revisao) { %><div class="ficha-linha"><span>Revisão</span><b><%= escapar(oracao.data_revisao) %></b></div><% } %>
+      </div>
+
+      <div class="acoes-card glass-dark">
+        <a class="btn btn-primary" href="https://wa.me/?text=<%= encodeURIComponent(oracao.titulo + '\n\n' + (oracao.texto || '')) %>" target="_blank" rel="noopener" style="justify-content:center">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>
+          Compartilhar no WhatsApp</a>
+        <button type="button" class="btn" id="copiar-oracao" style="background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;justify-content:center">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          <span id="copiar-oracao-txt">Copiar o texto</span></button>
+      </div>
+
+      <% if (typeof oracoesRelacionadas !== 'undefined' && oracoesRelacionadas && oracoesRelacionadas.length) { %>
+      <div class="rel-card glass">
+        <h3>Continue rezando<%= _curtoFinal %></h3>
+        <% oracoesRelacionadas.forEach(function(r){ %>
+        <a class="rel-linha" href="/oracoes?id=<%= r.id %>"><span class="miolo"><h4><%= escapar(r.titulo) %></h4><p><%= escapar((r.texto || '').replace(/\s+/g, ' ').substring(0, 110)) %>…</p></span><% if (r.idioma === 'latim') { %><span class="badge-or badge-latim">Latim</span><% } %><span class="seta-linha"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <% }); %>
       </div>
       <% } %>
-    </div>
 
+      <a class="btn btn-glass" href="/oracoes?categoria=<%= encodeURIComponent(oracao.categoria) %>" style="justify-content:center">← Voltar para <%= escapar(oracao.categoria) %></a>
+      <a class="btn btn-primary" href="/oracoes" style="justify-content:center">← Todas as categorias</a>
+    </aside>
   </div>
-</section>
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('copiar-oracao');
+  var txt = document.getElementById('copiar-oracao-txt');
+  if (!btn) return;
+  var texto = <%- JSON.stringify(oracao.titulo + '\n\n' + (oracao.texto || '')) %>;
+  btn.addEventListener('click', async function(){
+    try {
+      await navigator.clipboard.writeText(texto);
+    } catch (e) {
+      var ta = document.createElement('textarea');
+      ta.value = texto; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e2) {}
+      ta.remove();
+    }
+    if (txt) { txt.textContent = 'Copiado!'; setTimeout(function(){ txt.textContent = 'Copiar o texto'; }, 2000); }
+  });
+})();
+</script>

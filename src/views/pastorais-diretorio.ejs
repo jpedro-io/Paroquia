@@ -1,61 +1,82 @@
-<!-- Hero da seção -->
-<section class="cabecalho-pagina pastorais-hero scroll-reveal">
-  <div class="parallax-bg" data-parallax data-parallax-speed="0.4" style="background-image: url('/assets/images/pastorais/pastorais.jpg');"></div>
+<% var _total = pastorais ? pastorais.length : 0; %>
+<% var _aspectos = { 'dizimo.jpg': '4/3', 'sobriedade.jpg': '7/8', 'social.jpg': '1/1', 'idosa.jpg': '1/1' }; %>
+<% function _ehLogo(p){ return p.nome === 'PASCOM' || String(p.imagem || '').indexOf('logo') !== -1; } %>
+<% function _aspecto(p){ var f = String(p.imagem || '').split('/').pop(); return _aspectos[f] || '4/3'; } %>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div><div class="hero-overlay"></div>
   <div class="container">
     <div class="hero-grid">
-      <div class="hero-conteudo">
-        <h1 class="hero-titulo texto-revelar">
-          <span class="linha">Pastorais</span>
-        </h1>
-        <p class="hero-subtitulo">Conheça as pastorais e os serviços da nossa comunidade. Descubra como cada missão contribui para acolher, evangelizar e servir com fé e alegria.</p>
+      <div class="hero-card glass">
+        <span class="kicker"><i></i> Diretório da comunidade · <%= _total %> pastorais</span>
+        <h1>Pastorais<br><em>da Comunidade</em></h1>
+        <p class="hero-desc">Conheça as pastorais e os serviços da nossa comunidade. Descubra como cada missão contribui para acolher, evangelizar e servir com fé e alegria.</p>
         <div class="hero-acoes">
-          <a href="/pastorais" class="botao botao-acento linha">Ver todas as pastorais →</a>
+          <a class="btn btn-primary" href="#pastorais-conteudo">Ver todas as pastorais
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+          <a class="txt-link" href="https://wa.me/553399689813" target="_blank" rel="noopener">Fale com a paróquia no WhatsApp →</a>
         </div>
       </div>
-      <div class="hero-visual">
-        <div class="hero-imagem-wrapper">
-          <img src="/assets/images/pastorais/pastorais.jpg"
-               alt="Pastorais da Paróquia Nossa Senhora do Carmo"
-               class="hero-imagem"
-               loading="lazy">
-          <div class="hero-overlay"></div>
-        </div>
+      <div class="indice-card glass">
+        <h3>Conheça as <%= _total %></h3>
+        <% (pastorais || []).forEach(function(p){ %>
+        <a class="indice-item" href="#past-<%= p.id %>"><img class="thumb<%= _ehLogo(p) ? ' logothumb' : '' %>" src="<%= p.imagem || '/assets/images/pastorais/pastorais.jpg' %>" alt=""><b><%= escapar(p.nome) %></b><span class="seta">↓</span></a>
+        <% }); %>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Diretório de pastorais -->
-<section class="diretorio-pastorais container scroll-reveal" id="pastorais-conteudo">
-  <div class="grade-pastorais" id="grade-pastorais">
+<!-- DIRETÓRIO -->
+<section class="secao" id="pastorais">
+  <div class="orb" style="width:460px;height:460px;background:#eccf9b;top:-40px;left:-140px;opacity:.7"></div>
+  <div class="orb" style="width:400px;height:400px;background:#bcd7ea;top:42%;right:-150px;opacity:.6"></div>
+  <div class="orb" style="width:340px;height:340px;background:#e5c39a;bottom:-100px;left:34%;opacity:.55"></div>
+  <div class="container" id="pastorais-conteudo">
+    <div class="section-head">
+      <div><p class="section-kicker">Diretório de pastorais</p><h2>Servir é <em>evangelizar</em></h2></div>
+      <p class="section-note"><%= _total %> pastorais ativas</p>
+    </div>
+
     <% if (!pastorais || pastorais.length === 0) { %>
       <div class="estado-vazio"><p>Não há pastorais cadastradas no momento.</p></div>
     <% } else { %>
-      <% pastorais.forEach(function(p) { %>
-        <article class="pastoral-card">
-          <div class="pastoral-imagem<%= p.nome === 'PASCOM' ? ' pastoral-imagem--logo' : '' %>">
-            <img src="<%= p.imagem || '/assets/images/pastorais/pastorais.jpg' %>" alt="<%= p.nome %>" class="pastoral-foto<%= p.nome === 'PASCOM' ? ' pastoral-foto--logo' : '' %>" loading="lazy">
-          </div>
-          <h2 class="pastoral-nome"><%= p.nome %></h2>
-          <div class="pastoral-descricao">
-            <%= p.descricao %>
-          </div>
-          <div class="pastoral-meta">
+    <div class="grade-pastorais" id="grade-pastorais">
+      <% pastorais.forEach(function(p, idx) { %>
+      <% var _logo = _ehLogo(p); var _rev = (idx % 2 === 1); %>
+      <article class="past-row glass pastoral-card<%= _rev ? ' rev' : '' %><%= _logo ? ' logo pastoral-imagem--logo' : '' %>" id="past-<%= p.id %>">
+        <div class="past-foto pastoral-imagem<%= _logo ? ' pastoral-imagem--logo' : '' %>"<% if (!_logo) { %> style="aspect-ratio:<%= _aspecto(p) %>"<% } %>><img src="<%= p.imagem || '/assets/images/pastorais/pastorais.jpg' %>" alt="<%= escapar(p.nome) %>" class="pastoral-foto<%= _logo ? ' pastoral-foto--logo' : '' %>" loading="lazy"></div>
+        <div class="past-corpo">
+          <% if (p.nome === 'PASCOM') { %><span class="badge-cat" style="align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--marrom);border-radius:999px;padding:7px 14px;margin-bottom:14px">Comunicação</span><% } %>
+          <h2 class="past-nome pastoral-nome"><%= escapar(p.nome) %></h2>
+          <div class="past-desc pastoral-descricao"><%= escapar(p.descricao) %></div>
+          <div class="past-meta pastoral-meta">
             <% if (p.responsavel) { %>
-              <span class="pastoral-responsavel"><strong>Responsável:</strong> <%= p.responsavel %></span>
+              <div class="meta-linha pastoral-responsavel"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#b78947" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span><b>Responsável:</b> <%= escapar(p.responsavel) %></span></div>
             <% } %>
             <% if (p.contato) { %>
-              <span class="pastoral-contato"><strong>Contato:</strong> <%= p.contato %></span>
+              <div class="meta-linha pastoral-contato"><span><b>Contato:</b> <%= escapar(p.contato) %></span></div>
             <% } %>
             <% if (p.horario_encontro) { %>
-              <span class="pastoral-horario"><strong>Encontro:</strong> <%= p.horario_encontro %></span>
+              <div class="meta-linha pastoral-horario"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#b78947" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span><b>Encontro:</b> <%= escapar(p.horario_encontro) %></span></div>
             <% } %>
           </div>
-          <div class="pastoral-chamada">
-            <%= p.chamada_participacao %>
-          </div>
-        </article>
+          <p class="past-chamada pastoral-chamada"><%= escapar(p.chamada_participacao) %></p>
+        </div>
+      </article>
       <% }); %>
+    </div>
+
+    <div class="cta-band">
+      <div>
+        <h3>Quer servir em uma <em>pastoral</em>?</h3>
+        <p>Converse com a secretaria paroquial pelo WhatsApp (33) 9968-9813 e descubra onde seus dons podem ajudar a comunidade.</p>
+      </div>
+      <a class="btn btn-primary" href="https://wa.me/553399689813" target="_blank" rel="noopener" style="padding:15px 26px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>
+        Chamar no WhatsApp</a>
+    </div>
     <% } %>
   </div>
 </section>

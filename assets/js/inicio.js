@@ -32,6 +32,11 @@ async function carregarLiturgiaDia() {
         <a href="/liturgia" class="botao-liturgia-completa botao botao-acento">Ver leituras completas →</a>
       </div>
     `;
+    const refsEl = document.getElementById('refs-hoje');
+    if (refsEl) {
+      const partes = [lit.primeiraLeitura?.referencia, lit.salmo?.referencia, lit.evangelho?.referencia].filter(Boolean);
+      if (partes.length) refsEl.textContent = partes.join(' \u00b7 ');
+    }
     container.classList.remove('estado-carregando');
     if (erro) erro.style.display = 'none';
   } catch (e) {
