@@ -9,7 +9,7 @@
   --glass-dark-bg:linear-gradient(135deg, rgba(67,45,32,.80), rgba(53,42,34,.60));
 }
 html{scroll-behavior:smooth}
-body{font-family:"Open Sans",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--tinta);background:var(--creme);-webkit-font-smoothing:antialiased;line-height:1.65}
+body{font-family:"Open Sans",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#000;background:var(--creme);-webkit-font-smoothing:antialiased;line-height:1.65}
 a{text-decoration:none;color:inherit}
 img{display:block;max-width:100%}
 .container{width:1220px;max-width:calc(100% - 48px);margin:0 auto}
@@ -17,10 +17,10 @@ img{display:block;max-width:100%}
 .glass-dark{background:var(--glass-dark-bg);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(255,255,255,.24);box-shadow:0 24px 60px rgba(53,42,34,.28), inset 0 1px 0 rgba(255,255,255,.25);color:#fff}
 .btn{display:inline-flex;align-items:center;gap:9px;font-size:15.5px;font-weight:700;border-radius:999px;padding:14px 22px;transition:transform .2s ease}
 .btn:hover{transform:translateY(-2px)}
-.btn-primary{background:var(--dourado);color:#352a22;box-shadow:0 12px 26px rgba(199,157,84,.45)}
+.btn-primary{background:var(--dourado);color:#000;box-shadow:0 12px 26px rgba(199,157,84,.45)}
 .btn-primary:hover{background:var(--dourado-hover)}
-.btn-glass{background:rgba(255,253,249,0.73);border:1px solid rgba(67,45,32,.28);color:var(--marrom);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.rotulo-vidro{display:inline-flex;align-items:center;font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#ffe9bd;background:rgba(53,42,34,0.67);border:1px solid rgba(255,255,255,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:999px;padding:7px 13px}
+.btn-glass{background:rgba(255,253,249,0.73);border:1px solid rgba(67,45,32,.28);color:#000;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.rotulo-vidro{display:inline-flex;align-items:center;font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#fff;background:rgba(53,42,34,0.67);border:1px solid rgba(255,255,255,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:999px;padding:7px 13px}
 /* Header */
 .hero{position:relative;overflow:hidden;padding:22px 0 118px}
 .hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(53,42,34,0.55) 0%,rgba(53,42,34,.10) 38%,rgba(246,240,230,0) 72%,var(--creme) 99%),linear-gradient(90deg,rgba(43,30,20,.35),rgba(43,30,20,0) 55%)}
@@ -29,71 +29,71 @@ img{display:block;max-width:100%}
 .marca{display:flex;align-items:center;gap:13px;flex-shrink:0}
 .logo-marca{height:54px;width:54px;object-fit:contain}
 .nome-paroquia{display:block;font-family:"Playfair Display",serif;font-size:17.5px;font-weight:700;line-height:1.15;color:#fff}
-.localidade{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dourado-suave);margin-top:3px}
+.localidade{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#000;margin-top:3px}
 .navegacao{margin-left:auto}
 .lista-nav{display:flex;gap:4px;list-style:none}
-.lista-nav a{font-size:15px;font-weight:600;color:rgba(255,255,255,.88);padding:9px 14px;border-radius:999px}
+.lista-nav a{font-size:15px;font-weight:600;color:#fff;padding:9px 14px;border-radius:999px}
 .lista-nav a:hover{background:rgba(255,255,255,.12);color:#fff}
 .lista-nav a.ativo{background:rgba(199,157,84,.30);color:#fff;box-shadow:inset 0 0 0 1px rgba(217,185,130,.55)}
 .btn-whatsapp{display:flex;align-items:center;gap:8px;background:var(--dourado);color:#fff;font-size:14.5px;font-weight:700;border-radius:999px;padding:12px 18px;box-shadow:0 10px 22px rgba(199,157,84,.40);white-space:nowrap}
 /* Footer */
-footer{background:linear-gradient(180deg,#3b2a20,#352a22);color:#efe6d8;padding:56px 0 26px;position:relative;overflow:hidden}
+footer{background:linear-gradient(180deg,#3b2a20,#352a22);color:#fff;padding:56px 0 26px;position:relative;overflow:hidden}
 footer:before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(199,157,84,.28),transparent 65%);right:-160px;top:-220px}
 footer .container{position:relative;z-index:1}
 .footer-grid{display:grid;grid-template-columns:1.2fr .7fr 1fr;gap:44px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.14)}
 .footer-brand{font-family:"Playfair Display",serif;font-size:24px;font-weight:700;color:#fff;line-height:1.25}
-.footer-local{font-size:14px;color:var(--dourado-suave);margin-top:8px;font-weight:600}
-.footer-col h4{font-family:"Open Sans",sans-serif;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dourado-suave);margin-bottom:16px}
-.footer-col a{display:block;font-size:15.5px;color:rgba(255,248,238,.88);padding:5px 0}
-.footer-col p{font-size:15px;line-height:1.7;color:rgba(255,248,238,.75)}
-.footer-final{padding-top:22px;text-align:center;font-size:14px;color:rgba(255,248,238,.6)}
+.footer-local{font-size:14px;color:#000;margin-top:8px;font-weight:600}
+.footer-col h4{font-family:"Open Sans",sans-serif;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#000;margin-bottom:16px}
+.footer-col a{display:block;font-size:15.5px;color:#fff;padding:5px 0}
+.footer-col p{font-size:15px;line-height:1.7;color:#fff}
+.footer-final{padding-top:22px;text-align:center;font-size:14px;color:#fff}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 
 .hero-bg{background:url("/assets/images/catecismo/01-introducao-ao-catecismo.jpg") center 26%/cover no-repeat;opacity:.30}
 .hero-overlay{background:linear-gradient(180deg,rgba(246,240,230,.62) 0%,rgba(246,240,230,.30) 45%,var(--creme) 99%)}
 .detalhe-topo{position:relative;z-index:2;padding-top:34px}
-.caminho-pill{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;font-weight:700;color:var(--marrom);background:rgba(255,253,249,0.94);border:1px solid rgba(255,255,255,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:999px;padding:10px 18px;box-shadow:0 12px 28px rgba(53,42,34,.14)}
-.caminho-pill .sep-c{color:var(--dourado);font-size:15px}
-.caminho-pill .atual{color:var(--dourado-hover);font-weight:800;max-width:420px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.detalh-titulo{font-family:"Playfair Display",serif;font-size:56px;line-height:1.12;font-weight:700;color:var(--marrom-escuro);margin-top:32px;max-width:880px}
-.detalh-titulo em{font-style:italic;color:var(--dourado-hover)}
+.caminho-pill{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;font-weight:700;color:#000;background:rgba(255,253,249,0.94);border:1px solid rgba(255,255,255,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:999px;padding:10px 18px;box-shadow:0 12px 28px rgba(53,42,34,.14)}
+.caminho-pill .sep-c{color:#000;font-size:15px}
+.caminho-pill .atual{color:#000;font-weight:800;max-width:420px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.detalh-titulo{font-family:"Playfair Display",serif;font-size:56px;line-height:1.12;font-weight:700;color:#000;margin-top:32px;max-width:880px}
+.detalh-titulo em{font-style:italic;color:#000}
 .badges-detalhe{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
 .badge-cat{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--marrom);border-radius:999px;padding:8px 15px}
-.badge-outline{font-size:12.5px;font-weight:700;color:var(--marrom-claro);border:1px solid rgba(199,157,84,.6);background:rgba(255,253,249,0.94);border-radius:999px;padding:8px 14px}
+.badge-outline{font-size:12.5px;font-weight:700;color:#000;border:1px solid rgba(199,157,84,.6);background:rgba(255,253,249,0.94);border-radius:999px;padding:8px 14px}
 .detalhe-layout{position:relative;z-index:2;display:grid;grid-template-columns:1fr 330px;gap:26px;align-items:start;padding:40px 0 80px}
 .artigo-panel{border-radius:34px;overflow:hidden;align-self:start}
 .artigo-foto{position:relative;height:340px}
 .artigo-foto img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
 .artigo-foto .legenda{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:16px;font-size:13px;font-weight:600;color:#fff;background:linear-gradient(0deg,rgba(43,30,20,0.85),transparent);padding:38px 26px 14px}
 .artigo-corpo{padding:38px 48px 40px}
-.artigo-sub{font-family:"Playfair Display",serif;font-style:italic;font-size:17px;color:var(--dourado-hover)}
-.texto-artigo{font-size:17px;line-height:1.88;color:#43352a;margin-top:18px;max-width:700px}
+.artigo-sub{font-family:"Playfair Display",serif;font-style:italic;font-size:17px;color:#000}
+.texto-artigo{font-size:17px;line-height:1.88;color:#000;margin-top:18px;max-width:700px}
 .texto-artigo p + p{margin-top:16px}
-.dropcap{float:left;font-family:"Playfair Display",serif;font-size:68px;line-height:.8;font-weight:700;color:var(--dourado-hover);padding:8px 13px 0 0}
+.dropcap{float:left;font-family:"Playfair Display",serif;font-size:68px;line-height:.8;font-weight:700;color:#000;padding:8px 13px 0 0}
 .complementar{margin-top:34px;background:rgba(199,157,84,.10);border:1px solid rgba(199,157,84,.4);border-left:5px solid var(--dourado);border-radius:20px;padding:26px 30px}
-.complementar h3{font-family:"Playfair Display",serif;font-size:23px;font-weight:700;color:var(--marrom-escuro)}
+.complementar h3{font-family:"Playfair Display",serif;font-size:23px;font-weight:700;color:#000}
 .complementar .texto-artigo{font-size:15.5px;line-height:1.8;margin-top:12px}
 .side-col{display:flex;flex-direction:column;gap:18px;position:sticky;top:22px}
 .ficha{border-radius:26px;padding:26px 28px}
-.ficha h3{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--dourado-hover);margin-bottom:14px}
+.ficha h3{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#000;margin-bottom:14px}
 .ficha-linha{display:flex;justify-content:space-between;gap:16px;font-size:15px;padding:10px 0;border-top:1px solid rgba(67,45,32,.12)}
-.ficha-linha span{color:var(--suave)}
-.ficha-linha b{color:var(--marrom-escuro);text-align:right}
+.ficha-linha span{color:#000}
+.ficha-linha b{color:#000;text-align:right}
 .revisao-dot{display:inline-flex;align-items:center;gap:8px}
 .revisao-dot i{width:9px;height:9px;border-radius:50%;background:var(--dourado);display:block}
 .rel-card{border-radius:26px;padding:26px 22px 14px}
-.rel-card h3{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--dourado-hover);padding:0 8px;margin-bottom:10px}
+.rel-card h3{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#000;padding:0 8px;margin-bottom:10px}
 .rel-item{display:flex;align-items:center;gap:14px;padding:12px 8px;border-top:1px solid rgba(67,45,32,.12);border-radius:14px}
 .rel-item:hover{background:rgba(255,255,255,0.73)}
 .rel-item img{width:58px;height:52px;object-fit:cover;border-radius:12px;flex-shrink:0}
 .rel-miolo{flex:1;min-width:0}
-.rel-miolo b{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dourado-hover)}
-.rel-miolo h4{font-family:"Playfair Display",serif;font-size:16.5px;line-height:1.3;font-weight:700;color:var(--marrom-escuro);margin-top:3px}
-.rel-seta{width:32px;height:32px;border-radius:50%;border:1px solid var(--linha);background:rgba(255,255,255,0.93);display:flex;align-items:center;justify-content:center;color:var(--dourado-hover);font-weight:700;flex-shrink:0}
+.rel-miolo b{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#000}
+.rel-miolo h4{font-family:"Playfair Display",serif;font-size:16.5px;line-height:1.3;font-weight:700;color:#000;margin-top:3px}
+.rel-seta{width:32px;height:32px;border-radius:50%;border:1px solid var(--linha);background:rgba(255,255,255,0.93);display:flex;align-items:center;justify-content:center;color:#000;font-weight:700;flex-shrink:0}
 
 /* integracao layout real + capitular via CSS */
 body.pagina-catecismo-item .hero{padding-top:150px}
-.artigo-panel .artigo-corpo>.texto-artigo>p:first-of-type::first-letter{float:left;font-family:"Playfair Display",serif;font-size:68px;line-height:.8;font-weight:700;color:var(--dourado-hover);padding:8px 13px 0 0}
+.artigo-panel .artigo-corpo>.texto-artigo>p:first-of-type::first-letter{float:left;font-family:"Playfair Display",serif;font-size:68px;line-height:.8;font-weight:700;color:#000;padding:8px 13px 0 0}
 .artigo-corpo .texto-artigo p{margin-top:0}
 .artigo-corpo .texto-artigo p+p{margin-top:16px}
 @media (max-width:900px){ body.pagina-catecismo-item .hero{padding-top:132px} }

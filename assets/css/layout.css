@@ -6,7 +6,7 @@
   top: -10000px;
   left: 0;
   background: var(--cor-marrom);
-  color: var(--cor-branco-quente);
+  color:#fff;
   padding: var(--espaco-s);
   z-index: 10000;
   transition: top 0.2s;
@@ -20,8 +20,8 @@
 
 /* Cabeçalho (desktop) */
 .cabecalho {
-  background-color: var(--cor-marrom);
-  color: var(--cor-branco-quente);
+  background-color:#000;
+  color:#fff;
   position: sticky;
   top: 0;
   z-index: 100;
@@ -74,7 +74,7 @@
   font-family: var(--fonte-titulos);
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--cor-branco-quente);
+  color:#fff;
   line-height: 1.12;
   letter-spacing: -0.25px;
 }
@@ -82,7 +82,7 @@
 .localidade {
   font-family: var(--fonte-interface);
   font-size: 0.8rem;
-  color: #e4d7c8;
+  color:#fff;
   margin-top: 0;
   letter-spacing: 0.02em;
 }
@@ -107,7 +107,7 @@
 }
 
 .lista-navegacao a {
-  color: #f9f4ec;
+  color:#fff;
   font-weight: 650;
   font-size: 1.1875rem;
   padding: 12px 14px;
@@ -119,7 +119,7 @@
 .lista-navegacao a:hover,
 .lista-navegacao a:focus-visible {
   background: #fffaf0;
-  color: var(--cor-marrom);
+  color:#000;
 }
 
 .lista-navegacao a:focus-visible {
@@ -136,7 +136,7 @@
   align-items: center;
   gap: var(--espaco-xs);
   background: #25D366;
-  color: #fff;
+  color:#fff;
   font-weight: 700;
   font-size: 1rem;
   padding: 10px 16px;
@@ -175,7 +175,7 @@
 .cabecalho-transparente {
   background: transparent !important;
   background-image: none !important;
-  color: var(--cor-branco-quente);
+  color:#fff;
   position: absolute;
   top: 0;
   left: 0;
@@ -209,12 +209,12 @@
 }
 
 .cabecalho-transparente .nome-paroquia {
-  color: var(--cor-branco-quente);
+  color:#fff;
   font-size: 1.35rem;
 }
 
 .cabecalho-transparente .localidade {
-  color: #eaddc8;
+  color:#fff;
   font-size: 0.85rem;
 }
 
@@ -224,7 +224,7 @@
 }
 
 .cabecalho-transparente .lista-navegacao a {
-  color: var(--cor-branco-quente);
+  color:#fff;
   font-size: 1.05rem;
   padding: 10px 13px;
   border-radius: 999px;
@@ -233,7 +233,7 @@
 .cabecalho-transparente .lista-navegacao a:hover,
 .cabecalho-transparente .lista-navegacao a:focus-visible {
   background: rgba(255, 250, 240, 0.9);
-  color: var(--cor-marrom);
+  color:#000;
 }
 
 .cabecalho-transparente .item-whatsapp {
@@ -242,7 +242,7 @@
 
 .cabecalho-transparente .btn-whatsapp {
   background: #25D366;
-  color: var(--cor-branco-quente);
+  color:#fff;
   font-size: 0.95rem;
   padding: 10px 16px;
   gap: var(--espaco-xs);
@@ -262,7 +262,7 @@
 }
 
 .cabecalho-transparente .texto-whatsapp {
-  color: var(--cor-branco-quente);
+  color:#fff;
   font-size: 0.95rem;
 }
 
@@ -270,7 +270,7 @@
   display: inline;
   font-size: 0.95rem;
   font-weight: 700;
-  color: var(--cor-branco-quente);
+  color:#fff;
 }
 
 .cabecalho-transparente .botao-menu-mobile {
@@ -278,7 +278,7 @@
 }
 
 .cabecalho-transparente .botao-menu-mobile .linha-hamburguer {
-  background-color: var(--cor-branco-quente);
+  background-color:#fff;
 }
 
 /* Botão menu mobile (desktop - escondido) */
@@ -295,7 +295,7 @@
   display: block;
   width: 24px;
   height: 2px;
-  background-color: var(--cor-branco-quente);
+  background-color:#fff;
   margin: 4px 0;
   transition: transform 0.25s, opacity 0.25s;
 }
@@ -387,7 +387,7 @@ body.pagina-pastorais .pastorais-hero .container {
   .cabecalho,
   .cabecalho-transparente {
     z-index: 1001;
-    background-color: transparent !important;
+    background-color:transparent !important;
     border-bottom: none !important;
   }
 
@@ -521,14 +521,14 @@ body.pagina-pastorais .pastorais-hero .container {
 
   .menu-titulo-mobile .nome-paroquia {
     display: block;
-    color: var(--cor-branco-quente);
+    color:#fff;
     font-size: 1rem;
     max-width: none;
   }
 
   .menu-titulo-mobile .localidade {
     display: block;
-    color: #e4d7c8;
+    color:#fff;
     margin-top: 2px;
     font-size: 0.7rem;
     max-width: none;
@@ -560,14 +560,14 @@ body.pagina-pastorais .pastorais-hero .container {
     min-height: 52px;
     padding: 14px 10px;
     border-radius: 0;
-    color: var(--cor-branco-quente);
+    color:#fff;
     font-size: 16px;
     font-weight: 600;
   }
 
   .lista-navegacao a:hover {
     background: rgba(255, 255, 255, 0.08);
-    color: var(--cor-dourado);
+    color:#000;
   }
 
   /* WhatsApp mobile */
@@ -596,7 +596,7 @@ body.pagina-pastorais .pastorais-hero .container {
     width: 100%;
     border-radius: 12px;
     background: #25D366;
-    color: #fff;
+    color:#fff;
     font-weight: 700;
     font-size: 16px;
   }
@@ -745,7 +745,7 @@ body.pagina-pastorais .pastorais-hero .container {
 @media (max-width: 768px) {
   body.pagina-catecismo-item .cabecalho,
   body.pagina-catecismo-item .cabecalho-transparente {
-    background-color: var(--cor-marrom) !important;
+    background-color:#000;
     border-bottom: 3px solid var(--cor-dourado) !important;
   }
 
@@ -757,7 +757,7 @@ body.pagina-pastorais .pastorais-hero .container {
 
   body.pagina-oracao-detalhe .cabecalho,
   body.pagina-oracao-detalhe .cabecalho-transparente {
-    background-color: var(--cor-marrom) !important;
+    background-color:#000;
     border-bottom: 3px solid var(--cor-dourado) !important;
   }
 
@@ -771,7 +771,7 @@ body.pagina-pastorais .pastorais-hero .container {
 /* ── Rodapé (desktop) ── */
 .rodape {
   background: var(--cor-marrom);
-  color: var(--cor-branco-quente);
+  color:#fff;
   border-top: 2px solid var(--cor-dourado);
   padding: var(--espaco-xl) 0 var(--espaco-m) 0;
 }
@@ -799,13 +799,13 @@ body.pagina-pastorais .pastorais-hero .container {
   font-family: var(--fonte-titulos);
   font-size: 1.1rem;
   font-weight: var(--peso-destaque);
-  color: var(--cor-branco-quente);
+  color:#fff;
   margin: 0 0 var(--espaco-s) 0;
   line-height: 1.3;
 }
 
 .rodape-coluna p {
-  color: #e4d7c8;
+  color:#fff;
   font-size: 0.875rem;
   line-height: 1.6;
   margin: 0;
@@ -813,7 +813,7 @@ body.pagina-pastorais .pastorais-hero .container {
 
 .endereco-rodape {
   font-weight: var(--peso-destaque);
-  color: var(--cor-branco-quente);
+  color:#fff;
   margin-bottom: var(--espaco-s);
 }
 
@@ -824,13 +824,13 @@ body.pagina-pastorais .pastorais-hero .container {
 }
 
 .redes-sociais a {
-  color: #e4d7c8;
+  color:#fff;
   font-size: 0.875rem;
   text-decoration: none;
 }
 
 .redes-sociais a:hover {
-  color: var(--cor-dourado);
+  color:#000;
   text-decoration: underline;
 }
 
@@ -859,7 +859,7 @@ body.pagina-pastorais .pastorais-hero .container {
 .assinatura-pascom p,
 .texto-direitos,
 .texto-producao {
-  color: #f5eee4;
+  color:#fff;
   font-size: 0.875rem;
   margin: 0 0 var(--espaco-xs) 0;
   line-height: 1.6;
@@ -896,7 +896,7 @@ body.pagina-pastorais .pastorais-hero .container {
 }
 
 .texto-copyright {
-  color: #e4d7c8;
+  color:#fff;
   font-size: 0.8rem;
   text-align: center;
   margin: 0;
@@ -925,9 +925,9 @@ body.pagina-pastorais .pastorais-hero .container {
   box-shadow:0 18px 40px rgba(43,30,20,.35), inset 0 1px 0 rgba(255,255,255,.18);
 }
 .cabecalho-transparente .logo-marca{width:56px;height:56px}
-.cabecalho-transparente .btn-whatsapp{background:linear-gradient(120deg,var(--cor-dourado-suave),var(--cor-dourado));color:var(--cor-marrom-escuro)}
+.cabecalho-transparente .btn-whatsapp{background:linear-gradient(120deg,var(--cor-dourado-suave),var(--cor-dourado));color:#000}
 .cabecalho-transparente .btn-whatsapp:hover{background:var(--cor-acento-hover)}
-.cabecalho-transparente .texto-whatsapp{color:var(--cor-marrom-escuro)}
+.cabecalho-transparente .texto-whatsapp{color:#000}
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){
   .cabecalho-transparente .cabecalho-interno{background:var(--cor-marrom-escuro)}
 }
@@ -986,3 +986,5 @@ body.pagina-pastorais .pastorais-hero .container {
   .cabecalho-transparente .lista-navegacao a{font-size:14px;padding:10px}
   .cabecalho-transparente .btn-whatsapp{font-size:13.5px;padding:9px 15px}
 }
+
+footer,footer *, .rodape, .rodape *{color:#fff!important}

@@ -55,7 +55,7 @@
           <% if (_proxima) { %>
             <p><% _proxima.eventos.forEach(function(ev, idx){ %><%- idx ? '<br>' : '' %><strong><%= ev.titulo %></strong> — às <%= ev.hora %><% }); %></p>
           <% } else { %>
-            <p>Consulte os horários completos na <a href="#agenda" style="color:#e8c88a;font-weight:700">agenda da semana</a> abaixo.</p>
+            <p>Consulte os horários completos na <a href="#agenda" style="color:#fff;font-weight:700">agenda da semana</a> abaixo.</p>
           <% } %>
         </div>
       </div>
@@ -167,8 +167,8 @@
   <div class="container" style="max-width:1020px">
     <div style="text-align:center;margin-bottom:30px">
       <p class="section-kicker">A vida da comunidade</p>
-      <h2 style="font-family:'Playfair Display',serif;font-size:38px;font-weight:700;color:var(--marrom-escuro)">Agenda e Horários</h2>
-      <p style="font-size:14px;color:var(--suave);margin-top:8px">Celebrações da semana atual na paróquia.</p>
+      <h2 style="font-family:'Playfair Display',serif;font-size:38px;font-weight:700;color:#000">Agenda e Horários</h2>
+      <p style="font-size:14px;color:#000;margin-top:8px">Celebrações da semana atual na paróquia.</p>
     </div>
     <%- include('agenda-horarios', { semana: semana, hojeISO: hojeISO }) %>
   </div>
