@@ -402,7 +402,7 @@ body.pagina-inicio .scroll-hint span{background:rgba(27,20,15,.55);border-color:
   body.pagina-inicio .mini-liturgia{padding:20px 22px}
 }
 @media (min-width:900px){
-  body.pagina-inicio .cabecalho-transparente .cabecalho-interno{width:min(1220px,calc(100% - 48px));margin-top:16px;padding:10px 22px;border-radius:18px}
+  body.pagina-inicio .cabecalho-transparente .cabecalho-interno{width:min(1400px,calc(100% - 72px));margin-top:16px;padding:10px 22px;border-radius:18px}
   body.pagina-inicio .cabecalho-transparente .logo-marca{width:46px;height:46px}
   body.pagina-inicio .cabecalho-transparente .nome-paroquia{font-size:19px}
   body.pagina-inicio .cabecalho-transparente .localidade{font-size:10.5px;color:rgba(255,255,255,.78)}
@@ -441,7 +441,7 @@ body.pagina-inicio .scroll-hint span{background:rgba(27,20,15,.55);border-color:
 
 /* Refinos da reprodução: container com margens laterais, mobile em 1 coluna, cantos do cartão */
 @media (min-width:900px){
-  body.pagina-inicio .hero>.container{width:min(1220px,calc(100% - 48px))}
+  body.pagina-inicio .hero>.container{width:min(1400px,calc(100% - 72px))}
 }
 @media (max-width:900px){
   body.pagina-inicio .hero-grid{grid-template-columns:1fr}
