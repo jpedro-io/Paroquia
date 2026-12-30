@@ -479,12 +479,12 @@ img {
   .glass{background:var(--cor-papel)}
   .glass-dark{background:var(--cor-marrom-escuro)}
 }
-.btn{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:700;border-radius:999px;padding:14px 22px;transition:transform .2s ease, background-color .2s ease;border:1px solid transparent;cursor:pointer;text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:9px;font-size:15.5px;font-weight:700;border-radius:999px;padding:14px 22px;transition:transform .2s ease, background-color .2s ease;border:1px solid transparent;cursor:pointer;text-decoration:none}
 .btn:hover{transform:translateY(-2px)}
 .btn-primary{background:linear-gradient(120deg,var(--cor-dourado-suave),var(--cor-dourado));color:#fff;box-shadow:0 12px 26px rgba(199,157,84,.45)}
 .btn-primary:hover{background:var(--cor-acento-hover)}
 .btn-glass{background:rgba(255,253,249,.72);border:1px solid rgba(67,45,32,.28);color:var(--cor-marrom);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--marrom-claro);background:rgba(199,157,84,.16);border:1px solid rgba(199,157,84,.45);border-radius:999px;padding:8px 14px;margin-bottom:20px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--marrom-claro);background:rgba(199,157,84,.16);border:1px solid rgba(199,157,84,.45);border-radius:999px;padding:8px 14px;margin-bottom:20px}
 .kicker i{width:7px;height:7px;border-radius:50%;background:var(--dourado);display:block;font-style:normal}
-.section-kicker{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--cor-acento-hover);margin-bottom:9px}
+.section-kicker{font-size:12.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--cor-acento-hover);margin-bottom:9px}
 .btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--cor-dourado);outline-offset:2px}

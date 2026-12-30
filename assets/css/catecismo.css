@@ -15,12 +15,12 @@ img{display:block;max-width:100%}
 .container{width:1220px;max-width:calc(100% - 48px);margin:0 auto}
 .glass{background:var(--glass-bg);-webkit-backdrop-filter:blur(18px) saturate(165%);backdrop-filter:blur(18px) saturate(165%);border:var(--glass-border);box-shadow:var(--glass-shadow)}
 .glass-dark{background:var(--glass-dark-bg);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(255,255,255,.24);box-shadow:0 24px 60px rgba(53,42,34,.28), inset 0 1px 0 rgba(255,255,255,.25);color:#fff}
-.btn{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:700;border-radius:999px;padding:14px 22px;transition:transform .2s ease}
+.btn{display:inline-flex;align-items:center;gap:9px;font-size:15.5px;font-weight:700;border-radius:999px;padding:14px 22px;transition:transform .2s ease}
 .btn:hover{transform:translateY(-2px)}
 .btn-primary{background:var(--dourado);color:#fff;box-shadow:0 12px 26px rgba(199,157,84,.45)}
 .btn-primary:hover{background:var(--dourado-hover)}
 .btn-glass{background:rgba(255,253,249,.45);border:1px solid rgba(67,45,32,.28);color:var(--marrom);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.rotulo-vidro{display:inline-flex;align-items:center;font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#ffe9bd;background:rgba(53,42,34,.42);border:1px solid rgba(255,255,255,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:999px;padding:7px 13px}
+.rotulo-vidro{display:inline-flex;align-items:center;font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#ffe9bd;background:rgba(53,42,34,.42);border:1px solid rgba(255,255,255,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:999px;padding:7px 13px}
 /* Header */
 .hero{position:relative;overflow:hidden;padding:22px 0 118px}
 .hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(53,42,34,.30) 0%,rgba(53,42,34,.10) 38%,rgba(246,240,230,0) 72%,var(--creme) 99%),linear-gradient(90deg,rgba(43,30,20,.35),rgba(43,30,20,0) 55%)}
@@ -29,24 +29,24 @@ img{display:block;max-width:100%}
 .marca{display:flex;align-items:center;gap:13px;flex-shrink:0}
 .logo-marca{height:54px;width:54px;object-fit:contain}
 .nome-paroquia{display:block;font-family:"Playfair Display",serif;font-size:17.5px;font-weight:700;line-height:1.15;color:#fff}
-.localidade{display:block;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dourado-suave);margin-top:3px}
+.localidade{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dourado-suave);margin-top:3px}
 .navegacao{margin-left:auto}
 .lista-nav{display:flex;gap:4px;list-style:none}
-.lista-nav a{font-size:13.5px;font-weight:600;color:rgba(255,255,255,.88);padding:9px 14px;border-radius:999px}
+.lista-nav a{font-size:15px;font-weight:600;color:rgba(255,255,255,.88);padding:9px 14px;border-radius:999px}
 .lista-nav a:hover{background:rgba(255,255,255,.12);color:#fff}
 .lista-nav a.ativo{background:rgba(199,157,84,.30);color:#fff;box-shadow:inset 0 0 0 1px rgba(217,185,130,.55)}
-.btn-whatsapp{display:flex;align-items:center;gap:8px;background:var(--dourado);color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:12px 18px;box-shadow:0 10px 22px rgba(199,157,84,.40);white-space:nowrap}
+.btn-whatsapp{display:flex;align-items:center;gap:8px;background:var(--dourado);color:#fff;font-size:14.5px;font-weight:700;border-radius:999px;padding:12px 18px;box-shadow:0 10px 22px rgba(199,157,84,.40);white-space:nowrap}
 /* Footer */
 footer{background:linear-gradient(180deg,#3b2a20,#352a22);color:#efe6d8;padding:56px 0 26px;position:relative;overflow:hidden}
 footer:before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(199,157,84,.28),transparent 65%);right:-160px;top:-220px}
 footer .container{position:relative;z-index:1}
 .footer-grid{display:grid;grid-template-columns:1.2fr .7fr 1fr;gap:44px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.14)}
 .footer-brand{font-family:"Playfair Display",serif;font-size:24px;font-weight:700;color:#fff;line-height:1.25}
-.footer-local{font-size:12.5px;color:var(--dourado-suave);margin-top:8px;font-weight:600}
-.footer-col h4{font-family:"Open Sans",sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dourado-suave);margin-bottom:16px}
-.footer-col a{display:block;font-size:14px;color:rgba(255,248,238,.88);padding:5px 0}
-.footer-col p{font-size:13.5px;line-height:1.7;color:rgba(255,248,238,.75)}
-.footer-final{padding-top:22px;text-align:center;font-size:12.5px;color:rgba(255,248,238,.6)}
+.footer-local{font-size:14px;color:var(--dourado-suave);margin-top:8px;font-weight:600}
+.footer-col h4{font-family:"Open Sans",sans-serif;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dourado-suave);margin-bottom:16px}
+.footer-col a{display:block;font-size:15.5px;color:rgba(255,248,238,.88);padding:5px 0}
+.footer-col p{font-size:15px;line-height:1.7;color:rgba(255,248,238,.75)}
+.footer-final{padding-top:22px;text-align:center;font-size:14px;color:rgba(255,248,238,.6)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 
 .hero-bg{background:url("/assets/images/catecismo/01-catecismo-introducao.jpg") center 30%/cover no-repeat}
@@ -57,42 +57,42 @@ footer .container{position:relative;z-index:1}
 .hero-card h1 em{font-style:italic;color:var(--dourado-hover)}
 .hero-desc{font-size:16px;line-height:1.72;color:#5d4c3e;margin-top:18px;max-width:540px}
 .hero-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:auto;padding-top:26px}
-.hero-acoes .txt-link{font-size:13.5px;font-weight:700;color:var(--marrom-claro)}
+.hero-acoes .txt-link{font-size:15px;font-weight:700;color:var(--marrom-claro)}
 .stats-card{border-radius:30px;overflow:hidden;margin-top:36px}
 .stats-card .stats-foto{height:150px}
 .stats-card .stats-foto img{width:100%;height:100%;object-fit:cover;object-position:center 32%}
 .stats-corpo{padding:24px 30px 28px}
 .stats-numeros{display:flex;gap:34px}
 .stat b{display:block;font-family:"Playfair Display",serif;font-size:34px;line-height:1;color:var(--dourado-hover)}
-.stat span{display:block;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--suave);margin-top:7px}
-.stats-nota{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;line-height:1.55;color:#66564a;margin-top:18px;border-top:1px solid var(--linha);padding-top:16px}
+.stat span{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--suave);margin-top:7px}
+.stats-nota{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.55;color:#66564a;margin-top:18px;border-top:1px solid var(--linha);padding-top:16px}
 .stats-nota i{width:8px;height:8px;border-radius:50%;background:var(--dourado);flex-shrink:0;margin-top:6px}
 .secao{position:relative;padding:64px 0 80px;overflow:hidden}
 .secao .orb{position:absolute;border-radius:50%;filter:blur(85px);pointer-events:none}
 .secao .container{position:relative;z-index:2}
 .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:32px;flex-wrap:wrap}
 .section-head h2{font-family:"Playfair Display",serif;font-size:38px;line-height:1.12;font-weight:700;color:var(--marrom-escuro)}
-.section-note{font-size:14px;color:var(--suave);padding-bottom:5px;text-align:right}
+.section-note{font-size:15.5px;color:var(--suave);padding-bottom:5px;text-align:right}
 .mosaico{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
 .art-card{position:relative;overflow:hidden;border-radius:26px;display:flex;flex-direction:column}
 .art-card:hover .art-foto img{transform:scale(1.05)}
 .art-foto{position:relative;overflow:hidden;flex-shrink:0}
 .art-foto img{width:100%;height:100%;object-fit:cover;object-position:center 40%;transition:transform .7s cubic-bezier(.22,1,.36,1)}
 .art-foto .sombra{position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(43,30,20,.35))}
-.art-num{position:absolute;top:14px;left:14px;z-index:2;font-size:10.5px;font-weight:800;letter-spacing:.07em;color:#f9ead0;background:rgba(43,30,20,.55);border:1px solid rgba(255,255,255,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:999px;padding:7px 12px}
+.art-num{position:absolute;top:14px;left:14px;z-index:2;font-size:12px;font-weight:800;letter-spacing:.07em;color:#f9ead0;background:rgba(43,30,20,.55);border:1px solid rgba(255,255,255,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:999px;padding:7px 12px}
 .art-corpo{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
 .art-corpo h3{font-family:"Playfair Display",serif;font-size:21px;line-height:1.28;font-weight:700;color:var(--marrom-escuro)}
-.art-corpo p{font-size:13px;line-height:1.6;color:var(--suave);margin-top:8px;flex:1}
-.art-ler{font-size:12.5px;font-weight:800;color:var(--dourado-hover);margin-top:14px}
+.art-corpo p{font-size:14.5px;line-height:1.6;color:var(--suave);margin-top:8px;flex:1}
+.art-ler{font-size:14px;font-weight:800;color:var(--dourado-hover);margin-top:14px}
 .art-destaque{flex-direction:row}
 .art-destaque .art-foto{width:40%;min-height:250px}
 .art-destaque .art-corpo{padding:30px 34px;justify-content:center}
 .art-destaque h3{font-size:31px}
-.art-destaque p{font-size:14.5px;flex:none;max-width:480px}
+.art-destaque p{font-size:16px;flex:none;max-width:480px}
 .art-destaque .btn{align-self:flex-start;margin-top:20px}
 .paginacao-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;border-radius:999px;padding:12px 14px 12px 26px;margin-top:30px}
-.paginacao-bar .info{font-size:13px;font-weight:700;color:var(--marrom)}
-.paginacao-bar .disabled{font-size:13px;font-weight:700;color:var(--muted,#a6a8bc);opacity:.55;border:1px solid var(--linha);border-radius:999px;padding:11px 18px;background:rgba(255,255,255,.4)}
+.paginacao-bar .info{font-size:14.5px;font-weight:700;color:var(--marrom)}
+.paginacao-bar .disabled{font-size:14.5px;font-weight:700;color:var(--muted,#a6a8bc);opacity:.55;border:1px solid var(--linha);border-radius:999px;padding:11px 18px;background:rgba(255,255,255,.4)}
 
 /* integracao layout real */
 body.pagina-catecismo .hero{padding-top:150px}
