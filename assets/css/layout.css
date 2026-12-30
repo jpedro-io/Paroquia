@@ -935,3 +935,21 @@ body.pagina-pastorais .pastorais-hero .container {
   .cabecalho-transparente .cabecalho-interno{width:calc(100% - 24px);margin:12px auto 0;border-radius:18px;padding:10px 14px}
   .cabecalho-transparente .logo-marca{width:44px;height:44px}
 }
+
+/* ===== Header glass: WhatsApp sempre dentro da barra (901-1400px) ===== */
+.cabecalho-transparente .cabecalho-interno{box-sizing:border-box}
+.cabecalho-transparente .item-whatsapp{align-self:center;flex-shrink:0}
+@media (min-width:901px) and (max-width:1400px){
+  .cabecalho-transparente .cabecalho-interno{width:min(1360px,calc(100% - 32px));padding:10px 18px}
+  .cabecalho-transparente .navegacao{min-width:0}
+  .cabecalho-transparente .lista-navegacao{gap:2px}
+  .cabecalho-transparente .lista-navegacao a{font-size:1.02rem;padding:10px 10px}
+  .cabecalho-transparente .logo-marca{width:50px;height:50px}
+  .cabecalho-transparente .btn-whatsapp{padding:9px 14px;font-size:.92rem}
+}
+@media (min-width:901px) and (max-width:1150px){
+  .cabecalho-transparente .lista-navegacao a{font-size:.95rem;padding:9px 8px}
+  .cabecalho-transparente .nome-paroquia{font-size:1.05rem}
+  .cabecalho-transparente .localidade{font-size:.68rem}
+  .cabecalho-transparente .btn-whatsapp{padding:9px 12px}
+}
