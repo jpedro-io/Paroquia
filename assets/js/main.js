@@ -14,13 +14,40 @@ if (document.readyState === 'loading') {
 }
 
 function initParallax() {
-  const layers = document.querySelectorAll('[data-parallax]');
-  if (!layers.length) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const heroBg = document.querySelector('.hero-bg');
+  const hero = document.querySelector('.hero');
+  // Orbes decorativos das seções: cada um se move numa velocidade (fator por índice)
+  const orbs = Array.from(document.querySelectorAll('.orb')).map((el, i) => ({
+    el,
+    fator: 0.05 + (i % 3) * 0.035,
+  }));
+  const layers = Array.from(document.querySelectorAll('[data-parallax]'));
+  if (!heroBg && !orbs.length && !layers.length) return;
 
   let ticking = false;
 
   const update = () => {
     const scroll = window.scrollY || window.pageYOffset;
+    const vh = window.innerHeight;
+
+    // Fundo do hero: desloca mais devagar que a rolagem (sensação de profundidade)
+    if (heroBg && hero) {
+      const altura = hero.offsetHeight || vh;
+      const progresso = Math.min(Math.max(scroll / altura, 0), 1);
+      heroBg.style.transform = `translateY(${(progresso * 54).toFixed(1)}px) scale(1.08)`;
+    }
+
+    // Orbes: velocidade diferente conforme a posição na tela
+    orbs.forEach(({ el, fator }) => {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -120 || r.top > vh + 120) return;
+      const delta = (r.top + r.height / 2 - vh / 2) * -fator;
+      const limitado = Math.max(-70, Math.min(70, delta));
+      el.style.transform = `translateY(${limitado.toFixed(1)}px)`;
+    });
+
     layers.forEach((layer) => {
       const speed = parseFloat(layer.getAttribute('data-parallax-speed') || '0.4');
       const y = -(scroll * speed * 0.35);
@@ -34,63 +61,88 @@ function initParallax() {
       window.requestAnimationFrame(update);
       ticking = true;
     }
-  });
+  }, { passive: true });
 
   update();
 }
 
 function initScrollReveal() {
-  const blocks = document.querySelectorAll('.scroll-reveal');
-  blocks.forEach((block) => {
-    revealBlock(block);
-  });
+  const reduzMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // MutationObserver: detecta elementos injetados dinamicamente (via innerHTML)
-  // e aplica scroll-reveal para que botões e conteúdo não fiquem invisíveis (opacity: 0).
-  // Usamos um conjunto de "já processados" para evitar duplicatas e conflitos com revelarContainer().
-  const processed = new Set();
+  // Blocos: os que já têm .scroll-reveal + todas as seções do site público e o rodapé
+  const blocos = new Set(document.querySelectorAll('.scroll-reveal'));
+  if (!document.body.classList.contains('pagina-gestao')) {
+    document.querySelectorAll('main section, footer').forEach((el) => blocos.add(el));
+  }
 
+  const seletorItens = 'h1, h2, h3, h4, p, img, .botao, .btn, .atalho, .linha, .texto-longo, .scroll-hint';
+
+  function preparar(block) {
+    if (block.dataset.revealPreparado) return;
+    block.dataset.revealPreparado = '1';
+    block.classList.add('scroll-reveal');
+    const itens = Array.from(block.querySelectorAll(seletorItens)).filter((item) => {
+      const dono = item.closest('.scroll-reveal');
+      return !dono || dono === block;
+    });
+    itens.forEach((item, i) => {
+      item.classList.add('scroll-reveal-item');
+      item.style.setProperty('--delay-index', Math.min(i, 6));
+      // Atraso e duração diferentes por elemento (os últimos esperam no máximo 420ms)
+      item.style.transitionDelay = (Math.min(i * 70, 420) / 1000) + 's';
+      item.style.transitionDuration = (0.55 + (i % 3) * 0.12) + 's';
+      item.style.setProperty('--reveal-y', (14 + (i % 3) * 7) + 'px');
+    });
+  }
+
+  function revelar(block) {
+    block.classList.add('anim-entrada');
+    block.classList.add('revealed');
+    block.querySelectorAll('.scroll-reveal-item').forEach((item) => {
+      const dono = item.closest('.scroll-reveal');
+      if (!dono || dono === block) item.classList.add('revealed');
+    });
+    // Libera o atraso/duração inline para hovers responderem na hora depois da entrada
+    window.setTimeout(() => {
+      block.querySelectorAll('.scroll-reveal-item').forEach((item) => {
+        item.style.transitionDelay = '';
+        item.style.transitionDuration = '';
+      });
+    }, 1400);
+  }
+
+  blocos.forEach(preparar);
+
+  if (reduzMovimento || !('IntersectionObserver' in window)) {
+    blocos.forEach(revelar);
+  } else {
+    const observador = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          revelar(entry.target);
+          observador.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
+    blocos.forEach((block) => observador.observe(block));
+  }
+
+  // Conteúdo injetado dinamicamente (ex.: Liturgia do Dia) aparece na hora, sem ficar invisível
   const mutObserver = new MutationObserver((mutations) => {
     for (const mutation of mutations) {
       for (const node of mutation.addedNodes) {
         if (node.nodeType !== 1) continue;
         const el = node;
-
-        // Evitar processar o mesmo elemento duas vezes
-        if (processed.has(el)) continue;
-
-        if (el.classList && el.classList.contains('scroll-reveal') && !el.classList.contains('revealed')) {
-          revealBlock(el);
-          processed.add(el);
+        if (el.classList && el.classList.contains('scroll-reveal-item') && !el.classList.contains('revealed')) {
+          el.classList.add('revealed');
         }
-        const internos = el.querySelectorAll ? el.querySelectorAll('.scroll-reveal-item') : [];
-        internos.forEach((item) => {
-          if (item.classList && !item.classList.contains('revealed') && !processed.has(item)) {
-            item.classList.add('revealed');
-            processed.add(item);
-          }
+        (el.querySelectorAll ? el.querySelectorAll('.scroll-reveal-item') : []).forEach((item) => {
+          if (!item.classList.contains('revealed')) item.classList.add('revealed');
         });
       }
     }
   });
-
   mutObserver.observe(document.body, { childList: true, subtree: true });
-}
-
-function revealBlock(block) {
-  // Adiciona classe de animação de entrada para o bloco
-  block.classList.add('anim-entrada');
-
-  // Todos os títulos, imagens e textos dentro da seção aparecem um por um, com stagger
-  const items = block.querySelectorAll('h1, h2, h3, h4, p, img, .botao, .atalho, .linha, .texto-longo');
-  items.forEach((item, i) => {
-    item.classList.add('scroll-reveal-item');
-    // Animação de entrada com stagger usando variável CSS
-    item.style.setProperty('--delay-index', i);
-    item.style.transitionDelay = 'calc(var(--delay-index) * 0.08s)';
-    // Adiciona classe para trigger the animation
-    item.classList.add('revealed');
-  });
 }
 
 function initMenuMobile() {

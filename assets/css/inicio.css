@@ -456,3 +456,8 @@ body.pagina-inicio .mini-liturgia .botao-liturgia-completa{border-radius:12px}
   body.pagina-inicio .proxima-pill{margin-left:18px;padding:10px 20px}
   body.pagina-inicio .proxima-linha{font-size:12.8px;line-height:1.35}
 }
+
+/* Botão "Role para agenda": flutuação suave chamando ao clique (rolagem está no href="#agenda") */
+.scroll-hint span{animation:scrollHintFloat 1.8s ease-in-out infinite}
+@keyframes scrollHintFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@media (prefers-reduced-motion: reduce){.scroll-hint span{animation:none}}

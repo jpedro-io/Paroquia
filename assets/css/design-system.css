@@ -342,7 +342,7 @@ img {
 /* Itens internos de cada seção aparecem um por um com stagger */
 .scroll-reveal-item {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translate(0, var(--reveal-y, 20px));
   transition: opacity 0.5s ease, transform 0.5s ease;
 }
 
