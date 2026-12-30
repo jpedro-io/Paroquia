@@ -1,8 +1,8 @@
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
   --marrom:#432d20; --marrom-claro:#684632; --marrom-escuro:#352a22;
-  --dourado:#c79d54; --dourado-hover:#b78947; --dourado-suave:#d9b982;
-  --creme:#f6f0e6; --papel:#fffdf9; --tinta:#352a22; --suave:#74685d; --linha:#e7dccb;
+  --dourado:#c79d54; --dourado-hover:#8a6420; --dourado-suave:#d9b982;
+  --creme:#f6f0e6; --papel:#fffdf9; --tinta:#352a22; --suave:#5c4b39; --linha:#e7dccb;
   --glass-bg:linear-gradient(135deg, rgba(255,253,249,.68), rgba(255,253,249,.36));
   --glass-border:1px solid rgba(255,255,255,.65);
   --glass-shadow:0 24px 60px rgba(53,42,34,.20), inset 0 1px 0 rgba(255,255,255,.75);
@@ -17,14 +17,14 @@ img{display:block;max-width:100%}
 .glass-dark{background:var(--glass-dark-bg);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(255,255,255,.24);box-shadow:0 24px 60px rgba(53,42,34,.28), inset 0 1px 0 rgba(255,255,255,.25);color:#fff}
 .btn{display:inline-flex;align-items:center;gap:9px;font-size:15.5px;font-weight:700;border-radius:999px;padding:14px 22px;transition:transform .2s ease}
 .btn:hover{transform:translateY(-2px)}
-.btn-primary{background:var(--dourado);color:#fff;box-shadow:0 12px 26px rgba(199,157,84,.45)}
+.btn-primary{background:var(--dourado);color:#352a22;box-shadow:0 12px 26px rgba(199,157,84,.45)}
 .btn-primary:hover{background:var(--dourado-hover)}
-.btn-glass{background:rgba(255,253,249,.45);border:1px solid rgba(67,45,32,.28);color:var(--marrom);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.rotulo-vidro{display:inline-flex;align-items:center;font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#ffe9bd;background:rgba(53,42,34,.42);border:1px solid rgba(255,255,255,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:999px;padding:7px 13px}
+.btn-glass{background:rgba(255,253,249,0.73);border:1px solid rgba(67,45,32,.28);color:var(--marrom);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.rotulo-vidro{display:inline-flex;align-items:center;font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#ffe9bd;background:rgba(53,42,34,0.67);border:1px solid rgba(255,255,255,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:999px;padding:7px 13px}
 /* Header */
 .hero{position:relative;overflow:hidden;padding:22px 0 118px}
 .hero-bg{position:absolute;inset:0;background:url("/assets/images/liturgia/ultima-ceia.jpg") center 26%/cover no-repeat}
-.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(53,42,34,.30) 0%,rgba(53,42,34,.10) 38%,rgba(246,240,230,0) 72%,var(--creme) 99%),linear-gradient(90deg,rgba(43,30,20,.35),rgba(43,30,20,0) 55%)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(53,42,34,0.55) 0%,rgba(53,42,34,.10) 38%,rgba(246,240,230,0) 72%,var(--creme) 99%),linear-gradient(90deg,rgba(43,30,20,.35),rgba(43,30,20,0) 55%)}
 .hero > .container{position:relative;z-index:2}
 .cabecalho{display:flex;align-items:center;gap:26px;border-radius:24px;padding:10px 14px 10px 20px}
 .marca{display:flex;align-items:center;gap:13px;flex-shrink:0}
@@ -44,7 +44,7 @@ img{display:block;max-width:100%}
 .kicker i{width:7px;height:7px;border-radius:50%;background:var(--dourado);display:block}
 .hero-card h1{font-family:"Playfair Display",serif;font-size:60px;line-height:1.05;font-weight:700;color:var(--marrom-escuro);letter-spacing:-1px}
 .hero-card h1 em{font-style:italic;color:var(--dourado-hover)}
-.hero-desc{font-size:16px;line-height:1.72;color:#5d4c3e;margin-top:18px;max-width:540px}
+.hero-desc{font-size:16px;line-height:1.72;color:#3f2d1d;margin-top:18px;max-width:540px}
 .hero-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:26px}
 .hero-acoes .txt-link{font-size:15px;font-weight:700;color:var(--marrom-claro)}
 .hero-acoes .txt-link:hover{color:var(--dourado-hover)}
@@ -56,7 +56,7 @@ img{display:block;max-width:100%}
 .hoje-row{display:flex;justify-content:space-between;gap:14px;font-size:15px;padding:10px 0;border-bottom:1px solid rgba(67,45,32,.10)}
 .hoje-row span{color:var(--suave)}
 .hoje-row b{font-weight:700;text-align:right;color:var(--marrom-escuro)}
-.cor-lit{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:13px;font-weight:700;color:var(--marrom);background:rgba(255,255,255,.8);border:1px solid var(--linha);border-radius:999px;padding:7px 13px}
+.cor-lit{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:13px;font-weight:700;color:var(--marrom);background:rgba(255,255,255,0.95);border:1px solid var(--linha);border-radius:999px;padding:7px 13px}
 .cor-lit i{width:12px;height:12px;border-radius:50%;background:#fff;border:1px solid #cdbfa4;display:block}
 /* Índice */
 .indice-wrap{position:relative;z-index:5;margin-top:-58px}
@@ -65,7 +65,7 @@ img{display:block;max-width:100%}
 .indice a{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:700;color:var(--marrom);padding:9px 15px;border-radius:999px;white-space:nowrap}
 .indice a:hover{background:rgba(199,157,84,.20)}
 .indice a b{font-family:"Playfair Display",serif;font-style:italic;font-weight:700;color:var(--dourado-hover);font-size:14.5px}
-.indice .cor-chip{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--marrom);background:rgba(255,255,255,.75);border:1px solid var(--linha);border-radius:999px;padding:8px 13px;white-space:nowrap}
+.indice .cor-chip{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--marrom);background:rgba(255,255,255,0.93);border:1px solid var(--linha);border-radius:999px;padding:8px 13px;white-space:nowrap}
 .indice .cor-chip i{width:11px;height:11px;border-radius:50%;background:#fff;border:1px solid #cdbfa4;display:block}
 /* Conteúdo */
 .conteudo{position:relative;padding:64px 0 10px;overflow:hidden}
@@ -73,11 +73,11 @@ img{display:block;max-width:100%}
 .leitura-col{position:relative;z-index:2;width:1000px;max-width:calc(100% - 48px);margin:0 auto}
 /* Cabeçalho da celebração */
 .celebracao-head{border-radius:30px;padding:34px 40px;display:flex;align-items:center;justify-content:space-between;gap:34px;scroll-margin-top:110px}
-.celebracao-head .mini-rotulo{font-family:"Playfair Display",serif;font-style:italic;font-size:16px;color:var(--dourado-hover)}
+.celebracao-head .mini-rotulo{font-family:"Playfair Display",serif;font-style:italic;font-size:16px;color:#8a6420}
 .celebracao-head h2{font-family:"Playfair Display",serif;font-size:35px;line-height:1.18;font-weight:700;color:var(--marrom-escuro);margin-top:8px}
 .celebracao-head .data-grande{font-size:13.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--suave);margin-top:10px}
 .selo-cor{flex-shrink:0;text-align:center}
-.selo-circulo{width:96px;height:96px;margin:0 auto;border-radius:50%;background:rgba(255,255,255,.82);border:1px solid rgba(199,157,84,.55);box-shadow:inset 0 0 0 6px rgba(255,253,249,.65),0 14px 30px rgba(53,42,34,.16);display:flex;align-items:center;justify-content:center}
+.selo-circulo{width:96px;height:96px;margin:0 auto;border-radius:50%;background:rgba(255,255,255,0.95);border:1px solid rgba(199,157,84,.55);box-shadow:inset 0 0 0 6px rgba(255,253,249,.65),0 14px 30px rgba(53,42,34,.16);display:flex;align-items:center;justify-content:center}
 .selo-circulo i{width:38px;height:38px;border-radius:50%;background:#fff;border:1.5px solid #cdbfa4;display:block}
 .selo-cor span{display:block;font-family:"Playfair Display",serif;font-style:italic;font-size:15.5px;color:var(--marrom);margin-top:10px}
 /* Separador losango (mantém o motivo do site) */

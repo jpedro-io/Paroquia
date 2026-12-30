@@ -1,7 +1,7 @@
 /* Design System - Paróquia Nossa Senhora do Carmo, Divisa Alegre-MG
    Paleta da identidade paroquial: marrom (#432d20), marrom-claro (#684632),
    marrom-escuro (#352a22), dourado (#c79d54), creme (#f6f0e6), papel (#fffdf9),
-   tinta (#352a22), suave (#74685d), linha (#e7dccb).
+   tinta (#352a22), suave (#5c4b39), linha (#e7dccb).
    Tipografia: Playfair Display (títulos) + Open Sans (interface) */
 
 :root {
@@ -14,7 +14,7 @@
   --cor-creme: #f6f0e6;
   --cor-papel: #fffdf9;
   --cor-tinta: #352a22;
-  --cor-suave: #74685d;
+  --cor-suave: #5c4b39;
   --cor-linha: #e7dccb;
   --cor-branco-quente: #ffffff;
 
@@ -26,7 +26,7 @@
   --cor-borda: var(--cor-linha);
   --cor-texto-claro-sobre-escuro: var(--cor-branco-quente);
   --cor-acento: var(--cor-dourado);
-  --cor-acento-hover: #b78947;
+  --cor-acento-hover: #8a6420;
   --cor-link: var(--cor-marrom);
   --cor-link-hover: var(--cor-marrom-claro);
 
@@ -465,7 +465,7 @@ img {
   --dourado:var(--cor-dourado); --dourado-hover:var(--cor-acento-hover); --dourado-suave:var(--cor-dourado-suave);
   --creme:var(--cor-creme); --papel:var(--cor-papel); --suave:var(--cor-suave); --linha:var(--cor-linha);
   --muted:#a6a8bc;
-  --vidro-claro:linear-gradient(135deg, rgba(255,253,249,.84), rgba(255,253,249,.60));
+  --vidro-claro:linear-gradient(135deg, rgba(255,253,249,.95), rgba(255,253,249,.85));
   --vidro-escuro:linear-gradient(120deg, rgba(43,30,20,.88), rgba(67,45,32,.78));
   --vidro-borda:1px solid rgba(255,255,255,.55);
   --vidro-sombra:0 24px 60px rgba(53,42,34,.20), inset 0 1px 0 rgba(255,255,255,.7);
@@ -481,9 +481,9 @@ img {
 }
 .btn{display:inline-flex;align-items:center;gap:9px;font-size:15.5px;font-weight:700;border-radius:999px;padding:14px 22px;transition:transform .2s ease, background-color .2s ease;border:1px solid transparent;cursor:pointer;text-decoration:none}
 .btn:hover{transform:translateY(-2px)}
-.btn-primary{background:linear-gradient(120deg,var(--cor-dourado-suave),var(--cor-dourado));color:#fff;box-shadow:0 12px 26px rgba(199,157,84,.45)}
+.btn-primary{background:linear-gradient(120deg,var(--cor-dourado-suave),var(--cor-dourado));color:#352a22;box-shadow:0 12px 26px rgba(199,157,84,.45)}
 .btn-primary:hover{background:var(--cor-acento-hover)}
-.btn-glass{background:rgba(255,253,249,.72);border:1px solid rgba(67,45,32,.28);color:var(--cor-marrom);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.btn-glass{background:rgba(255,253,249,0.94);border:1px solid rgba(67,45,32,.28);color:var(--cor-marrom);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--marrom-claro);background:rgba(199,157,84,.16);border:1px solid rgba(199,157,84,.45);border-radius:999px;padding:8px 14px;margin-bottom:20px}
 .kicker i{width:7px;height:7px;border-radius:50%;background:var(--dourado);display:block;font-style:normal}
 .section-kicker{font-size:12.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--cor-acento-hover);margin-bottom:9px}
