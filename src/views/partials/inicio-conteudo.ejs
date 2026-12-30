@@ -11,32 +11,26 @@
   <div class="hero-orb orb-gold"></div>
   <div class="container">
     <div class="hero-grid">
-      <div class="hero-card glass">
-        <span class="kicker"><i></i> Divisa Alegre-MG · Diocese de Araçuaí</span>
-        <h1 id="main-title">Paróquia<br><em>Nossa Senhora</em><br>do Carmo</h1>
-        <p class="hero-desc">Somos uma comunidade de fé em Divisa Alegre, unida pela oração, fraternidade e serviço ao próximo, sob a proteção de Nossa Senhora do Carmo. Aqui, todos são acolhidos para partilhar e encontrar Deus.</p>
+      <div class="hero-card">
+        <span class="kicker">Divisa Alegre - MG • Diocese de Araçuaí</span>
+        <h1 id="main-title">Paróquia<br><em>Nossa Senhora</em><br>do <em>Carmo</em></h1>
+        <p class="hero-desc">Uma comunidade de fé unida pela oração, fraternidade e serviço ao próximo, sob a proteção de Nossa Senhora do Carmo. Aqui, todos são bem-vindos.</p>
         <div class="hero-acoes">
-          <a class="btn btn-primary" href="/liturgia">Acessar a Liturgia
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <a class="btn btn-primary" href="/liturgia">Ver Liturgia de Hoje
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn btn-glass" href="/oracoes">Explorar Orações</a>
-        </div>
-        <div class="hero-links">
-          <a href="/catecismo">Catecismo →</a>
-          <a href="/pastorais">Pastorais →</a>
+          <a class="btn btn-glass" href="#agenda">Horários de Missas</a>
         </div>
         <div class="hero-chips">
-          <span>Domingo · <b>Missas 8h e 19h</b></span>
-          <span>Terça · <b>Terço dos Homens 19h</b></span>
-          <span>Quinta · <b>Adoração a partir das 15h</b></span>
+          <span>Próximas Missas: <b>Dom 8h e 19h</b> • <b>Ter 19h</b> • <b>Qui Adoração 15h</b></span>
         </div>
       </div>
 
       <div class="hero-stack">
-        <div class="mini-card glass">
-          <div class="mini-head">
-            <div class="mini-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div>
-            <div><div class="mini-sub">Hoje</div><div class="mini-title">Liturgia do Dia</div></div>
+        <div class="mini-card mini-liturgia glass-dark">
+          <div class="mini-head mini-head-liturgia">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 9h18"/></svg>
+            <span>Liturgia do Dia • Hoje</span>
           </div>
           <div id="liturgia-dia-conteudo" class="estado-carregando">
             <p>Carregando leituras do dia...</p>
@@ -47,15 +41,11 @@
           </div>
         </div>
 
-        <div class="mini-card glass-dark proxima">
-          <div class="mini-head">
-            <div class="mini-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-            <div><div class="mini-sub"><%= _proxRotulo %></div><div class="mini-title">Próxima celebração</div></div>
-          </div>
+        <div class="mini-card glass-dark proxima proxima-pill">
           <% if (_proxima) { %>
-            <p><% _proxima.eventos.forEach(function(ev, idx){ %><%- idx ? '<br>' : '' %><strong><%= ev.titulo %></strong> — às <%= ev.hora %><% }); %></p>
+            <p class="proxima-linha"><span class="proxima-rotulo">Próxima celebração:</span> <% _proxima.eventos.forEach(function(ev, idx){ var _tituloPill = ev.titulo.replace('Adoração ao Santíssimo', 'Adoração').replace('Santa Missa', 'Missa'); var _horaPill = ev.hora ? (/^a partir das\s+/i.test(ev.hora) ? 'às ' + ev.hora.replace(/^a partir das\s+/i, '') : ('às ' + ev.hora)) : ''; %><%- idx ? ' • ' : '' %><strong><%= _tituloPill %></strong> <%= _horaPill %><% }); %></p>
           <% } else { %>
-            <p>Consulte os horários completos na <a href="#agenda" style="color:#fff;font-weight:700">agenda da semana</a> abaixo.</p>
+            <p class="proxima-linha">Próxima celebração: <a href="#agenda">confira a agenda da semana</a></p>
           <% } %>
         </div>
       </div>
@@ -169,4 +159,4 @@
     <%- include('agenda-horarios', { semana: semana, hojeISO: hojeISO }) %>
   </div>
 </section>
-<script src="/assets/js/inicio.js?v=20261230-liturgia1"></script>
+<script src="/assets/js/inicio.js?v=20261230-liturgia2"></script>
