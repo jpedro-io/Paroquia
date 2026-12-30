@@ -201,3 +201,20 @@ form.cat-busca input{flex:1;min-width:0;border:none;background:transparent;font:
 .cat-card[data-categoria="A Santa Confissão"] img.foto{object-position:center 30%}
 .cat-card[data-categoria="Família, Intercessão e Orações Diversas"] img.foto{object-position:center 68%}
 .cat-card[data-categoria="Orações Católicas Diárias e Roteiro da Manhã e Noite"] img.foto{object-position:center 38%}
+
+/* Paginação da lista de orações (Anterior/Próxima) */
+.paginacao{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:18px;padding:18px 8px 6px;border-top:1px solid rgba(67,45,32,.14)}
+.paginacao:empty{display:none}
+.paginacao .info-paginacao{margin:0 auto 0 0;font-size:14.5px;font-weight:700;color:#000}
+.paginacao .botao-paginacao{font:inherit;font-size:15.5px;font-weight:700;border-radius:999px;padding:13px 24px;cursor:pointer;white-space:nowrap;transition:transform .2s ease,background .2s ease}
+.paginacao .botao-paginacao:hover{transform:translateY(-2px)}
+.paginacao .botao-anterior{background:rgba(255,253,249,.85);border:1px solid rgba(67,45,32,.35);color:#000;box-shadow:0 8px 20px rgba(53,42,34,.14)}
+.paginacao .botao-anterior:hover{background:#fff}
+/* Botão Próxima em destaque dourado */
+.paginacao .botao-proxima{background:var(--dourado);border:1px solid var(--dourado);color:#000;box-shadow:0 12px 26px rgba(199,157,84,.45)}
+.paginacao .botao-proxima:hover{background:var(--dourado-hover)}
+@media (max-width:560px){
+  .paginacao{justify-content:center}
+  .paginacao .info-paginacao{margin:0;width:100%;text-align:center}
+  .paginacao .botao-paginacao{flex:1}
+}

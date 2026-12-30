@@ -209,10 +209,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let html = `<p class="info-paginacao">Página ${paginaAtual} de ${totalPaginas}</p> `;
     if (paginaAtual > 1) {
-      html += `<button class="botao-paginacao" data-pagina="${paginaAtual - 1}">← Anterior</button> `;
+      html += `<button class="botao-paginacao botao-anterior" data-pagina="${paginaAtual - 1}">← Anterior</button> `;
     }
     if (paginaAtual < totalPaginas) {
-      html += `<button class="botao-paginacao" data-pagina="${paginaAtual + 1}">Próxima →</button>`;
+      html += `<button class="botao-paginacao botao-proxima" data-pagina="${paginaAtual + 1}">Próxima →</button>`;
     }
     paginacao.innerHTML = html;
 
