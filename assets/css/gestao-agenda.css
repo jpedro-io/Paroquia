@@ -1,3 +1,376 @@
+/*!
+Design System - Paróquia Nossa Senhora do Carmo, Divisa Alegre-MG
+Paleta da identidade paroquial: marrom (#432d20), marrom-claro (#684632),
+marrom-escuro (#352a22), dourado (#c79d54), creme (#f6f0e6), papel (#fffdf9),
+tinta (#352a22), suave (#74685d), linha (#e7dccb).
+Tipografia: Playfair Display (títulos) + Open Sans (interface) */
+
+:root {
+  /* Cores primitivas (identidade paroquial) */
+  --cor-marrom: #432d20;
+  --cor-marrom-claro: #684632;
+  --cor-marrom-escuro: #352a22;
+  --cor-dourado: #c79d54;
+  --cor-dourado-suave: #d9b982;
+  --cor-creme: #f6f0e6;
+  --cor-papel: #fffdf9;
+  --cor-tinta: #352a22;
+  --cor-suave: #74685d;
+  --cor-linha: #e7dccb;
+  --cor-branco-quente: #ffffff;
+
+  /* Cores semânticas — um único neutro rampado, o mundo mostra no acento */
+  --cor-fundo: var(--cor-creme);
+  --cor-superficie: var(--cor-papel);
+  --cor-texto: var(--cor-tinta);
+  --cor-texto-suave: var(--cor-marrom-escuro);
+  --cor-borda: var(--cor-linha);
+  --cor-texto-claro-sobre-escuro: var(--cor-branco-quente);
+  --cor-acento: var(--cor-dourado);
+  --cor-acento-hover: #b78947;
+  --cor-link: var(--cor-marrom);
+  --cor-link-hover: var(--cor-marrom-claro);
+
+  /* Tipografia — pesos 400 e 500/600 no máximo, hierarquia por tamanho e cor */
+  --fonte-titulos: 'Playfair Display', serif;
+  --fonte-interface: 'Open Sans', sans-serif;
+
+  --fonte-tamanho-base: 1rem;
+  --fonte-tamanho-pequeno: 0.875rem;
+  --fonte-tamanho-grande: 1.125rem;
+
+  --linha-altura-base: 1.6;
+  --linha-altura-leitura: 1.75;
+
+  /* Pesos de fonte — nada de 700 a 900 em headings */
+  --peso-base: 400;
+  --peso-destaque: 500;
+  --peso-enfase: 600;
+
+  /* Espaçamento — grade de 4px, tudo múltiplo de 4 */
+  --espaco-xs: 0.5rem;
+  --espaco-s: 1rem;
+  --espaco-m: 1.5rem;
+  --espaco-l: 2rem;
+  --espaco-xl: 3rem;
+  --espaco-xxl: 4rem;
+
+  /* Raio e borda — raios aninhados somam; controles 8-10, cards 12-16 */
+  --raio-s: 0.25rem;
+  --raio-m: 0.5rem;
+  --raio-card: 0.75rem;
+  --borda-sutil: 1px solid var(--cor-borda);
+
+  /* Sombra — neutra, suave, pequena; nunca colorida */
+  --sombra-suave: 0 2px 8px rgba(42, 39, 37, 0.08);
+  --sombra-media: 0 4px 16px rgba(42, 39, 37, 0.12);
+
+  /* Motion — uma curva e poucas durações; reduzido com prefers-reduced-motion */
+  --transicao-suave: 0.2s ease;
+  --transicao-entrada: 0.4s ease-out;
+  --easing-entrada: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Breakpoints */
+  --bp-mobile: 360px;
+  --bp-tablet: 768px;
+  --bp-desktop: 1280px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: var(--fonte-interface);
+  font-size: var(--fonte-tamanho-base);
+  line-height: var(--linha-altura-base);
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: var(--cor-link);
+  text-decoration: none;
+  transition: color var(--transicao-suave);
+}
+
+a:hover {
+  color: var(--cor-link-hover);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--cor-acento);
+  outline-offset: 2px;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--fonte-titulos);
+  color: var(--cor-marrom-escuro);
+  line-height: 1.25;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; }
+
+p { margin-bottom: var(--espaco-s); }
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.container {
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  padding: 0 0.25rem;
+}
+
+/* Botões */
+.botao {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  font-family: var(--fonte-interface);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--cor-branco-quente);
+  background-color: var(--cor-marrom);
+  border: none;
+  border-radius: var(--raio-s);
+  cursor: pointer;
+  transition: transform var(--transicao-suave), background-color var(--transicao-suave);
+  text-align: center;
+}
+
+.botao:hover {
+  background-color: var(--cor-marrom-escuro);
+  transform: scale(1.05);
+}
+
+.botao-secundario {
+  background-color: transparent;
+  color: var(--cor-marrom);
+  border: var(--borda-sutil);
+}
+
+.botao-secundario:hover {
+  background-color: var(--cor-linha);
+}
+
+.botao-acento {
+  background-color: var(--cor-acento);
+  color: var(--cor-branco-quente);
+}
+
+.botao-acento:hover {
+  background-color: var(--cor-acento-hover);
+}
+
+.botao:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Estados */
+.estado-vazio, .estado-erro, .estado-carregando {
+  text-align: center;
+  padding: var(--espaco-xl) var(--espaco-s);
+}
+
+.estado-erro { color: var(--cor-marrom-escuro); }
+
+/* Redução de movimento */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Motion — hero entra uma vez no load, hover/press sutis */
+.m-enter {
+  animation: entrar var(--transicao-entrada) var(--easing-entrada) both;
+}
+
+@keyframes entrar {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hover de card/link: levanta 2px, nada mais */
+.card-link, .tile {
+  animation: anim-hover-suave var(--transicao-suave) var(--easing-hover) both;
+}
+
+.card-link:hover, .tile:hover {
+  transform: translateY(-2px);
+}
+
+@keyframes anim-hover-suave {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-2px); }
+}
+
+/* Foto: zoom 1.02 dentro do frame */
+.foto-igreja {
+  transition: transform var(--transicao-suave);
+}
+
+.foto-igreja:hover {
+  transform: scale(1.02);
+}
+
+/* Botão: step no hover, press no clique */
+.botao, .btn-whatsapp, .atalho {
+  transition: transform var(--transicao-suave) var(--easing-hover), background-color var(--transicao-suave), box-shadow var(--transicao-suave);
+}
+
+.botao:active, .btn-whatsapp:active, .atalho:active {
+  transform: scale(var(--press-scale, 0.97));
+}
+
+/* Foto: zoom 1.02 dentro do frame */
+.foto-igreja {
+  transition: transform var(--transicao-suave);
+}
+
+.foto-igreja:hover {
+  transform: scale(1.02);
+}
+
+/* Botão: step no hover, press no clique */
+.botao, .btn-whatsapp, .atalho {
+  transition: transform var(--transicao-suave), background-color var(--transicao-suave), box-shadow var(--transicao-suave);
+}
+
+.botao:active, .btn-whatsapp:active, .atalho:active {
+  transform: scale(0.97);
+}
+
+/* ── Scroll reveal: blocos sempre visíveis; JS apenas adiciona animação ── */
+.scroll-reveal {
+  opacity: 1;
+  transform: none;
+}
+
+/* Itens internos de cada seção aparecem um por um, com stagger */
+.scroll-reveal-item {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.scroll-reveal-item.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-reveal.delay-1 { transition-delay: 0.1s; }
+.scroll-reveal.delay-2 { transition-delay: 0.2s; }
+.scroll-reveal.delay-3 { transition-delay: 0.3s; }
+.scroll-reveal.delay-4 { transition-delay: 0.4s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Entrada dos dias da agenda com stagger, apenas no load */
+.dia-entrar {
+  animation: diaEntrar var(--transicao-entrada) var(--easing-entrada) both;
+}
+
+@keyframes diaEntrar {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Redução de movimento — animações são removidas, mas conteúdo deve permanecer visível */
+@media (prefers-reduced-motion: reduce) {
+  .m-enter, .dia-entrar, .card-link, .tile, .foto-igreja, .botao, .btn-whatsapp, .atalho {
+    animation: none !important;
+  }
+  /* Garante que elementos revelados permaneçam visíveis */
+  .revealed, .scroll-reveal.revealed {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ── Text reveal: sempre visível; JS apenas adiciona animação de entrada ── */
+.texto-revelar {
+  overflow: hidden;
+}
+
+.texto-revelar .linha,
+.texto-revelar .texto-longo {
+  opacity: 1;
+  transform: none;
+}
+
+.texto-revelar .linha {
+}
+
+.texto-revelar .texto-longo {
+  display: block;
+}
+
+.js .texto-revelar .linha:nth-child(2),
+.js .texto-revelar .texto-longo:nth-child(2) { animation-delay: 0.15s; }
+.js .texto-revelar .linha:nth-child(3),
+.js .texto-revelar .texto-longo:nth-child(3) { animation-delay: 0.3s; }
+.js .texto-revelar .linha:nth-child(4) { animation-delay: 0.45s; }
+.js .texto-revelar .linha:nth-child(5) { animation-delay: 0.6s; }
+
+@keyframes textoRevelar {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .texto-revelar .linha,
+  .texto-revelar .texto-longo {
+    animation: none;
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/.linha-divisoria {
+  border: none;
+  border-top: var(--borda-sutil);
+  margin: var(--espaco-l) 0;
+}
+
+.destaque-marrom {
+  color: var(--cor-marrom-escuro);
+}
+
+.text-center { text-align: center; }
+.mt-m { margin-top: var(--espaco-m); }
+.mb-m { margin-bottom: var(--espaco-m); }
+.mb-l { margin-bottom: var(--espaco-l); }
+
+/* ── Agenda ── */
+
 .pagina-gestao {
     background: var(--cor-creme);
 }
@@ -138,6 +511,90 @@
     font-weight: 700;
 }
 
+.agenda-dia {
+    /* Linha separadora entre dias */
+    border-bottom: 1px solid rgba(199, 157, 84, 0.32);
+
+}
+
+.agenda-dia .dia-nome,
+.agenda-dia .dia-numero {
+    color: var(--cor-marrom-escuro);
+    font-family: var(--fonte-titulos);
+    font-size: 1.25rem;
+    font-weight: 700;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 4px;
+}
+
+/* --- DESTAQUE DO DIA DE HOJE --- */
+
+.agenda-dia-hoje {
+    /* Destaca o dia de hoje na agenda da página inicial */
+    background: #ffeb9b;
+    border-radius: 8px;
+    padding: 12px 20px;
+    margin: -12px -20px 12px -20px;
+    position: relative;
+    overflow: visible;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.agenda-dia-hoje::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--cor-dourado);
+    border-radius: 8px 8px 0 0;
+}
+
+.agenda-dia-hoje .dia-nome,
+.agenda-dia-hoje .dia-numero {
+    color: var(--cor-marrom-escuro) !important;
+    font-family: var(--fonte-titulos);
+    font-size: 1.25rem;
+    font-weight: 700;
+    position: relative;
+    z-index: 1;
+}
+
+/* Empurra o conteúdo (dias e celebrações) para a direita dentro do destaque */
+.agenda-dia-hoje .agenda-data {
+    padding-left: 24px;
+}
+
+/* Rótulo "Hoje" - estilo adesivo/caneta */
+.agenda-dia-hoje .dia-hoje {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    background: #ffeb9b;
+    color: var(--cor-marrom-escuro);
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: var(--fonte-interface);
+}
+
+/* Efeito de "sombra" abaixo do bloco do dia de hoje */
+.agenda-dia-hoje::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 16px;
+    right: 16px;
+    height: 3px;
+    background: var(--cor-marrom-escuro);
+    border-radius: 50%;
+    opacity: 0.3;
+    width: 50%;
+}
+
 .area-eventos {
     min-width: 0;
 }
@@ -182,7 +639,7 @@
 }
 
 .btn-remover {
-    min-height: 46px;
+    min-height: 44px;
     padding: 10px 14px;
     border: 1px solid #bda99a;
     border-radius: 6px;
@@ -276,6 +733,18 @@
 
     .linha-evento {
         grid-template-columns: minmax(0, 1fr) 180px auto;
+    }
+
+    .btn-remover {
+        width: 100%;
+    }
+
+    .botoes-form {
+        flex-direction: column-reverse;
+    }
+
+    .botoes-form .botao {
+        width: 100%;
     }
 }
 

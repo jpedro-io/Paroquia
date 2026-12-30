@@ -132,13 +132,24 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function revelarContainer() {
-    const blocos = container.querySelectorAll('.scroll-reveal, .scroll-reveal-item');
-    blocos.forEach((bloco) => bloco.classList.add('revealed'));
+    // Selecionar blocos de revelação que já existem no container
+    const blocos = container.querySelectorAll('.scroll-reveal');
+    blocos.forEach((bloco) => {
+      if (bloco.classList) bloco.classList.add('revealed');
+    });
+
+    // Selecionar todos os elementos de texto e interfaces dentro do container
     const itens = container.querySelectorAll('h1, h2, h3, h4, p, img, .botao, .atalho, .linha, .texto-longo');
     itens.forEach((item, i) => {
-      item.classList.add('scroll-reveal-item');
-      item.style.transitionDelay = (i * 0.08) + 's';
-      setTimeout(() => item.classList.add('revealed'), i * 80);
+      // Evitar erros se item não tiver classList
+      if (item.classList) {
+        item.classList.add('scroll-reveal-item');
+        item.style.transitionDelay = (i * 0.08) + 's';
+      }
+      // Adicionar classe revealed com pequeno delay para stagger effect
+      setTimeout(() => {
+        if (item.classList) item.classList.add('revealed');
+      }, i * 80);
     });
   }
 

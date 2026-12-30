@@ -1,0 +1,47 @@
+﻿<%- include('layout-base', {
+  titulo: 'Liturgia - ParÃ³quia Nossa Senhora do Carmo',
+  descricao: 'Consulte a liturgia do dia: leituras, salmo responsorial, evangelho e cor litÃºrgica.',
+  classeBody: 'liturgia',
+  cssExtra: '/assets/css/liturgia.css',
+  conteudo: `
+<!-- Hero da seÃ§Ã£o -->
+<section class="cabecalho-pagina liturgia-hero scroll-reveal">
+  <div class="parallax-bg" data-parallax data-parallax-speed="0.4" style="background-image: url('/assets/images/liturgia/ultima-ceia.jpg');"></div>
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-conteudo">
+        <h1 class="hero-titulo texto-revelar">
+          <span class="linha">Liturgia DiÃ¡ria</span>
+        </h1>
+        <div class="texto-revelar">
+          <p class="hero-subtitulo linha">Acompanhe a liturgia do dia, com as oraÃ§Ãµes, as leituras, o salmo responsorial e o Evangelho. Que a Palavra ilumine seus passos e fortaleÃ§a sua fÃ©.</p>
+        </div>
+        <div class="hero-acoes texto-revelar">
+          <a href="/liturgia" class="botao botao-acento linha">Ver liturgia completa â†’</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-imagem-wrapper">
+          <img src="/assets/images/liturgia/ultima-ceia.jpg"
+               alt="A Ãšltima Ceia â€” Jesus com os apÃ³stolos Ã  mesa"
+               class="hero-imagem"
+               loading="lazy">
+          <div class="hero-overlay"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ConteÃºdo da celebraÃ§Ã£o -->
+<section class="celebracao-liturgia container scroll-reveal" id="celebracao-conteudo">
+  <div class="celebracao-container" id="celebracao-container">
+    <div class="estado-carregando">
+      <p>Consultando liturgia do dia...</p>
+    </div>
+  </div>
+</section>
+
+`
+<script src="/assets/js/liturgia.js"></script>
+}) %>

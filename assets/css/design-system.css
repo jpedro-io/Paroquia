@@ -64,10 +64,99 @@
   --sombra-suave: 0 2px 8px rgba(42, 39, 37, 0.08);
   --sombra-media: 0 4px 16px rgba(42, 39, 37, 0.12);
 
-  /* Motion — uma curva e poucas durações; reduzido com prefers-reduced-motion */
+  /* Motion — curva suave e durações consistentes; reduzido com prefers-reduced-motion */
   --transicao-suave: 0.2s ease;
-  --transicao-entrada: 0.4s ease-out;
+  --transicao-entrada: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   --easing-entrada: cubic-bezier(0.16, 1, 0.3, 1);
+  --easing-hover: cubic-bezier(0.4, 0, 0.2, 1);
+  --easing-press: cubic-bezier(0.94, 0.5, 0.65, 1);
+  --duracao-rapida: 150ms;
+  --duracao-normal: 250ms;
+  --duracao-lenta: 350ms;
+
+  /* Classes de animação utilitárias */
+  .anim-suave { transition: var(--transicao-suave); }
+  .anim-entrada { transition: var(--transicao-entrada) var(--easing-entrada); }
+  .anim-hover { transition: transform var(--transicao-suave) var(--easing-hover), background-color var(--transicao-suave), box-shadow var(--transicao-suave); }
+  .anim-press:active { transition: transform var(--transicao-suave) var(--easing-press); }
+  .anim-delay-1 { transition-delay: 0.1s; }
+  .anim-delay-2 { transition-delay: 0.2s; }
+  .anim-delay-3 { transition-delay: 0.3s; }
+  .anim-delay-4 { transition-delay: 0.4s; }
+
+  /* Classes para tiles */
+  .tile {
+    display: inline-block;
+    padding: var(--espaco-s) var(--espaco-m);
+    background: rgba(199, 157, 84, 0.12);
+    border-radius: var(--raio-m);
+    color: var(--cor-branco-quente);
+    font-weight: 700;
+    text-decoration: none;
+    transition: var(--transicao-suave);
+  }
+
+  .tile:hover {
+    background: rgba(199, 157, 84, 0.18);
+    transform: translateY(-4px);
+  }
+
+  .tile:active {
+    transform: scale(var(--press-scale, 0.97));
+  }
+
+  /* States */
+  .tile:focus-visible {
+    outline: 2px solid var(--cor-acento);
+    outline-offset: 2px;
+  }
+
+  /* Keyframes de animação */
+  @keyframes fadeSlideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes pulse-subtle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+  }
+
+  /* Aplicação de keyframes nas classes */
+  .anim-entrada { animation: fadeSlideUp var(--transicao-entrada) var(--easing-entrada) forwards; }
+  .anim-escala { animation: scaleIn var(--duracao-normal) ease-out forwards; }
+  .anim-fade { animation: fadeIn var(--duracao-normal) ease-out forwards; }
+  .anim-pulse { animation: pulse-subtle 2s ease-in-out infinite; }
+
+  /* Redução de movimento */
+  @media (prefers-reduced-motion: reduce) {
+    .anim-entrada, .anim-escala, .anim-fade, .anim-pulse {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
 
   /* Breakpoints */
   --bp-mobile: 360px;
@@ -244,14 +333,7 @@ img {
   transform: scale(0.97);
 }
 
-/* ── Scroll reveal: blocos surgem de baixo ao entrar na tela ── */
-/* Só esconde quando o JS estiver ativo (classe .js no <html>). */
-.js .scroll-reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-
+/* ── Scroll reveal: blocos sempre visíveis; JS apenas adiciona animação ── */
 .scroll-reveal {
   opacity: 1;
   transform: none;
@@ -297,11 +379,15 @@ img {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Redução de movimento — tudo repousa, nada fica escondido */
+/* Redução de movimento — animações são removidas, mas conteúdo deve permanecer visível */
 @media (prefers-reduced-motion: reduce) {
   .m-enter, .dia-entrar, .card-link, .tile, .foto-igreja, .botao, .btn-whatsapp, .atalho {
     animation: none !important;
-    transition: none !important;
+  }
+  /* Garante que elementos revelados permaneçam visíveis */
+  .revealed, .scroll-reveal.revealed {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 
@@ -318,22 +404,13 @@ img {
   border: 0;
 }
 
-/* ── Text reveal: título linha por linha, de baixo para cima ── */
-/* Só esconde quando o JS estiver ativo (classe .js no <html>). Sem JS, fica visível. */
+/* ── Text reveal: sempre visível; JS apenas adiciona animação de entrada ── */
 .texto-revelar {
   overflow: hidden;
 }
 
-.js .texto-revelar .linha,
-.js .texto-revelar .texto-longo {
-  transform: translateY(100%);
-  opacity: 0;
-  animation: textoRevelar 0.7s ease forwards;
-}
-
 .texto-revelar .linha,
 .texto-revelar .texto-longo {
-  /* fallback visível se o .js não estiver presente */
   opacity: 1;
   transform: none;
 }

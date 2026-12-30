@@ -1,10 +1,17 @@
 // JavaScript principal - Paróquia Nossa Senhora do Carmo
 
-document.addEventListener('DOMContentLoaded', () => {
+function inicializar() {
   initMenuMobile();
   initParallax();
   initScrollReveal();
-});
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', inicializar);
+} else {
+  // DOM já pronto (script carregado no rodapé): executa imediatamente
+  inicializar();
+}
 
 function initParallax() {
   const layers = document.querySelectorAll('[data-parallax]');
@@ -34,47 +41,55 @@ function initParallax() {
 
 function initScrollReveal() {
   const blocks = document.querySelectorAll('.scroll-reveal');
-  if (!blocks.length) return;
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        revealBlock(entry.target);
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-
   blocks.forEach((block) => {
-    const rect = block.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.92 && rect.bottom >= 0) {
-      revealBlock(block);
-    } else {
-      observer.observe(block);
+    revealBlock(block);
+  });
+
+  // MutationObserver: detecta elementos injetados dinamicamente (via innerHTML)
+  // e aplica scroll-reveal para que botões e conteúdo não fiquem invisíveis (opacity: 0).
+  // Usamos um conjunto de "já processados" para evitar duplicatas e conflitos com revelarContainer().
+  const processed = new Set();
+
+  const mutObserver = new MutationObserver((mutations) => {
+    for (const mutation of mutations) {
+      for (const node of mutation.addedNodes) {
+        if (node.nodeType !== 1) continue;
+        const el = node;
+
+        // Evitar processar o mesmo elemento duas vezes
+        if (processed.has(el)) continue;
+
+        if (el.classList && el.classList.contains('scroll-reveal') && !el.classList.contains('revealed')) {
+          revealBlock(el);
+          processed.add(el);
+        }
+        const internos = el.querySelectorAll ? el.querySelectorAll('.scroll-reveal-item') : [];
+        internos.forEach((item) => {
+          if (item.classList && !item.classList.contains('revealed') && !processed.has(item)) {
+            item.classList.add('revealed');
+            processed.add(item);
+          }
+        });
+      }
     }
   });
 
-  // Fallback: garante que nenhum bloco fique invisível se o observer falhar
-  setTimeout(() => {
-    blocks.forEach((block) => {
-      if (!block.classList.contains('revealed')) {
-        revealBlock(block);
-      }
-    });
-  }, 1000);
+  mutObserver.observe(document.body, { childList: true, subtree: true });
 }
 
 function revealBlock(block) {
-  block.classList.add('revealed');
+  // Adiciona classe de animação de entrada para o bloco
+  block.classList.add('anim-entrada');
 
   // Todos os títulos, imagens e textos dentro da seção aparecem um por um, com stagger
   const items = block.querySelectorAll('h1, h2, h3, h4, p, img, .botao, .atalho, .linha, .texto-longo');
   items.forEach((item, i) => {
     item.classList.add('scroll-reveal-item');
-    item.style.transitionDelay = (i * 0.08) + 's';
-    setTimeout(() => {
-      item.classList.add('revealed');
-    }, i * 80);
+    // Animação de entrada com stagger usando variável CSS
+    item.style.setProperty('--delay-index', i);
+    item.style.transitionDelay = 'calc(var(--delay-index) * 0.08s)';
+    // Adiciona classe para trigger the animation
+    item.classList.add('revealed');
   });
 }
 

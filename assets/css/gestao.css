@@ -186,6 +186,14 @@
   box-shadow: var(--sombra-suave);
   display: flex;
   flex-direction: column;
+  animation: anim-fadeInUp var(--duracao-normal) ease-out forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.dashboard-card.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .dashboard-card h3 {
@@ -213,6 +221,14 @@
   border: var(--borda-sutil);
   border-radius: var(--raio-m);
   padding: var(--espaco-l);
+  animation: anim-fadeInUp var(--duracao-normal) ease-out forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.destaque-dashboard.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .destaque-dashboard h3 {
@@ -224,6 +240,60 @@
 .destaque-dashboard p {
   margin: 0;
   color: var(--cor-suave);
+}
+
+/* Animations */
+@keyframes anim-fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes anim-fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes anim-scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Hover effects para dashboard cards */
+.dashboard-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-media);
+  transition: transform var(--transicao-suave) var(--easing-hover), box-shadow var(--transicao-suave);
+}
+
+/* Hover effects para botões de ação */
+.botao-acao {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+  border: none;
+  border-radius: var(--raio-s);
+  cursor: pointer;
+  color: var(--cor-branco-quente);
+  transition: background-color var(--transicao-suave) var(--easing-hover), transform var(--transicao-suave) var(--easing-press);
+}
+
+.botao-acao:hover {
+  transform: translateY(-2px);
+}
+
+.botao-acao:active {
+  transform: scale(var(--press-scale, 0.97));
 }
 
 /* Tabelas e formulários de gestão */

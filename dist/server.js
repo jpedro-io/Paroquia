@@ -67,12 +67,15 @@ const pastorais_dados_1 = require("./pastorais-dados");
 // ==================== ROTAS PÚBLICAS ====================
 app.get('/', (req, res) => {
     const semana = (0, agenda_dados_1.semanaAtual)();
+    const hoje = new Date();
+    hoje.setHours(0, 0, 0, 0);
     res.render('inicio', {
         titulo: 'Início - Paróquia Nossa Senhora do Carmo',
         descricao: 'Bem-vindo à Paróquia Nossa Senhora do Carmo, Divisa Alegre-MG.',
         classeBody: 'inicio',
         cssExtra: '/assets/css/inicio.css',
         semana,
+        hojeISO: hoje.toISOString().split('T')[0],
     });
 });
 app.get('/liturgia', (req, res) => {

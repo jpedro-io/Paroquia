@@ -72,3 +72,25 @@ function initFormCadastroAgenda() {
     }, 800);
   });
 }
+
+function initHeroAnimations() {
+  // Animação de entrada hero section - usando classe CSS em vez de inline
+  const hero = document.querySelector('.hero');
+  if (hero) {
+    hero.classList.add('anim-entrada');
+  }
+
+  // Stagger dos tiles de seção - adicionar classe para trigger
+  const tiles = document.querySelectorAll('.tile');
+  tiles.forEach((tile, i) => {
+    tile.classList.add('anim-entrada');
+    // Delay escalonado via estilo inline
+    tile.style.transitionDelay = `${i * 0.1}s`;
+  });
+
+  // Animação do selo da padroeira
+  const patron = document.querySelector('.patron-seal');
+  if (patron) {
+    patron.classList.add('anim-entrada');
+  }
+}

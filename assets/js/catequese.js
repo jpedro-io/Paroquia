@@ -38,8 +38,14 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    lista.innerHTML = filtradas.map(p => `
-      <article class="pergunta-card">
+    lista.innerHTML = (() => {
+    const fragment = document.createDocumentFragment();
+    filtradas.forEach((p, i) => {
+      const artigo = document.createElement('article');
+      artigo.className = 'pergunta-card anim-entrada';
+      artigo.style.setProperty('--delay-index', i);
+      artigo.style.transitionDelay = `calc(var(--delay-index) * 0.1s)`;
+      artigo.innerHTML = `
         <span class="pergunta-categoria">${escapeHtml(p.categoria)}</span>
         <h3 class="pergunta-texto">${escapeHtml(p.pergunta)}</h3>
         <div class="pergunta-resposta">
@@ -48,8 +54,11 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="status-revisao status-pendente">
           Status: ${p.revisada_por ? 'Revisada por ' + escapeHtml(p.revisada_por) : 'Aguardando revisão pastoral'} (${escapeHtml(p.status_revisao)})
         </div>
-      </article>
-    `).join('');
+      `;
+      fragment.appendChild(artigo);
+    });
+    return fragment.innerHTML;
+  })();
   }
 
   function escapeHtml(texto) {
