@@ -14,7 +14,7 @@
 ]; %>
 <% var _spans = [7,5,5,7,4,4,4,6,6,7,5,12]; %>
 <% var _alturas = [300,300,282,282,268,268,268,258,258,282,282,196]; %>
-<% var _posicoes = { 'Orações Marianas': 'center 8%', 'Orações aos Santos e Doutores da Igreja': 'center 32%', 'Novenas': 'center 30%' }; %>
+<% var _posicoes = { 'Orações Marianas': 'center 8%', 'Orações aos Santos e Doutores da Igreja': 'center 32%', 'Novenas': 'center 30%', 'Orações aos Anjos e São Miguel': 'center 15%', 'A Santa Confissão': 'center 30%', 'Família, Intercessão e Orações Diversas': 'center 68%', 'Orações Católicas Diárias e Roteiro da Manhã e Noite': 'center 38%' }; %>
 <% var _totalO = categorias.reduce(function(s, c){ return s + ((typeof contagemPorCategoria !== 'undefined' && contagemPorCategoria[c]) || 0); }, 0); %>
 <% var _catPadrao = (typeof categoria !== 'undefined' && categoria) ? categoria : categorias[0]; %>
 

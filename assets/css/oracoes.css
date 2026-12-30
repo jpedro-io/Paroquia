@@ -195,3 +195,9 @@ form.cat-busca input{flex:1;min-width:0;border:none;background:transparent;font:
 .cat-card[data-categoria="Orações Marianas"] img.foto{object-position:center 8%}
 .cat-card[data-categoria="Orações aos Santos e Doutores da Igreja"] img.foto{object-position:center 32%}
 .cat-card[data-categoria="Novenas"] img.foto{object-position:center 30%}
+
+.cat-card[data-categoria="Orações aos Anjos e São Miguel"] img.foto{object-position:center 15%}
+
+.cat-card[data-categoria="A Santa Confissão"] img.foto{object-position:center 30%}
+.cat-card[data-categoria="Família, Intercessão e Orações Diversas"] img.foto{object-position:center 68%}
+.cat-card[data-categoria="Orações Católicas Diárias e Roteiro da Manhã e Noite"] img.foto{object-position:center 38%}
