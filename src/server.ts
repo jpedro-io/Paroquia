@@ -2,7 +2,7 @@ import express from 'express';
 import session from 'express-session';
 import path from 'path';
 import { config } from './config';
-import { semanaAtual } from './agenda-dados';
+import { semanaAtual, hojeISOAtual } from './agenda-dados';
 
 const app = express();
 
@@ -75,15 +75,13 @@ import { pastoraisListarAtivas } from './pastorais-dados';
 
 app.get('/', (req, res) => {
   const semana = semanaAtual();
-  const hoje = new Date();
-  hoje.setHours(0, 0, 0, 0);
   res.render('inicio', {
     titulo: 'Início - Paróquia Nossa Senhora do Carmo',
     descricao: 'Bem-vindo à Paróquia Nossa Senhora do Carmo, Divisa Alegre-MG.',
     classeBody: 'inicio',
     cssExtra: '/assets/css/inicio.css',
     semana,
-    hojeISO: hoje.toISOString().split('T')[0],
+    hojeISO: hojeISOAtual(),
   });
 });
 

@@ -26,29 +26,46 @@ function agendaEscrever(dados: any[]): void {
   fs.writeFileSync(AGENDA_JSON, JSON.stringify(dados, null, 2), 'utf-8');
 }
 
-/**
- * Retorna a data de domingo da semana atual (início da semana)
- */
-function domingoDaSemanaAtual(): Date {
-  const hoje = new Date();
-  hoje.setHours(0, 0, 0, 0);
-  const diaSemana = hoje.getDay(); // 0=Domingo, 1=Segunda, ...
-  const domingo = new Date(hoje);
-  domingo.setDate(hoje.getDate() - diaSemana);
-  return domingo;
+/** Data de hoje (YYYY-MM-DD) em Divisa Alegre (America/Sao_Paulo) — independente do fuso do servidor */
+function hojeISOAtual(): string {
+  const partes = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date());
+  return partes.replace(/\//g, '-'); // "en-CA" já usa hífen; isto é só garantia
+}
+
+/** Soma dias a uma data ISO usando aritmética UTC (sem deslocamentos de fuso) */
+function somarDiasISO(iso: string, dias: number): string {
+  const [ano, mes, dia] = iso.split('-').map(Number);
+  const dt = new Date(Date.UTC(ano, mes - 1, dia));
+  dt.setUTCDate(dt.getUTCDate() + dias);
+  return dt.toISOString().split('T')[0];
+}
+
+/** Dia da semana (0=Domingo) de uma data ISO, em UTC */
+function diaSemanaISO(iso: string): number {
+  const [ano, mes, dia] = iso.split('-').map(Number);
+  return new Date(Date.UTC(ano, mes - 1, dia)).getUTCDay();
 }
 
 /**
- * Retorna os 7 dias da semana atual com data e eventos da agenda padrão
+ * Retorna a data (ISO) de domingo da semana atual (início da semana), em America/Sao_Paulo
  */
+function domingoDaSemanaAtual(): string {
+  const hoje = hojeISOAtual();
+  return somarDiasISO(hoje, -diaSemanaISO(hoje));
+}
+
 function semanaAtual(): any[] {
   const agendaPadrao = agendaLer();
   const domingo = domingoDaSemanaAtual();
   const dias: any[] = [];
 
   for (let i = 0; i < 7; i++) {
-    const data = new Date(domingo);
-    data.setDate(domingo.getDate() + i);
+    const dataISO = somarDiasISO(domingo, i);
 
     const eventoDoDia = agendaPadrao.find((e: any) => e.dia_semana === i);
     const eventos = eventoDoDia ? [...eventoDoDia.eventos] : [];
@@ -56,8 +73,8 @@ function semanaAtual(): any[] {
     dias.push({
       dia_semana: i,
       nome: NOMES_DIAS[i],
-      numero: String(data.getDate()).padStart(2, '0'),
-      data: data.toISOString().split('T')[0], // YYYY-MM-DD
+      numero: dataISO.slice(8, 10),
+      data: dataISO, // YYYY-MM-DD
       eventos,
     });
   }
@@ -77,4 +94,4 @@ function agendaParaGestao(): any[] {
   });
 }
 
-export { agendaLer, agendaEscrever, semanaAtual, agendaParaGestao };
+export { agendaLer, agendaEscrever, semanaAtual, agendaParaGestao, hojeISOAtual };

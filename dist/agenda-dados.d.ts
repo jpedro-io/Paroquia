@@ -1,9 +1,8 @@
 declare function agendaLer(): any[];
 declare function agendaEscrever(dados: any[]): void;
-/**
- * Retorna os 7 dias da semana atual com data e eventos da agenda padrão
- */
+/** Data de hoje (YYYY-MM-DD) em Divisa Alegre (America/Sao_Paulo) — independente do fuso do servidor */
+declare function hojeISOAtual(): string;
 declare function semanaAtual(): any[];
 declare function agendaParaGestao(): any[];
-export { agendaLer, agendaEscrever, semanaAtual, agendaParaGestao };
+export { agendaLer, agendaEscrever, semanaAtual, agendaParaGestao, hojeISOAtual };
 //# sourceMappingURL=agenda-dados.d.ts.map

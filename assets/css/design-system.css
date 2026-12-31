@@ -336,13 +336,13 @@ img {
 /* ── Scroll reveal: a seção inteira surge ao entrar na tela (só com JS; sem JS, tudo visível) ── */
 html.js .scroll-reveal {
   opacity: 0;
-  transform: translateY(34px);
-  transition: opacity .85s ease, transform .85s cubic-bezier(.22,1,.36,1);
+  transform: translateY(52px) scale(.97);
+  transition: opacity 1.05s ease, transform 1.05s cubic-bezier(.22,1,.36,1);
   will-change: opacity, transform;
 }
 html.js .scroll-reveal.revealed {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
 }
 .scroll-reveal {
   opacity: 1;
@@ -371,11 +371,18 @@ html.js .scroll-reveal.revealed {
 .scroll-reveal.delay-3 { transition-delay: 0.3s; }
 .scroll-reveal.delay-4 { transition-delay: 0.4s; }
 
+/* Cartões sobem levemente ao passar o mouse */
+.card-sec, .tile { transition: transform .35s ease, box-shadow .35s ease; }
+html.js .card-sec:hover, html.js .tile:hover { transform: translateY(-6px); }
+
 @media (prefers-reduced-motion: reduce) {
+  /* Sem deslocamento, mas com fade suave de aparecimento */
   .scroll-reveal, html.js .scroll-reveal {
-    opacity: 1 !important;
     transform: none !important;
-    transition: none !important;
+    transition: opacity .6s ease !important;
+  }
+  .scroll-reveal-item {
+    transform: none !important;
   }
 }
 
@@ -396,7 +403,6 @@ html.js .scroll-reveal.revealed {
   }
   /* Garante que elementos revelados permaneçam visíveis */
   .revealed, .scroll-reveal.revealed {
-    opacity: 1 !important;
     transform: none !important;
   }
 }

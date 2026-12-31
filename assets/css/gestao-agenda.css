@@ -548,6 +548,8 @@ img {
     left: 0;
     right: 0;
     height: 4px;
+    width: auto;
+    bottom: auto;
     background: var(--cor-dourado);
     border-radius: 8px 8px 0 0;
 }
@@ -589,6 +591,9 @@ img {
     left: 16px;
     right: 16px;
     height: 3px;
+    top: auto;
+    margin-top: 0;
+    border: none;
     background: var(--cor-marrom-escuro);
     border-radius: 50%;
     opacity: 0.3;

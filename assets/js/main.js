@@ -75,23 +75,25 @@ function initScrollReveal() {
     document.querySelectorAll('main section, footer').forEach((el) => blocos.add(el));
   }
 
-  const seletorItens = 'h1, h2, h3, h4, p, img, .botao, .btn, .atalho, .linha, .texto-longo, .scroll-hint';
+  const seletorItens = 'h1, h2, h3, h4, p, img, .botao, .btn, .atalho, .linha, .texto-longo, .scroll-hint, .mini-card, .card-sec, .tile, .agenda-dia, .stats-card, .rel-card, .art-card, .cat-card';
 
   function preparar(block) {
     if (block.dataset.revealPreparado) return;
     block.dataset.revealPreparado = '1';
     block.classList.add('scroll-reveal');
-    const itens = Array.from(block.querySelectorAll(seletorItens)).filter((item) => {
+    const candidatos = Array.from(block.querySelectorAll(seletorItens)).filter((item) => {
       const dono = item.closest('.scroll-reveal');
       return !dono || dono === block;
     });
+    // Cartão como unidade: se um item está dentro de outro item, anima só o de fora
+    const itens = candidatos.filter((item) => !candidatos.some((outro) => outro !== item && outro.contains(item)));
     itens.forEach((item, i) => {
       item.classList.add('scroll-reveal-item');
       item.style.setProperty('--delay-index', Math.min(i, 6));
       // Atraso e duração diferentes por elemento (os últimos esperam no máximo 420ms)
-      item.style.transitionDelay = (Math.min(i * 90, 540) / 1000) + 's';
-      item.style.transitionDuration = (0.7 + (i % 3) * 0.15) + 's';
-      item.style.setProperty('--reveal-y', (22 + (i % 3) * 10) + 'px');
+      item.style.transitionDelay = (Math.min(i * 110, 660) / 1000) + 's';
+      item.style.transitionDuration = (0.85 + (i % 3) * 0.18) + 's';
+      item.style.setProperty('--reveal-y', (30 + (i % 3) * 10) + 'px');
     });
   }
 
@@ -107,7 +109,7 @@ function initScrollReveal() {
         item.style.transitionDelay = '';
         item.style.transitionDuration = '';
       });
-    }, 1900);
+    }, 2400);
   }
 
   blocos.forEach(preparar);
@@ -122,7 +124,8 @@ function initScrollReveal() {
   }
 
   if (reduzMovimento || !('IntersectionObserver' in window)) {
-    blocos.forEach(revelar);
+    // Mesmo com "reduzir movimento": aparece com fade suave (o CSS remove o deslocamento)
+    blocos.forEach(revelarAposPintar);
   } else {
     const observador = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -131,7 +134,7 @@ function initScrollReveal() {
           observador.unobserve(entry.target);
         }
       });
-    }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px -18% 0px' });
     blocos.forEach((block) => observador.observe(block));
   }
 
